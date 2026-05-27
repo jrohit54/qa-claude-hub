@@ -1,6 +1,6 @@
 [
   {"query": "generate the company-wide pact health report", "should_trigger": true},
-  {"query": "what's the contract testing health across all services at Groupon", "should_trigger": true},
+  {"query": "what's the contract testing health across all services at your company", "should_trigger": true},
   {"query": "show me the pact nirvana scores for all participants", "should_trigger": true},
   {"query": "which services are blocked from deploying due to pact", "should_trigger": true},
   {"query": "pact network status across all teams", "should_trigger": true},

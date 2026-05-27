@@ -90,7 +90,7 @@ CODE_EXTENSIONS = {
 
 # ─── GitHub hosts ────────────────────────────────────────────
 GITHUB_COM_HOST = "github.com"
-GHE_HOST = "github.groupondev.com"
+GHE_HOST = "github.yourcompany.com"
 
 
 # ─── CodeRabbit auto-generated comment markers ──────────────

@@ -61,7 +61,7 @@ names, no endpoint list), query the broker and `grpn` to fill in what is knowabl
 follow-up questions. Reserve questions for what cannot be inferred. A plan with a few annotated
 unknowns is more useful than no plan at all.
 
-**QA tribe is the current owner** of steps 1-8 at Groupon. Each ticket in the plan is annotated
+**QA tribe is the current owner** of steps 1-8 at your company. Each ticket in the plan is annotated
 as QA-led for now, with a note that the future state is squad ownership: the consumer team
 owns consumer-side steps (1-3), the provider team owns provider-side steps (4-6, 8), and both
 teams own pipeline steps (7) for their own services.
@@ -80,8 +80,8 @@ teams own pipeline steps (7) for their own services.
 
 ```bash
 # Add the marketplace first (one-time setup)
-/plugin marketplace add https://github.groupondev.com/ai-foundry/claude-marketplace.git
-/plugin install grpn@groupon-ai-marketplace
+/plugin marketplace add https://github.yourcompany.com/ai-foundry/claude-marketplace.git
+/plugin install grpn@qa-marketplace
 ```
 
 As a fallback, ask the user for repo path, team name, and tech stack. Do not fabricate platform-specific answers.
@@ -101,13 +101,13 @@ Ask the user:
 
 ```bash
 # List all known pacticipants (no auth required)
-curl -s http://pact-broker.groupondev.com/pacticipants \
+curl -s http://pact-broker.yourcompany.com/pacticipants \
   | jq -r '._embedded.pacticipants[].name' | sort
 ```
 
 - If the user's name matches exactly: proceed
 - If no exact match: show the 3-5 closest names from the list and ask the user to confirm
-- If VPN is unavailable: fall back to the aliases table in `knowledge/groupon-context/architecture.md`
+- If VPN is unavailable: fall back to the aliases table in `knowledge/yourcompany-context/architecture.md`
   (TPIS → `third-party-inventory-service`, GAPI → `api-lazlo-sox`, etc.) and note that the
   canonical name should be confirmed when VPN is restored
 
@@ -120,7 +120,7 @@ curl -s http://pact-broker.groupondev.com/pacticipants \
 Query the broker directly. No auth required for read operations.
 
 ```bash
-BROKER=http://pact-broker.groupondev.com
+BROKER=http://pact-broker.yourcompany.com
 CONSUMER=<consumer-name>
 PROVIDER=<provider-name>
 
@@ -156,7 +156,7 @@ to determine which CI pattern applies (Deploybot vs GitHub native `deployment_st
 
 ### 1c — Known pitfalls for this stack
 
-Read `knowledge/groupon-context/pitfalls.md` to identify stack-specific gotchas that should
+Read `knowledge/yourcompany-context/pitfalls.md` to identify stack-specific gotchas that should
 be annotated in tickets (e.g. Pact JVM 4.x auth property names for Java, missing headers,
 fork PR secrets setting).
 
@@ -165,7 +165,7 @@ fork PR secrets setting).
 For each consumer-provider pair, check whether a webhook already exists and is healthy:
 
 ```bash
-curl -s http://pact-broker.groupondev.com/webhooks \
+curl -s http://pact-broker.yourcompany.com/webhooks \
   | jq -r '._links["pb:webhooks"][].href'
 # For each webhook href, fetch details:
 curl -s <href> | jq '{uuid: .uuid, consumer: .consumer.name, provider: .provider.name, enabled: .enabled}'
@@ -275,9 +275,9 @@ Key rules for the output:
 - One table per milestone, one row per ticket
 - Owner column: "QA tribe*" for transferable tickets, "QA tribe" for permanent ones
 - Include the ownership footnote at the bottom of every plan
-- "Known Risks" section: pull only the pitfalls from `knowledge/groupon-context/pitfalls.md` that are relevant to this specific stack and pair; skip unrelated ones
+- "Known Risks" section: pull only the pitfalls from `knowledge/yourcompany-context/pitfalls.md` that are relevant to this specific stack and pair; skip unrelated ones
 - For multiple pairs: produce one plan block per edge, then a combined milestone summary showing where the tracks converge (e.g. both pairs need gate promotion before Phase 6)
-- Link relevant Confluence pages from `knowledge/groupon-context/confluence-refs.md` in the Known Risks or Notes columns where useful
+- Link relevant Confluence pages from `knowledge/yourcompany-context/confluence-refs.md` in the Known Risks or Notes columns where useful
 
 ---
 
@@ -398,7 +398,7 @@ ticket count change.
 
 **Cross-stack integrations (e.g. Java consumer, Ruby provider)**
 - Pact spec version compatibility matters: confirm the consumer and provider libraries are compatible before planning verification tickets
-- Flag this in the plan if stacks differ; `knowledge/groupon-context/pitfalls.md` documents known cross-stack gotchas
+- Flag this in the plan if stacks differ; `knowledge/yourcompany-context/pitfalls.md` documents known cross-stack gotchas
 
 **User provides minimal context**
 - Use `grpn` and `architecture.md` to infer what is knowable; annotate inferred values clearly
@@ -423,19 +423,19 @@ Read files in this order as each phase requires them:
 - Broker `/matrix` — current verification state per pair (primary, live)
 - Broker `/environments` — deployed environment records (primary, live)
 - `grpn:query service <name>` — team ownership, repo path, tech stack (primary, live)
-- `knowledge/groupon-context/architecture.md` — alias table (TPIS, GAPI, etc.) when VPN is unavailable; do not use as primary integration state source
-- `knowledge/groupon-context/pitfalls.md` — stack-specific gotchas to annotate in tickets
+- `knowledge/yourcompany-context/architecture.md` — alias table (TPIS, GAPI, etc.) when VPN is unavailable; do not use as primary integration state source
+- `knowledge/yourcompany-context/pitfalls.md` — stack-specific gotchas to annotate in tickets
 
 **Phase 3 (milestone sequence):**
-- `knowledge/groupon-context/nirvana-flow.md` — full ASCII Nirvana flow diagram; use to verify milestone ordering and dependencies
+- `knowledge/yourcompany-context/nirvana-flow.md` — full ASCII Nirvana flow diagram; use to verify milestone ordering and dependencies
 
 **Phase 4 (ticket breakdown):**
-- `knowledge/groupon-context/ci.md` — CI configuration per service: workflow structure, PACT_URL support, can-i-deploy status, gaps tracker
-- `knowledge/groupon-context/webhooks.md` — webhook status per consumer-provider pair, PAT requirements, correct payload format; read before generating the webhook ticket to avoid duplicating a working webhook or repeating known failure patterns
+- `knowledge/yourcompany-context/ci.md` — CI configuration per service: workflow structure, PACT_URL support, can-i-deploy status, gaps tracker
+- `knowledge/yourcompany-context/webhooks.md` — webhook status per consumer-provider pair, PAT requirements, correct payload format; read before generating the webhook ticket to avoid duplicating a working webhook or repeating known failure patterns
 - `knowledge/pact-broker-actions/record-deployment/action.yml` — actual GitHub Actions composite action; read when generating record-deployment tickets to give accurate usage instructions
 
 **Phase 5 (output with links):**
-- `knowledge/groupon-context/confluence-refs.md` — Confluence page URLs by topic; use to link internal docs in the plan output
+- `knowledge/yourcompany-context/confluence-refs.md` — Confluence page URLs by topic; use to link internal docs in the plan output
 
 ## Where This Fits
 

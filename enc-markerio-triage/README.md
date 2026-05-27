@@ -1,6 +1,6 @@
 # enc-markerio-triage
 
-Automates the full ENC bug triage pipeline: Marker.io session replay → steps to reproduce → automated validation on GrouponIQ.
+Automates the full ENC bug triage pipeline: Marker.io session replay → steps to reproduce → automated validation on your QA platform.
 
 ## Install
 
@@ -22,7 +22,7 @@ No arguments. Prompts for batch size (default 10), then asks for confirmation be
 
 **Flow:**
 1. JQL query → count matching issues → confirm batch size
-2. Per ticket: generate STR (if missing) → preview steps → validate on GrouponIQ
+2. Per ticket: generate STR (if missing) → preview steps → validate on your QA platform
 3. Batch summary after each batch; prompts to continue
 
 ---
@@ -46,7 +46,7 @@ Pulls the rrweb session replay from a Marker.io issue linked in a Jira ticket, p
 
 ### `/validate-jira-issue-comment-and-tag`
 
-Reads the Machine Readable steps from an existing `[AI Generated - Steps to Reproduce]` comment, replays them on GrouponIQ as a ContentEditor, posts a `[AI-Tester]` comment with the result, uploads a screenshot, and adds a label.
+Reads the Machine Readable steps from an existing `[AI Generated - Steps to Reproduce]` comment, replays them on your QA platform as a ContentEditor, posts a `[AI-Tester]` comment with the result, uploads a screenshot, and adds a label.
 
 **Usage:**
 ```
@@ -77,10 +77,10 @@ Reads the Machine Readable steps from an existing `[AI Generated - Steps to Repr
 
 | Requirement | Notes |
 |---|---|
-| `MARKER_EMAIL` / `MARKER_PASSWORD` | Marker.io account — ask Bogdan Spuze |
+| `MARKER_EMAIL` / `MARKER_PASSWORD` | Marker.io account — ask your QA platform lead |
 | `ANTHROPIC_API_KEY` | Optional — Claude generates steps inline if not set |
 | `ATLASSIAN_EMAIL` + `ATLASSIAN_API_TOKEN` | For screenshot upload — generate at id.atlassian.com |
-| `GROUPONIQ_EDITOR_API_KEY` | GrouponIQ ContentEditor account — ask Bogdan Spuze |
+| `QA_PLATFORM_EDITOR_API_KEY` | your QA platform ContentEditor account — ask your QA platform lead |
 | `playwright-cli` | Must be installed and in `$PATH` |
 | Atlassian MCP | Must be configured in Claude Code |
 

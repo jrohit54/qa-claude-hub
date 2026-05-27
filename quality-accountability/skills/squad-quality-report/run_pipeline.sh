@@ -4,7 +4,7 @@
 #   - data/roster.yaml, data/org_structure.json in place
 #   - .cache/echelon_<slug>.json already written for every engineer in the
 #     resolved roster (Phase 1 must run first — see SKILL.md)
-#   - gh CLI authenticated for both github.com and github.groupondev.com
+#   - gh CLI authenticated for both github.com and github.yourcompany.com
 #     (you must be on VPN for GHE)
 #
 # Produces: output/<SCOPE>/report.html + insights.json + 3 CSVs
@@ -136,11 +136,11 @@ for e in roster:
         artifacts = []
         candidates = []
         if e.get("ghe_login"):
-            candidates.append((e["ghe_login"], "github.groupondev.com"))
+            candidates.append((e["ghe_login"], "github.yourcompany.com"))
         if e.get("cloud_login"):
             candidates.append((e["cloud_login"], "github.com"))
         for i, (login, host) in enumerate(candidates):
-            tag = "ghe" if host == "github.groupondev.com" else "cloud"
+            tag = "ghe" if host == "github.yourcompany.com" else "cloud"
             partial = cache / f"prs_{slug}_{tag}_{i}.json"
             if not partial.exists():
                 cmd = ["python3", str(scripts / "fetch_github_prs.py"),

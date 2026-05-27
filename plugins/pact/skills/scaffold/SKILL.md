@@ -17,7 +17,7 @@ Guides a Backend engineer from zero Pact knowledge to working contract tests, ge
 
 Most Backend engineers arrive here knowing they need contract tests but not knowing what that means or where to start. This skill does three things:
 
-1. **Explains** concepts with concrete Groupon examples before writing a line of code
+1. **Explains** concepts with concrete YourCompany examples before writing a line of code
 2. **Generates** working test files tailored to the service, stack, and role
 3. **Validates** each step before moving forward — no invisible failures, no "trust me it worked"
 
@@ -42,11 +42,11 @@ Every phase ends with a validation command and a clear signal: proceed or fix.
 
 ## Phase 0: Orient — Consumer, Provider, and Pact Nirvana
 
-Before writing any code, orient the engineer. Do not skip this even if they "already know" — the concrete Groupon examples prevent common mistakes.
+Before writing any code, orient the engineer. Do not skip this even if they "already know" — the concrete YourCompany examples prevent common mistakes.
 
 ### Consumer vs Provider
 
-At Groupon, **GAPI** calls **TPIS** to check product availability.
+At YourCompany, **GAPI** calls **TPIS** to check product availability.
 
 - **GAPI is the consumer**: it calls TPIS's API. If TPIS changes its response format, GAPI breaks.
 - **TPIS is the provider**: it owns the API. It must not change its contract in ways that break GAPI.
@@ -56,7 +56,7 @@ A **consumer pact test** captures exactly what GAPI expects from TPIS — the re
 **To decide your role — ask:**
 - Does your service **call** another service? You are a **consumer**. You write consumer tests.
 - Does your service **receive** calls from other services? You are a **provider**. You write provider verification tests.
-- Most services at Groupon are **both** — GAPI is a consumer (calls TPIS, VIS) and will eventually be a provider too.
+- Most services at your company are **both** — GAPI is a consumer (calls TPIS, VIS) and will eventually be a provider too.
 
 ### What is Pact Nirvana?
 
@@ -73,7 +73,7 @@ Pact Nirvana is the fully automated state where the contract is enforced end-to-
 | 7 | consumerVersionSelectors cover main branch + deployed versions | Provider config |
 | 8 | Pending + WIP pacts enabled — new pacts don't block provider CI | Provider config |
 
-**All 8 = Nirvana. BRS (breakage-reduction-service) is the reference implementation at Groupon.**
+**All 8 = Nirvana. BRS (breakage-reduction-service) is the reference implementation at your company.**
 
 After orientating the engineer, ask:
 > "Quick check before we start: is your service calling another service (consumer), being called by another service (provider), or both?"
@@ -106,7 +106,7 @@ After running the detector, interpret the output before proceeding:
 | `HAS_PACT=false` | No Pact dependency found | Generate full setup from scratch |
 | `HAS_PACT=true` + `EXISTING_PACT_FILES=` | Dependency present but no test files | Generate test files only |
 | `HAS_PACT=true` + `EXISTING_PACT_FILES=...` | Partial setup exists | Read existing files first; generate only what's missing; never overwrite working tests |
-| `JAVA_BASE_PACKAGE=com.groupon.spaceman` | Detected 3-segment prefix | Use as the `{YOUR_PACKAGE}` base when generating tests |
+| `JAVA_BASE_PACKAGE=com.yourcompany.spaceman` | Detected 3-segment prefix | Use as the `{YOUR_PACKAGE}` base when generating tests |
 
 If `EXISTING_PACT_FILES` is not empty, read the listed files before generating anything:
 ```bash
@@ -127,7 +127,7 @@ Ask the following. Ask all at once — don't spread across multiple messages:
 
 4. **If provider**: "Which services call you? (Check with the QA team if unsure — they have the integration map.)"
 
-5. **Java only**: "What is your Java package for test files? (e.g. `com.groupon.tpis`)" — if not auto-detected.
+5. **Java only**: "What is your Java package for test files? (e.g. `com.yourcompany.tpis`)" — if not auto-detected.
 
 ---
 
@@ -154,7 +154,7 @@ Before writing, replace ALL placeholders:
 
 | Placeholder | Replace with |
 |-------------|-------------|
-| `{YOUR_PACKAGE}` | Java package (e.g. `com.groupon.tpis`) |
+| `{YOUR_PACKAGE}` | Java package (e.g. `com.yourcompany.tpis`) |
 | `{CONSUMER_NAME}` | Canonical consumer service name (e.g. `api-lazlo-sox`) |
 | `{PROVIDER_NAME}` | Canonical provider service name (e.g. `third-party-inventory-service`) |
 | `{PROVIDER_NAME_SYMBOL}` | Ruby symbol form (e.g. `third_party_inventory_service`) |
@@ -305,11 +305,11 @@ ls .github/workflows/
 
 # Find runner labels and Docker images already in use
 grep -r "runs-on:" .github/workflows/
-grep -r "docker.groupondev.com" .github/workflows/
+grep -r "docker.yourcompany.com" .github/workflows/
 grep -r "container:" .github/workflows/
 ```
 
-Use the **same runner label and Docker image** found in existing workflows. Do not use generic defaults if the repo already declares them. If no workflows exist yet, use `groupon-runner-sets-s` and leave image TODOs for the engineer.
+Use the **same runner label and Docker image** found in existing workflows. Do not use generic defaults if the repo already declares them. If no workflows exist yet, use `ubuntu-latest` and leave image TODOs for the engineer.
 
 If `grpn` is available and no image is found, query deployment documentation:
 ```
@@ -320,8 +320,8 @@ This often surfaces the Docker image and runner used in the service's main CI.
 If `grpn` is not installed, prompt the engineer to install it before continuing this phase:
 ```bash
 # Add the marketplace first (one-time setup)
-/plugin marketplace add https://github.groupondev.com/ai-foundry/claude-marketplace.git
-/plugin install grpn@groupon-ai-marketplace
+/plugin marketplace add https://github.yourcompany.com/ai-foundry/claude-marketplace.git
+/plugin install grpn@qa-marketplace
 ```
 
 ### 5.1 — Generate and place the workflow file
@@ -380,7 +380,7 @@ Then say:
 
 **Symptom:** Consumer test passes and generates a pact file. Provider verification fails at runtime with a NullPointerException or 422 error.
 
-**Problem:** The provider endpoint requires headers (e.g. `Accept-Language`, `X-GrouponId`) that the consumer test didn't include. The pact file omits those headers, so the mock server doesn't require them, the test passes, but the real provider fails.
+**Problem:** The provider endpoint requires headers (e.g. `Accept-Language`, `X-YourCompanyId`) that the consumer test didn't include. The pact file omits those headers, so the mock server doesn't require them, the test passes, but the real provider fails.
 
 **Solution:** Look at the provider endpoint's `@HeaderParam` annotations (Java) or `request.headers[]` reads (Ruby). Include ALL required headers in the consumer interaction's `.with(headers: {...})`.
 
@@ -410,7 +410,7 @@ Then say:
 
 **Symptom:** The generated contract test CI fails with errors the scaffold didn't predict — wrong runner, Docker image pull failure, missing Artifactory auth, or network errors reaching internal services.
 
-**Problem:** Scaffold templates use safe defaults (`groupon-runner-sets-s`, generic image TODOs) because they don't know the service's specific CI setup at generation time. The service may need a specific runner, a team-specific Docker image, or network configuration that the template couldn't infer. Leaving the defaults in breaks the first CI run silently.
+**Problem:** Scaffold templates use safe defaults (`ubuntu-latest`, generic image TODOs) because they don't know the service's specific CI setup at generation time. The service may need a specific runner, a team-specific Docker image, or network configuration that the template couldn't infer. Leaving the defaults in breaks the first CI run silently.
 
 **Solution — use grpn to find the right values:**
 ```

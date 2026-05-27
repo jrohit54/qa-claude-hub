@@ -8,7 +8,7 @@ known test level indicators (config files, test directories, etc.).
 Outputs a JSON file with discovered test levels for the report to use.
 
 Usage:
-    python scan_repo.py --repo Mobile-Next/next-pwa-app [--github-base-url https://github.groupondev.com]
+    python scan_repo.py --repo Mobile-Next/next-pwa-app [--github-base-url https://github.yourcompany.com]
 """
 
 import argparse
@@ -24,10 +24,10 @@ from config import REPO_SCAN_INDICATORS, VISUAL_REGRESSION_INDICATORS, TEST_LEVE
 
 def fetch_file_tree(repo, github_base_url=None):
     """Fetch the full file tree from GitHub REST API."""
-    is_ghe = github_base_url and "github.groupondev.com" in github_base_url
+    is_ghe = github_base_url and "github.yourcompany.com" in github_base_url
 
     if is_ghe:
-        api_base = "https://github.groupondev.com/api/v3"
+        api_base = "https://github.yourcompany.com/api/v3"
         token = os.environ.get("GHE_TOKEN", "")
     else:
         api_base = "https://api.github.com"

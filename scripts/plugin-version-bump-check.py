@@ -16,8 +16,8 @@ import urllib.error
 from pathlib import Path
 
 # GitHub Actions provides these automatically on GHE:
-#   GITHUB_API_URL    = https://github.groupondev.com/api/v3
-#   GITHUB_SERVER_URL = https://github.groupondev.com
+#   GITHUB_API_URL    = https://github.yourcompany.com/api/v3
+#   GITHUB_SERVER_URL = https://github.yourcompany.com
 #   GITHUB_REPOSITORY = QA/claude-hub
 # Read at module level for convenience; validated inside main() before use.
 API_BASE       = os.getenv("GITHUB_API_URL", "")

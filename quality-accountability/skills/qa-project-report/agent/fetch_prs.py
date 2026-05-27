@@ -4,7 +4,7 @@ Multi-repo PR fetcher with GHE support.
 
 Wraps scripts/fetch_graphql.py to support:
 - Multiple repos in a single run (comma-separated)
-- GHE repos (github.groupondev.com) alongside github.com repos
+- GHE repos (github.yourcompany.com) alongside github.com repos
 - Automatic GH_TOKEN routing per repo
 
 Usage:
@@ -65,7 +65,7 @@ def _detect_host(repo: str) -> tuple[bool, dict]:
             return False, com_env
     except Exception:
         pass
-    print(f"  Detected host: github.groupondev.com (GHE)")
+    print(f"  Detected host: github.yourcompany.com (GHE)")
     return True, _gh_env(is_ghe=True)
 
 
@@ -78,7 +78,7 @@ def fetch_all_prs(repo: str, start: str, end: str, is_ghe: bool, env: dict) -> l
     prev_token = os.environ.get("GH_TOKEN")
     try:
         if is_ghe:
-            os.environ["GH_HOST"] = "github.groupondev.com"
+            os.environ["GH_HOST"] = "github.yourcompany.com"
         os.environ["GH_TOKEN"] = env.get("GH_TOKEN", prev_token or "")
         prs = _fetch(repo, start, end)
 
@@ -100,7 +100,7 @@ def fetch_all_prs(repo: str, start: str, end: str, is_ghe: bool, env: dict) -> l
         else:
             os.environ["GH_TOKEN"] = prev_token
 
-    github_host = "https://github.groupondev.com" if is_ghe else "https://github.com"
+    github_host = "https://github.yourcompany.com" if is_ghe else "https://github.com"
     for pr in prs:
         pr["repo"] = repo
         pr["github_host"] = github_host
@@ -137,7 +137,7 @@ def main():
 
     # Rate limit check
     rl_env = _gh_env(any_ghe)
-    api_base = "https://github.groupondev.com/api/v3" if any_ghe else "https://api.github.com"
+    api_base = "https://github.yourcompany.com/api/v3" if any_ghe else "https://api.github.com"
     rl_headers = {"Accept": "application/vnd.github+json"}
     rl_token = rl_env.get("GH_TOKEN", "")
     if rl_token:

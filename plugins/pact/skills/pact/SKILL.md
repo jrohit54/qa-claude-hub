@@ -6,9 +6,9 @@ user-invocable: true
 argument-hint: <question or operation, e.g. "what is can-i-deploy", publish, record-deployment>
 ---
 
-# Pact — Contract Testing for Groupon
+# Pact — Contract Testing for your company
 
-Developer entry point for contract testing at Groupon. Answers questions, explains
+Developer entry point for contract testing at your company. Answers questions, explains
 concepts, and runs day-to-day Pact Broker operations.
 
 ## When to Use
@@ -34,24 +34,24 @@ Establish both before answering — the right guidance for a consumer publishing
 completely different from a provider verification failure.
 
 The broker is the source of truth for compatibility. When in doubt, check the matrix at
-`http://pact-broker.groupondev.com` before reasoning from code.
+`http://pact-broker.yourcompany.com` before reasoning from code.
 
 ## Knowledge Priority
 
-This skill covers **Pact mechanics and Groupon-specific contract testing patterns**.
-For Groupon platform knowledge (service architecture, APIs, deployment pipelines), delegate to the `grpn` plugin — it maintains an up-to-date knowledge base from the `architecture` repository and is always more current than any embedded snapshot.
+This skill covers **Pact mechanics and YourCompany-specific contract testing patterns**.
+For YourCompany platform knowledge (service architecture, APIs, deployment pipelines), delegate to the `grpn` plugin — it maintains an up-to-date knowledge base from the `architecture` repository and is always more current than any embedded snapshot.
 
 ### Pact knowledge — use embedded sources (in order)
 
-1. **Groupon context** (`knowledge/groupon-context/`) — always check first for Groupon-specific answers
-2. **Pact-broker infra** (`knowledge/pact-broker-infra/`) — Groupon's current broker configuration, deployment, and operational flows (what is deployed)
+1. **YourCompany context** (`knowledge/yourcompany-context/`) — always check first for your company-specific answers
+2. **Pact-broker infra** (`knowledge/pact-broker-infra/`) — Your company's current broker configuration, deployment, and operational flows (what is deployed)
 3. **Upstream feature reference** (`knowledge/pact-broker-upstream/`) — full catalog of available env vars and features at the pinned version (what is possible to configure); use when `pact-broker-infra/` doesn't cover an option
 4. **context7** — for Pact concepts from docs.pact.io (version selectors, Pact Nirvana, WIP/pending pacts, consumer test best practices)
 5. **Atlassian MCP** — for active Jira tickets (`QAT` project) or specific Confluence pages
 
 ### Platform knowledge — delegate to `grpn`
 
-Use the `grpn` plugin skills when the question requires Groupon platform context:
+Use the `grpn` plugin skills when the question requires YourCompany platform context:
 
 | Question type | Use |
 |---------------|-----|
@@ -65,24 +65,24 @@ Use the `grpn` plugin skills when the question requires Groupon platform context
 | Active Jira work, epics, sprint status | `grpn:jira` |
 | Service health, incidents, reliability | `grpn:health <service>` or `grpn:incidents <service>` |
 
-**If the `grpn` plugin is not installed**: ask the user for the service details or repo path directly. Do not fabricate platform-specific answers. Recommend installing: `/plugin install grpn@groupon-ai-marketplace` (repository: https://github.groupondev.com/ai-foundry/claude-marketplace).
+**If the `grpn` plugin is not installed**: ask the user for the service details or repo path directly. Do not fabricate platform-specific answers. Recommend installing: `/plugin install grpn@qa-marketplace` (repository: https://github.yourcompany.com/ai-foundry/claude-marketplace).
 
 ## Common Question Patterns
 
 ### "What is X?" / "Explain X"
 
 For Pact concepts (Pact Nirvana, can-i-deploy, pending pacts, WIP pacts, version selectors):
-use context7 to fetch the relevant docs.pact.io page. Then layer Groupon-specific context
-from `knowledge/groupon-context/architecture.md`.
+use context7 to fetch the relevant docs.pact.io page. Then layer YourCompany-specific context
+from `knowledge/yourcompany-context/architecture.md`.
 
-### "How does Groupon use X?"
+### "How does YourCompany use X?"
 
-Read `knowledge/groupon-context/architecture.md` for the integration map and service roles.
-Read `knowledge/groupon-context/ci.md` for the CI pattern.
+Read `knowledge/yourcompany-context/architecture.md` for the integration map and service roles.
+Read `knowledge/yourcompany-context/ci.md` for the CI pattern.
 
 ### "Why is X configured this way?"
 
-Check `knowledge/groupon-context/pitfalls.md` — many decisions are documented there with the
+Check `knowledge/yourcompany-context/pitfalls.md` — many decisions are documented there with the
 reason. If not found, check Confluence via Atlassian MCP:
 `searchConfluenceUsingCql("space = QAT AND text ~ \"<topic>\"")`
 
@@ -90,15 +90,15 @@ reason. If not found, check Confluence via Atlassian MCP:
 
 1. Use `grpn:query service <name>` to get the service's repo, tech stack, and deployment model
 2. Use `grpn:api service <name>` to understand the API contracts being tested
-3. Check `knowledge/groupon-context/architecture.md` for the current integration map and where the service fits as consumer or provider
-4. Read `knowledge/groupon-context/nirvana-flow.md` to show the user the full journey and which step they are starting from
+3. Check `knowledge/yourcompany-context/architecture.md` for the current integration map and where the service fits as consumer or provider
+4. Read `knowledge/yourcompany-context/nirvana-flow.md` to show the user the full journey and which step they are starting from
 5. Use context7 to fetch the Pact Nirvana guide from docs.pact.io
-6. Reference Groupon's nirvana guide: `https://github.com/PauloGoncalvesBH/contract-test-nirvana`
+6. Reference Your company's nirvana guide: `https://github.com/PauloGoncalvesBH/contract-test-nirvana`
 7. Direct the user to `/pact:review` for a formal setup audit after initial setup
 
 ### "What is the full Pact flow?" / "Show me the Nirvana journey" / "What does the end state look like?"
 
-Read `knowledge/groupon-context/nirvana-flow.md` and output the relevant ASCII section
+Read `knowledge/yourcompany-context/nirvana-flow.md` and output the relevant ASCII section
 (consumer journey, provider journey, or both). Reference the Mermaid visual at
 `assets/nirvana-flow.mmd` — renders on GitHub or at https://mermaid.live.
 
@@ -107,7 +107,7 @@ Read `knowledge/groupon-context/nirvana-flow.md` and output the relevant ASCII s
 1. Use `grpn:query doc <service> deployment` to understand the deployment pipeline (Deploybot, Mergebot, GHA direct, etc.)
 2. If Deploybot: use `grpn:query doc deploybot NOTIFICATIONS_SETUP_GUIDE` for the webhook configuration guide
 3. Check `knowledge/pact-broker-actions/record-deployment/action.yml` for the composite GHA action
-4. Check `knowledge/groupon-context/ci.md` for how existing services implement it at Groupon
+4. Check `knowledge/yourcompany-context/ci.md` for how existing services implement it at your company
 
 ### "What is the deployment pipeline for service X?" / "How does service X deploy?"
 
@@ -116,11 +116,11 @@ Delegate entirely to `grpn`: `grpn:query doc <service> deployment`. This skill d
 ### "Which env var controls X?" / "What pact-broker features exist?"
 
 Check `knowledge/pact-broker-upstream/` for the full upstream configuration reference.
-Check `knowledge/pact-broker-infra/configuration.md` for what Groupon actually configures.
+Check `knowledge/pact-broker-infra/configuration.md` for what your company actually configures.
 
-## Groupon Architecture Quick Reference
+## YourCompany Architecture Quick Reference
 
-Read `knowledge/groupon-context/architecture.md` for the full picture. Key services:
+Read `knowledge/yourcompany-context/architecture.md` for the full picture. Key services:
 
 | Service | Alias | Role | Pact Version |
 |---------|-------|------|--------------|
@@ -129,7 +129,7 @@ Read `knowledge/groupon-context/architecture.md` for the full picture. Key servi
 | voucher-inventory-service | VIS | Provider ← GAPI, BRS | ~V1 |
 | breakage-reduction-service | BRS | Consumer → VIS, TPIS | V2 |
 
-**BRS is the reference implementation** for Pact Nirvana at Groupon.
+**BRS is the reference implementation** for Pact Nirvana at your company.
 
 ## Key Pact Concepts (Quick Reference)
 
@@ -151,12 +151,12 @@ For detailed explanations use context7 (`resolve-library-id` for `pact.io` then 
 
 ### Environment
 
-- **Pact Broker**: http://pact-broker.groupondev.com (web UI for matrix visualization; `http://` is correct — the broker does not support HTTPS)
-- **Docker image**: docker.groupondev.com/pactfoundation/pact-cli
-- **Auth**: 1Password vault "B2B/Backend QA Squad" at `groupon.1password.com`
-- **Internal docs**: https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82289262779/BE+Contract+testing+-+Index
+- **Pact Broker**: http://pact-broker.yourcompany.com (web UI for matrix visualization; `http://` is correct — the broker does not support HTTPS)
+- **Docker image**: docker.yourcompany.com/pactfoundation/pact-cli
+- **Auth**: 1Password vault "B2B/Backend QA Squad" at `yourcompany.1password.com`
+- **Internal docs**: https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82289262779/BE+Contract+testing+-+Index
 
-**Credentials — 1Password (recommended):** requires `op` CLI authenticated to `groupon.1password.com`. Read values inline with:
+**Credentials — 1Password (recommended):** requires `op` CLI authenticated to `yourcompany.1password.com`. Read values inline with:
 ```bash
 op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username"
 op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password"
@@ -171,10 +171,10 @@ The commands below use the 1Password form. If not using `op`, replace the `$(op 
 ```bash
 docker run --rm \
   -v $(pwd)/pacts:/pacts \
-  -e PACT_BROKER_BASE_URL=http://pact-broker.groupondev.com \
+  -e PACT_BROKER_BASE_URL=http://pact-broker.yourcompany.com \
   -e "PACT_BROKER_USERNAME=$(op read 'op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username')" \
   -e "PACT_BROKER_PASSWORD=$(op read 'op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password')" \
-  docker.groupondev.com/pactfoundation/pact-cli \
+  docker.yourcompany.com/pactfoundation/pact-cli \
   pact-broker publish /pacts \
   --consumer-app-version=$(git rev-parse --short HEAD) \
   --branch=$(git branch --show-current)
@@ -184,10 +184,10 @@ docker run --rm \
 
 ```bash
 docker run --rm \
-  -e PACT_BROKER_BASE_URL=http://pact-broker.groupondev.com \
+  -e PACT_BROKER_BASE_URL=http://pact-broker.yourcompany.com \
   -e "PACT_BROKER_USERNAME=$(op read 'op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username')" \
   -e "PACT_BROKER_PASSWORD=$(op read 'op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password')" \
-  docker.groupondev.com/pactfoundation/pact-cli \
+  docker.yourcompany.com/pactfoundation/pact-cli \
   pact-broker can-i-deploy \
   --pacticipant="<SERVICE_NAME>" \
   --version=$(git rev-parse --short HEAD) \
@@ -198,10 +198,10 @@ docker run --rm \
 
 ```bash
 docker run --rm \
-  -e PACT_BROKER_BASE_URL=http://pact-broker.groupondev.com \
+  -e PACT_BROKER_BASE_URL=http://pact-broker.yourcompany.com \
   -e "PACT_BROKER_USERNAME=$(op read 'op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username')" \
   -e "PACT_BROKER_PASSWORD=$(op read 'op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password')" \
-  docker.groupondev.com/pactfoundation/pact-cli \
+  docker.yourcompany.com/pactfoundation/pact-cli \
   pact-broker record-deployment \
   --pacticipant="<SERVICE_NAME>" \
   --version=$(git rev-parse --short HEAD) \
@@ -212,10 +212,10 @@ docker run --rm \
 
 ```bash
 docker run --rm \
-  -e PACT_BROKER_BASE_URL=http://pact-broker.groupondev.com \
+  -e PACT_BROKER_BASE_URL=http://pact-broker.yourcompany.com \
   -e "PACT_BROKER_USERNAME=$(op read 'op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username')" \
   -e "PACT_BROKER_PASSWORD=$(op read 'op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password')" \
-  docker.groupondev.com/pactfoundation/pact-cli \
+  docker.yourcompany.com/pactfoundation/pact-cli \
   pact-broker list-latest-pact-versions \
   --provider="<PROVIDER_NAME>"
 ```
@@ -224,10 +224,10 @@ docker run --rm \
 
 ```bash
 docker run --rm \
-  -e PACT_BROKER_BASE_URL=http://pact-broker.groupondev.com \
+  -e PACT_BROKER_BASE_URL=http://pact-broker.yourcompany.com \
   -e "PACT_BROKER_USERNAME=$(op read 'op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username')" \
   -e "PACT_BROKER_PASSWORD=$(op read 'op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password')" \
-  docker.groupondev.com/pactfoundation/pact-cli \
+  docker.yourcompany.com/pactfoundation/pact-cli \
   pact-broker create-or-update-webhook <WEBHOOK_URL> \
   --description="<DESCRIPTION>" \
   --contract-content-changed \
@@ -252,7 +252,7 @@ jobs:
       - name: Verify pacts triggered by consumer change
         run: bundle exec rake pact:verify
         env:
-          PACT_BROKER_BASE_URL: http://pact-broker.groupondev.com
+          PACT_BROKER_BASE_URL: http://pact-broker.yourcompany.com
           PACT_BROKER_USERNAME: ${{ secrets.PACT_BROKER_USERNAME }}
           PACT_BROKER_PASSWORD: ${{ secrets.PACT_BROKER_PASSWORD }}
           GIT_COMMIT: ${{ github.sha }}
@@ -268,13 +268,13 @@ The Pact Broker webhook URL for this workflow: `https://api.github.com/repos/<or
 **Symptom**: Provider tests cannot authenticate to the broker despite correct credentials in env vars.
 **Problem**: `pact.broker.username` / `pact.broker.password` are silently ignored by Pact JVM 4.x. The correct names are `pactbroker.auth.username` / `pactbroker.auth.password`. No warning is raised — auth simply does not happen.
 **Temporal note**: `pact.broker.*` was the convention in Pact JVM 3.x. It was replaced by `pactbroker.auth.*` in 4.x. LLMs trained on older docs still suggest the 3.x names.
-**Solution**: Explicitly map env vars to the correct system properties in test setup. See `knowledge/groupon-context/pitfalls.md` for the reference implementation pattern.
+**Solution**: Explicitly map env vars to the correct system properties in test setup. See `knowledge/yourcompany-context/pitfalls.md` for the reference implementation pattern.
 
 ### `deploy.kube_cluster` instead of `deploy.config_key` for Pact environment
 
 **Symptom**: `record-deployment` records to the wrong environment in the broker, or multiple services collide on the same environment entry.
 **Problem**: `deploy.kube_cluster` is not unique per deploy target. `deploy.config_key` (e.g. `staging-us-central1`) is the unique identifier. Using the wrong field causes environment collisions in the broker.
-**Solution**: Always use `${{ fromJSON(inputs.deploybot).deploy.config_key }}` as the environment value. See `knowledge/groupon-context/pitfalls.md` for the full explanation.
+**Solution**: Always use `${{ fromJSON(inputs.deploybot).deploy.config_key }}` as the environment value. See `knowledge/yourcompany-context/pitfalls.md` for the full explanation.
 
 ### `deployedOrReleased` absent makes `can-i-deploy` silently pass
 
@@ -327,8 +327,8 @@ Run credentials via 1Password for local invocations: `op run --env-file=.env.pac
 | `401 Unauthorized` | Wrong credentials | Check `op read` returns correct values; ensure 1Password is unlocked |
 | `no pact files found` | Wrong mount path | Verify pact files exist at the path mounted with `-v` |
 | `can-i-deploy` returns false | Missing verification | Provider needs to verify the latest consumer pact |
-| `connection refused` to broker | VPN/network | Ensure connected to Groupon network or VPN |
-| Docker image pull fails | Auth to registry | Run `docker login docker.groupondev.com` first |
+| `connection refused` to broker | VPN/network | Ensure connected to YourCompany network or VPN |
+| Docker image pull fails | Auth to registry | Run `docker login docker.yourcompany.com` first |
 | `op run` hangs | 1Password locked | Unlock 1Password desktop app on Windows |
 
 ## CI/CD
@@ -351,10 +351,10 @@ Outputs must vary based on three dimensions — do not give the same answer rega
 **Phase**
 - Writing tests: focus on test structure, provider state naming, interaction design, DSL best practices
 - Running the pipeline: focus on concrete commands, CI YAML, flag values, broker URLs
-- Debugging a failure: start with `knowledge/groupon-context/pitfalls.md`, then broker matrix at http://pact-broker.groupondev.com, then logs
+- Debugging a failure: start with `knowledge/yourcompany-context/pitfalls.md`, then broker matrix at http://pact-broker.yourcompany.com, then logs
 
 **Q&A vs hands-on operation**
-- Q&A ("what is X", "why does Y happen"): explain concept, add Groupon-specific context from `knowledge/groupon-context/architecture.md`
+- Q&A ("what is X", "why does Y happen"): explain concept, add YourCompany-specific context from `knowledge/yourcompany-context/architecture.md`
 - Hands-on ("publish pacts", "record deployment"): provide the full runnable command, no explanation unless asked
 
 ## Where This Fits
@@ -368,14 +368,14 @@ Outputs must vary based on three dimensions — do not give the same answer rega
 
 ## Reference Files
 
-- `knowledge/groupon-context/nirvana-flow.md` — full flow diagram (ASCII) + Nirvana step mapping; use when showing the journey or onboarding
-- `knowledge/groupon-context/architecture.md` — Groupon integration map, service roles, Nirvana checklist
-- `knowledge/groupon-context/pitfalls.md` — known gotchas and why certain decisions were made
-- `knowledge/groupon-context/webhooks.md` — webhook status per integration, fix guides
-- `knowledge/groupon-context/ci.md` — CI pattern for record-deployment
-- `knowledge/groupon-context/confluence-refs.md` — Confluence URLs by topic
+- `knowledge/yourcompany-context/nirvana-flow.md` — full flow diagram (ASCII) + Nirvana step mapping; use when showing the journey or onboarding
+- `knowledge/yourcompany-context/architecture.md` — YourCompany integration map, service roles, Nirvana checklist
+- `knowledge/yourcompany-context/pitfalls.md` — known gotchas and why certain decisions were made
+- `knowledge/yourcompany-context/webhooks.md` — webhook status per integration, fix guides
+- `knowledge/yourcompany-context/ci.md` — CI pattern for record-deployment
+- `knowledge/yourcompany-context/confluence-refs.md` — Confluence URLs by topic
 - `knowledge/pact-broker-actions/record-deployment/action.yml` — GitHub Actions composite action for CI pipelines
-- `knowledge/pact-broker-infra/` — Groupon deployment docs
+- `knowledge/pact-broker-infra/` — YourCompany deployment docs
 - `knowledge/pact-broker-upstream/` — upstream feature reference at v2.117.1
 - `assets/nirvana-flow.mmd` — Mermaid source for the visual flow diagram (source of truth)
 

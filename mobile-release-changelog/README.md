@@ -6,7 +6,7 @@ Generates a structured changelog for a mobile release by querying Jira fixVersio
 
 - Must be installed in the **next-pwa-app** repository (needs access to GitHub Enterprise for PR analysis)
 - Atlassian MCP plugin must be authorized
-- GitHub Enterprise CLI (`gh`) must be authenticated with `github.groupondev.com`
+- GitHub Enterprise CLI (`gh`) must be authenticated with `github.yourcompany.com`
 - fixVersion must be set on MBNXT tickets (run after branch cut cleanup)
 
 ## Installation
@@ -14,7 +14,7 @@ Generates a structured changelog for a mobile release by querying Jira fixVersio
 First, add the QA Tribe marketplace (one-time):
 
 ```bash
-/plugin marketplace add git@github.groupondev.com:QA/claude-hub.git
+/plugin marketplace add git@github.yourcompany.com:QA/claude-hub.git
 ```
 
 Then install the plugin:

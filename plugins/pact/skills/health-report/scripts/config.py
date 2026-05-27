@@ -1,16 +1,16 @@
 """Shared configuration for pact-health-report."""
 
 # ─── Pact Broker ────────────────────────────────────────────
-DEFAULT_BROKER_URL = "http://pact-broker.groupondev.com"
+DEFAULT_BROKER_URL = "http://pact-broker.yourcompany.com"
 
 # ─── GitHub ─────────────────────────────────────────────────
-DEFAULT_GITHUB_HOST = "github.groupondev.com"
+DEFAULT_GITHUB_HOST = "github.yourcompany.com"
 GITHUB_BASE_URL = f"https://{DEFAULT_GITHUB_HOST}"
 
 # ─── External Links ─────────────────────────────────────────
-DEPLOYBOT_URL_TEMPLATE = "https://deploybot.groupondev.com/{org}/{repo}"
+DEPLOYBOT_URL_TEMPLATE = "https://deploybot.yourcompany.com/{org}/{repo}"
 COMMIT_URL_TEMPLATE = "https://{github_host}/{org}/{repo}/commit/{sha}"
-IQ_REPORT_DETAIL_URL = "https://iq.groupon.com/reports/detail?id="
+IQ_REPORT_DETAIL_URL = "https://platform.yourcompany.com/reports/detail?id="
 
 # ─── Pact File Patterns (for GitHub gap scan) ───────────────
 import re

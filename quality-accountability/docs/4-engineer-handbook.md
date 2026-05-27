@@ -136,17 +136,17 @@ These Claude Code skills are available to support quality activities across the 
 | `incident-management` | After an incident is resolved. Performs coverage gap analysis and recommends test additions. | `/incident-management` + paste incident review doc |
 | `qa-test-strategy-audit` | Quarterly or when assessing test health for a repo. Produces a test level inventory and distribution chart vs industry benchmarks. | `/qa-test-strategy-audit` |
 
-### Groupon IQ / AIDG Bug Triage (Marker.io)
+### YourCompany IQ / AIDG Bug Triage (Marker.io)
 
-For teams using **Groupon IQ** and **AIDG** internal tools, the `enc-markerio-triage` plugin automates bug triage for issues reported through Marker.io. It extracts session replays, generates steps to reproduce, and validates them automatically on GrouponIQ.
+For teams using **your QA platform** and **AIDG** internal tools, the `enc-markerio-triage` plugin automates bug triage for issues reported through Marker.io. It extracts session replays, generates steps to reproduce, and validates them automatically on your QA platform.
 
 | Skill | When to Use | How to Invoke |
 |-------|------------|---------------|
 | `triage-encore-markerio-open-bugs` | Batch triage all open ENC bugs with Marker.io links. Processes in batches with confirmation per ticket. | `/triage-encore-markerio-open-bugs` |
 | `generate-markerio-steps-to-reproduce` | Generate steps to reproduce from a single Marker.io session replay. Posts human-readable + Playwright-executable steps as Jira comment. | `/generate-markerio-steps-to-reproduce ENC-XXXX` |
-| `validate-jira-issue-comment-and-tag` | Replay the generated steps on GrouponIQ, post result as Jira comment with screenshot, and label as `AI_Confirmed` or `AI_NotReproduced`. | `/validate-jira-issue-comment-and-tag ENC-XXXX` |
+| `validate-jira-issue-comment-and-tag` | Replay the generated steps on your QA platform, post result as Jira comment with screenshot, and label as `AI_Confirmed` or `AI_NotReproduced`. | `/validate-jira-issue-comment-and-tag ENC-XXXX` |
 
-> **Prerequisites:** Requires Marker.io credentials, GrouponIQ editor API key, and Atlassian MCP. Contact Bogdan Spuze for access. See the [`enc-markerio-triage` README](https://github.groupondev.com/QA/claude-hub/tree/main/enc-markerio-triage) for setup.
+> **Prerequisites:** Requires Marker.io credentials, your QA platform editor API key, and Atlassian MCP. Contact your QA platform lead for access. See the [`enc-markerio-triage` README](https://github.yourcompany.com/QA/claude-hub/tree/main/enc-markerio-triage) for setup.
 
 ### MBNXT Observability (next-pwa-app)
 
@@ -157,7 +157,7 @@ For engineers working on **MBNXT (next-pwa-app)**, the `observability` skill by 
 | `fire` | Quick production health check post-deploy or during incidents. Runs 19 parallel checks across Grafana, Kibana, and Jira with color-coded thresholds. | `/fire [NA\|EMEA\|both] [1h\|3h\|6h\|12h\|24h]` |
 | `health-report` | Weekly or monthly trend analysis. Compares current vs. previous period metrics with delta changes. | `/health-report [NA\|EMEA\|both] [weekly\|monthly]` |
 
-> **Source:** [`c-lvaic/ai-helpers`](https://github.groupondev.com/c-lvaic/ai-helpers/tree/main/skills/observability). Contact Lukas Vaic for access and setup.
+> **Source:** [`c-lvaic/ai-helpers`](https://github.yourcompany.com/c-lvaic/ai-helpers/tree/main/skills/observability). Contact Lukas Vaic for access and setup.
 
 ### Production Monitoring End-to-end tests Dashboards
 
@@ -168,7 +168,7 @@ Two Grafana dashboards track Production Monitoring E2E test suite health. Use th
 | **Business Dashboard** | High-level pass/fail status per suite — quick health signal |
 | **Technical Dashboard** | Flaky test counts, repeat offenders, skipped trends, top 5 slowest/flaky tests, per-run duration |
 
-> **Links and panel details:** [E2E Monitoring Dashboards](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82399985869/) on Confluence. Requires VPN access to open the Grafana dashboards.
+> **Links and panel details:** [E2E Monitoring Dashboards](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82399985869/) on Confluence. Requires VPN access to open the Grafana dashboards.
 
 ### Skill Output Quick Guide
 
@@ -258,7 +258,7 @@ flowchart TD
 flowchart TD
     Start(["Service integration"]) --> SameRepo{"Same monorepo?"}
     SameRepo -->|Yes| Schema(["Schema validation<br>at build time"])
-    SameRepo -->|No| Internal{"Internal Groupon<br>service?"}
+    SameRepo -->|No| Internal{"Internal YourCompany<br>service?"}
     Internal -->|Yes| Pact(["Contract test (Pact)"])
     Internal -->|No| External(["API test<br>(mock in CI, real in staging)"])
 
@@ -296,7 +296,7 @@ flowchart TD
 | PR Standards | Section 1 of this document |
 | Test Level Quick Reference | Section 2 of this document |
 | AI Skills | Section 3 of this document |
-| B2C Test Strategy | [Confluence](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/81790369802/B2C+Test+Strategy) |
-| B2B Test Strategy | [Confluence](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82262163535/B2B+Test+Strategy) |
+| B2C Test Strategy | [Confluence](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/81790369802/B2C+Test+Strategy) |
+| B2B Test Strategy | [Confluence](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82262163535/B2B+Test+Strategy) |
 | Executive Overview | [Executive Overview](1-executive-overview.md) |
-| Production Monitoring Handbook | [Confluence](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82172477445/Production+IMOC+Monitoring+Web+end-to-end+tests+handbook) |
+| Production Monitoring Handbook | [Confluence](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82172477445/Production+IMOC+Monitoring+Web+end-to-end+tests+handbook) |

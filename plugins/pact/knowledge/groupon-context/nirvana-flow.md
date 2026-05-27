@@ -1,4 +1,4 @@
-# Pact Nirvana — Full Flow at Groupon
+# Pact Nirvana — Full Flow at your company
 
 > ASCII version for terminal and Claude output.
 > Source of truth: `assets/nirvana-flow.mmd` (Mermaid).
@@ -69,7 +69,7 @@ PR opened
 Consumer publishes pact (step 2 above)
   │
   └─ Pact Broker fires webhook
-       POST https://github.groupondev.com/api/v3/repos/{org}/{repo}
+       POST https://github.yourcompany.com/api/v3/repos/{org}/{repo}
                 /actions/workflows/contract_tests.yml/dispatches
        Body: { PACT_URL, PROVIDER_VERSION }
          │
@@ -119,4 +119,4 @@ in the Dim 7 audit notes.
 - Full visual: `assets/nirvana-flow.mmd` (Mermaid, renders on GitHub)
 - Generate PNG: `bash scripts/generate-diagram.sh`
 - Upstream guide: https://docs.pact.io/pact_nirvana
-- Groupon nirvana guide: https://github.com/PauloGoncalvesBH/contract-test-nirvana
+- YourCompany nirvana guide: https://github.com/PauloGoncalvesBH/contract-test-nirvana

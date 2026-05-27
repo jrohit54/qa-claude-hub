@@ -2,7 +2,7 @@
 
 Guided workflow to fix iOS-only WDIO/Appium E2E selectors by capturing Android XML page source and applying platform-branched equivalents. Works one selector at a time: identify, capture, analyze, fix.
 
-> **Not a portable plugin.** This skill only works inside the [`next-pwa-app`](https://github.groupondev.com/Mobile-Next/next-pwa-app) repository, where the WDIO/Appium tests live at `apps/test/mobile-expo-e2e/test/e2e/`. It is listed here as a showcase for knowledge sharing.
+> **Not a portable plugin.** This skill only works inside the [`next-pwa-app`](https://github.yourcompany.com/Mobile-Next/next-pwa-app) repository, where the WDIO/Appium tests live at `apps/test/mobile-expo-e2e/test/e2e/`. It is listed here as a showcase for knowledge sharing.
 
 ## How It Works
 

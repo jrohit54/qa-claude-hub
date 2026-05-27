@@ -44,7 +44,7 @@ kubectl --context pact-broker-gcp-production-us-central1 get pods -n pact-broker
 2. Common causes:
    - PostgreSQL unreachable: verify database host DNS resolution and TCP connectivity on port 5432.
    - Invalid credentials: verify secrets submodule is up to date and the correct values file was applied.
-   - Image pull failure: verify the image tag exists in `docker-conveyor.groupondev.com`.
+   - Image pull failure: verify the image tag exists in `docker-conveyor.yourcompanydev.com`.
 
 ### Database Connection Failures
 
@@ -55,7 +55,7 @@ kubectl --context pact-broker-gcp-production-us-central1 get pods -n pact-broker
    nc -zv <db-host> 5432
    ```
 2. Confirm credentials by checking the secrets submodule is at the correct commit.
-3. Check GDS (Groupon Data Services) status if the host is unresolvable.
+3. Check GDS (YourCompany Data Services) status if the host is unresolvable.
 
 ### Webhook Delivery Failures
 
@@ -99,7 +99,7 @@ Deploybot sends Slack notifications for the following events: `start`, `complete
 
 ## Upgrading the Upstream Pact Broker Image
 
-1. Find the new image tag from the [pact-foundation/pact-broker Docker Hub](https://hub.docker.com/r/pactfoundation/pact-broker/tags) or the Groupon mirror.
+1. Find the new image tag from the [pact-foundation/pact-broker Docker Hub](https://hub.docker.com/r/pactfoundation/pact-broker/tags) or the YourCompany mirror.
 2. Update `appVersion` in `.meta/deployment/cloud/components/app/staging-us-central1.yml`.
 3. Update `appVersion` in `.meta/deployment/cloud/components/app/production-us-central1.yml`.
 4. Commit, push, and let the pipeline deploy to staging.

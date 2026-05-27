@@ -26,16 +26,16 @@ from pathlib import Path
 
 from config import HISTORY_FILE, HISTORY_DATA_FILE, PACT_HISTORY_MAX
 
-IQ_MCP_URL = "https://api.enc.groupon.com/groupon-iq-mcp/mcp"
+IQ_MCP_URL = "https://api.yourcompany.com/qa-platform-mcp/mcp"
 
 
 # ─── Shared helpers ────────────────────────────────────────────────────────────
 
 def _get_api_key() -> str:
-    """Read g-api-key from `claude mcp get groupon-iq-reports`."""
+    """Read g-api-key from `claude mcp get qa-platform-reports`."""
     try:
         result = subprocess.run(
-            ["claude", "mcp", "get", "groupon-iq-reports"],
+            ["claude", "mcp", "get", "qa-platform-reports"],
             capture_output=True, text=True, timeout=10,
         )
         for line in result.stdout.splitlines():
@@ -44,7 +44,7 @@ def _get_api_key() -> str:
     except Exception:
         pass
     raise RuntimeError(
-        "Could not read g-api-key. Run: claude mcp get groupon-iq-reports"
+        "Could not read g-api-key. Run: claude mcp get qa-platform-reports"
     )
 
 

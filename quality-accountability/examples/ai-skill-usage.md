@@ -65,7 +65,7 @@ Then provide:
 /pr-standards <pr-url-or-number>
 
 Example:
-/pr-standards https://github.groupondev.com/groupon/monorepo/pull/9142
+/pr-standards https://github.yourcompany.com/yourcompany/monorepo/pull/9142
 /pr-standards 9142
 ```
 
@@ -129,7 +129,7 @@ Then provide repo context. Works with:
 
 **Example output** (abbreviated):
 ```
-=== CI Health: groupon/monorepo (last 7 days) ===
+=== CI Health: yourcompany/monorepo (last 7 days) ===
 
 --- Pipeline Summary ---
   Total runs:       312
@@ -181,15 +181,15 @@ Then provide repo context. Works with:
 /release-readiness <repo-name> [--branch release/2026-03-24]
 
 Example:
-/release-readiness groupon/monorepo
-/release-readiness groupon/monorepo --branch release/2026-03-24
+/release-readiness yourcompany/monorepo
+/release-readiness yourcompany/monorepo --branch release/2026-03-24
 ```
 
 **Example scenario**: The B2C squad is preparing a Tuesday release. The EM runs the skill to verify nothing is being missed before giving the go-ahead.
 
 **Example output** (abbreviated):
 ```
-=== Release Readiness: groupon/monorepo (release/2026-03-24) ===
+=== Release Readiness: yourcompany/monorepo (release/2026-03-24) ===
 
 --- CI Status: YELLOW ---
   Main branch:        GREEN (last 5 runs passing)
@@ -346,15 +346,15 @@ Example:
 /qa-test-strategy-audit <repo-name>
 
 Example:
-/qa-test-strategy-audit groupon/monorepo
-/qa-test-strategy-audit groupon/merchant-center
+/qa-test-strategy-audit yourcompany/monorepo
+/qa-test-strategy-audit yourcompany/merchant-center
 ```
 
 **Example scenario**: The QA Platform team wants to assess the test strategy maturity of the merchant-center repo before planning Q2 improvements.
 
 **Example output** (abbreviated):
 ```
-=== Test Strategy Audit: groupon/merchant-center ===
+=== Test Strategy Audit: yourcompany/merchant-center ===
 
 --- Overall Health Score: 3.0 / 5 ---
 
@@ -426,7 +426,7 @@ Then provide:
 **Example output** (abbreviated):
 ```
 === Project Report: Pre-Purchase (last 30 days) ===
-Repo: groupon/monorepo
+Repo: yourcompany/monorepo
 Period: 2026-02-21 to 2026-03-23
 Engineers: 6
 
@@ -493,9 +493,9 @@ Engineers: 6
 
 ---
 
-## 9. enc-markerio-triage (Groupon IQ / AIDG)
+## 9. enc-markerio-triage (your QA platform / AIDG)
 
-**Purpose**: Automated triage of bugs reported through Marker.io for Groupon IQ and AIDG internal tools. Extracts session replays, generates steps to reproduce, and validates them on GrouponIQ.
+**Purpose**: Automated triage of bugs reported through Marker.io for your company IQ and AIDG internal tools. Extracts session replays, generates steps to reproduce, and validates them on your QA platform.
 
 **How to invoke**:
 ```
@@ -505,11 +505,11 @@ Engineers: 6
 # Single ticket — generate steps to reproduce:
 /generate-markerio-steps-to-reproduce ENC-2913
 
-# Single ticket — validate steps on GrouponIQ:
+# Single ticket — validate steps on your QA platform:
 /validate-jira-issue-comment-and-tag ENC-2913
 ```
 
-**Example scenario**: The AIDG squad has 25 open Marker.io bugs in the ENC Jira project with no steps to reproduce. Running `/triage-encore-markerio-open-bugs` processes them in batches — for each, it extracts the rrweb session replay, generates human-readable and Playwright-executable steps, posts them as a Jira comment, then replays the steps on GrouponIQ to confirm/reject the bug.
+**Example scenario**: The AIDG squad has 25 open Marker.io bugs in the ENC Jira project with no steps to reproduce. Running `/triage-encore-markerio-open-bugs` processes them in batches — for each, it extracts the rrweb session replay, generates human-readable and Playwright-executable steps, posts them as a Jira comment, then replays the steps on your QA platform to confirm/reject the bug.
 
 **When to use**:
 - Weekly, to keep up with incoming Marker.io bug reports
@@ -520,7 +520,7 @@ Engineers: 6
 - For bugs reported outside Marker.io (no session replay to extract)
 - For non-ENC Jira projects
 
-> **Prerequisites:** Requires Marker.io credentials, GrouponIQ editor API key, and Atlassian MCP. Contact Bogdan Spuze for access. See [`enc-markerio-triage` README](https://github.groupondev.com/QA/claude-hub/tree/main/enc-markerio-triage).
+> **Prerequisites:** Requires Marker.io credentials, your QA platform editor API key, and Atlassian MCP. Contact your QA platform lead for access. See [`enc-markerio-triage` README](https://github.yourcompany.com/QA/claude-hub/tree/main/enc-markerio-triage).
 
 ---
 

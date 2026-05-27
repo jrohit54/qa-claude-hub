@@ -18,7 +18,7 @@ type: deployment
 | Deployment orchestrator | Deploybot |
 | Kubernetes deploy tool | Krane |
 | Helm chart | cmf-generic-api v3.95.1 |
-| Deployment image | docker.groupondev.com/rapt/deploy_kubernetes:v2.8.5-3.13.2-3.0.1-1.29.0 |
+| Deployment image | docker.yourcompany.com/rapt/deploy_kubernetes:v2.8.5-3.13.2-3.0.1-1.29.0 |
 
 ## Environments
 
@@ -42,7 +42,7 @@ dockerBuildPipeline([
 ])
 ```
 
-Jenkins builds the Docker image from `Dockerfile` and pushes it to `docker-conveyor.groupondev.com/pact-foundation/pact-broker:<tag>`.
+Jenkins builds the Docker image from `Dockerfile` and pushes it to `docker-conveyor.yourcompanydev.com/pact-foundation/pact-broker:<tag>`.
 
 ### Step 2: Deploybot Orchestration
 
@@ -59,7 +59,7 @@ Deploybot receives the deploy signal and:
 
 ```bash
 helm3 template cmf-generic-api \
-  --repo http://artifactory.groupondev.com/artifactory/helm-generic/ \
+  --repo http://artifactory.yourcompanydev.com/artifactory/helm-generic/ \
   --version '3.95.1' \
   -f .meta/deployment/cloud/secrets/cloud/<env>.yml \
   -f .meta/deployment/cloud/components/app/<env>.yml \
@@ -76,7 +76,7 @@ Krane applies the rendered manifests to the target cluster and waits up to 300 s
 version: 2
 targets:
   defaults: &defaults
-    deployment_image: "docker.groupondev.com/rapt/deploy_kubernetes:v2.8.5-3.13.2-3.0.1-1.29.0"
+    deployment_image: "docker.yourcompany.com/rapt/deploy_kubernetes:v2.8.5-3.13.2-3.0.1-1.29.0"
     notify_events: start, complete, override
     datacenter: snc1
     environment_vars:

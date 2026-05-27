@@ -6,8 +6,8 @@ on:
       repos:
         description: |
           Repos to analyze — comma-separated, owner/repo format.
-          GHE repos (github.groupondev.com): Mobile-Next/next-pwa-app
-          github.com repos:                  groupon/groupon-monorepo
+          GHE repos (github.yourcompany.com): Mobile-Next/next-pwa-app
+          github.com repos:                  your-org/monorepo
         required: true
         type: string
       last_months:
@@ -30,7 +30,7 @@ on:
 jobs:
   report:
     name: Generate Report
-    runs-on: groupon-runner-sets-s
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout

@@ -1,6 +1,6 @@
 # Kibana — Pact Broker Log Queries
 
-**Dashboard**: `https://stable-kibana-unified.us-central1.logging.stable.gcp.groupondev.com/app/dashboards#/view/pact-broker-operational`
+**Dashboard**: `https://stable-kibana-unified.us-central1.logging.stable.gcp.yourcompanydev.com/app/dashboards#/view/pact-broker-operational`
 
 **Index**: `us-*:filebeat-pact-broker--*`
 
@@ -87,7 +87,7 @@ Dashboard auto-refreshes every 5 minutes and defaults to the last 7 days.
 Run once per shell before any query below:
 
 ```bash
-KIBANA="https://stable-kibana-unified.us-central1.logging.stable.gcp.groupondev.com"
+KIBANA="https://stable-kibana-unified.us-central1.logging.stable.gcp.yourcompanydev.com"
 
 curl -sk -c ~/.pact-kibana-session \
   "$KIBANA/internal/security/login" \

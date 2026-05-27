@@ -9,14 +9,14 @@
         {
           "type": "on-deploy",
           "label": "On-Deployment Actions",
-          "image_url": "https://github.groupondev.com/sox-inscope/tpis/actions/workflows/on_deploy.yml/badge.svg",
-          "link_url": "https://github.groupondev.com/sox-inscope/tpis/actions/workflows/on_deploy.yml"
+          "image_url": "https://github.yourcompany.com/sox-inscope/tpis/actions/workflows/on_deploy.yml/badge.svg",
+          "link_url": "https://github.yourcompany.com/sox-inscope/tpis/actions/workflows/on_deploy.yml"
         },
         {
           "type": "provider-test",
           "label": "CI",
-          "image_url": "https://github.groupondev.com/sox-inscope/tpis/actions/workflows/ci.yml/badge.svg",
-          "link_url": "https://github.groupondev.com/sox-inscope/tpis/actions/workflows/ci.yml"
+          "image_url": "https://github.yourcompany.com/sox-inscope/tpis/actions/workflows/ci.yml/badge.svg",
+          "link_url": "https://github.yourcompany.com/sox-inscope/tpis/actions/workflows/ci.yml"
         }
       ]
     },
@@ -29,14 +29,14 @@
         {
           "type": "on-deploy",
           "label": "On-Deployment Actions",
-          "image_url": "https://github.groupondev.com/sox-inscope/voucher-inventory-service/actions/workflows/on_deploy.yml/badge.svg",
-          "link_url": "https://github.groupondev.com/sox-inscope/voucher-inventory-service/actions/workflows/on_deploy.yml"
+          "image_url": "https://github.yourcompany.com/sox-inscope/voucher-inventory-service/actions/workflows/on_deploy.yml/badge.svg",
+          "link_url": "https://github.yourcompany.com/sox-inscope/voucher-inventory-service/actions/workflows/on_deploy.yml"
         },
         {
           "type": "consumer-test",
           "label": "CI",
-          "image_url": "https://github.groupondev.com/sox-inscope/voucher-inventory-service/actions/workflows/ci.yml/badge.svg",
-          "link_url": "https://github.groupondev.com/sox-inscope/voucher-inventory-service/actions/workflows/ci.yml"
+          "image_url": "https://github.yourcompany.com/sox-inscope/voucher-inventory-service/actions/workflows/ci.yml/badge.svg",
+          "link_url": "https://github.yourcompany.com/sox-inscope/voucher-inventory-service/actions/workflows/ci.yml"
         }
       ]
     },

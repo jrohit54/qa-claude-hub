@@ -197,7 +197,7 @@ Nenhuma atividade buscada. Estado atual do Tempo para a semana:
 For every local git repo directory (configure in your CLAUDE.md):
 
 ```bash
-for repo in ~/git/groupon/*/; do
+for repo in ~/git/yourcompany/*/; do
   git -C "$repo" log \
     --since="<since> 00:00:00" \
     --until="<until> 23:59:59" \
@@ -261,11 +261,11 @@ Merge all activity into suggested Tempo entries, grouped by ticket+day.
 
 For calendar events: if the event title contains "standup", "daily", "sprint", "retro", "planning" → note it as sprint ceremony (no ADMIN suggestion, should go to project Daily Business). For other meetings → suggest ADMIN-1 with the meeting name as the description.
 
-Reference: https://groupondev.atlassian.net/wiki/spaces/TIMETRACK/pages/80482599055
+Reference: https://yourcompany.atlassian.net/wiki/spaces/TIMETRACK/pages/80482599055
 
 **10h/ticket policy** — before including any ticket in suggestions, call `getJiraIssue` with `fields: ["timespent"]` to get the total historical worklog. If `timeSpentSeconds >= 36000` (10h):
 - Skip the suggestion
-- Warn: `⚠️ TICKET-XX already has Xh logged total — Groupon 10h policy: open a new ticket to continue logging`
+- Warn: `⚠️ TICKET-XX already has Xh logged total — YourCompany 10h policy: open a new ticket to continue logging`
 
 **PR URLs in suggested descriptions** — when building a description, append any related PR URL found in Step 6:
 

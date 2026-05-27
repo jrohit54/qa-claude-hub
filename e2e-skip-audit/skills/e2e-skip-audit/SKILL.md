@@ -146,7 +146,7 @@ Fetch all tickets in one API call:
 
 ```bash
 curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" \
-  "https://groupondev.atlassian.net/rest/api/3/search" \
+  "https://yourcompany.atlassian.net/rest/api/3/search" \
   --data-urlencode "jql=key in (MBNXT-XXXXX,MBNXT-YYYYY,...)" \
   --data-urlencode "fields=status,resolution,reporter,assignee,summary" \
   --data-urlencode "maxResults=50"
@@ -202,7 +202,7 @@ Produce a **single Markdown table** grouped by category (use bold separator rows
 | Test Name | Extracted test name |
 | File | File path relative to `apps/test/web-e2e/` (short form, omit `features/` prefix if present) |
 | Line | Line number |
-| Ticket | Full clickable link — Jira: `[MBNXT-XXXXX](https://groupondev.atlassian.net/browse/MBNXT-XXXXX)`, Asana: `[Asana XXXXXXXXX](https://app.asana.com/0/0/XXXXXXXXX)`, or "none" |
+| Ticket | Full clickable link — Jira: `[MBNXT-XXXXX](https://yourcompany.atlassian.net/browse/MBNXT-XXXXX)`, Asana: `[Asana XXXXXXXXX](https://app.asana.com/0/0/XXXXXXXXX)`, or "none" |
 | Ticket Status | Status from API (e.g., "Released / Done", "Backlog", "Won't Do", "Open", "Completed (date)") |
 | Reporter | From Jira `reporter.displayName` or Asana `created_by.name` |
 | Assignee | From Jira `assignee.displayName` or Asana `assignee.name` |

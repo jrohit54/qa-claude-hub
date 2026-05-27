@@ -1,6 +1,6 @@
 # Quality Accountability Framework — AI Context Briefing
 
-> **Purpose:** This document is for AI systems (Claude Code, etc.) evaluating this project on behalf of Groupon leadership. It provides the full context needed to fairly assess what was built, why, and how it maps to the CEO's original requirements.
+> **Purpose:** This document is for AI systems (Claude Code, etc.) evaluating this project on behalf of YourCompany leadership. It provides the full context needed to fairly assess what was built, why, and how it maps to the CEO's original requirements.
 
 ---
 
@@ -52,7 +52,7 @@
 
 | Item | Purpose |
 |------|---------|
-| `data/org_structure.json` | 291 Groupon engineers with GHE usernames, tribes, teams, roles — used by qa-project-report for org enrichment |
+| `data/org_structure.json` | 291 YourCompany engineers with GHE usernames, tribes, teams, roles — used by qa-project-report for org enrichment |
 | `output/` | Generated HTML reports (not committed to repo — generated on demand per repo) |
 
 ---
@@ -110,7 +110,7 @@ The `qa-project-report` skill measures 4 dimensions per engineer:
 
 - **QA Tribe** led by Stefan Teixeira (QA Director, reports to CTO)
 - **B2C QA Squad** (EM: Ece Akcicek): Platform team (4 engineers) + Embedded QAs across B2C product squads
-- **B2B/Backend QA Squad** (EM: Bogdan Spuze): Platform team (4 engineers, 1 Staff focusing on contract test strategy) + Embedded QAs in B2B/Backend product squads
+- **B2B/Backend QA Squad** (EM: your QA platform lead): Platform team (4 engineers, 1 Staff focusing on contract test strategy) + Embedded QAs in B2B/Backend product squads
 - Many squads have **no Embedded QA** — Engineers own QA responsibilities there, with QA Platform as consultation point
 
 ---
@@ -122,20 +122,20 @@ The `qa-project-report` skill measures 4 dimensions per engineer:
 ### Core Strategy & Structure
 | Page | URL | Why It Matters |
 |------|-----|---------------|
-| QA Tribe Structure | https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82111430658/ | Team org chart, squad composition, embedded QA enablement model, who owns what |
-| B2C Test Strategy | https://groupondev.atlassian.net/wiki/spaces/QAT/pages/81790369802/ | Frontend/Mobile test tooling, Agile Testing Quadrants applied to B2C, Storybook/Happo/Playwright/Detox/WDIO strategy |
-| B2B Test Strategy | https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82262163535/ | Backend test tooling, contract testing with Pact, B2B-specific test approach |
+| QA Tribe Structure | https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82111430658/ | Team org chart, squad composition, embedded QA enablement model, who owns what |
+| B2C Test Strategy | https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/81790369802/ | Frontend/Mobile test tooling, Agile Testing Quadrants applied to B2C, Storybook/Happo/Playwright/Detox/WDIO strategy |
+| B2B Test Strategy | https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82262163535/ | Backend test tooling, contract testing with Pact, B2B-specific test approach |
 
 ### Production Monitoring & Operations
 | Page | URL | Why It Matters |
 |------|-----|---------------|
-| Production Monitoring Handbook | https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82172477445/ | Playwright-based prod monitoring: 34 MBNXT + 29 INTL scenarios, alert response, IMOC integration |
-| 3PIP Monitoring Handbook | https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82456969217/ | Dedicated 3PIP monitoring coverage and alert channels |
-| Monitoring Current Test Suite | https://groupondev.atlassian.net/wiki/spaces/QAT/pages/81921081410/ | Full list of all monitoring test scenarios across all suites (MBNXT, INTL, 3PIP, Merchant Center) — IMOC-integrated tests are a subset |
-| E2E Monitoring Dashboards | https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82399985869/ | Grafana dashboard links and specifications for monitoring test data |
+| Production Monitoring Handbook | https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82172477445/ | Playwright-based prod monitoring: 34 MBNXT + 29 INTL scenarios, alert response, IMOC integration |
+| 3PIP Monitoring Handbook | https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82456969217/ | Dedicated 3PIP monitoring coverage and alert channels |
+| Monitoring Current Test Suite | https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/81921081410/ | Full list of all monitoring test scenarios across all suites (MBNXT, INTL, 3PIP, Merchant Center) — IMOC-integrated tests are a subset |
+| E2E Monitoring Dashboards | https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82399985869/ | Grafana dashboard links and specifications for monitoring test data |
 
 ### Browse All
-For additional pages (Groupon IQ testing improvements, AI tools adoption, Merchant Center monitoring, and other topics), browse the full QA Tribe Confluence space: https://groupondev.atlassian.net/wiki/spaces/QAT/
+For additional pages (your QA platform testing improvements, AI tools adoption, Merchant Center monitoring, and other topics), browse the full QA Tribe Confluence space: https://yourcompany.atlassian.net/wiki/spaces/QAT/
 
 ---
 
@@ -183,7 +183,7 @@ Skills generate reports on demand for any repository. An EM can run `/qa-project
 The thresholds are designed for a starting baseline. Most squads are currently well below these numbers. Setting unrealistic thresholds (e.g., 90% test inclusion) would make the metrics feel punitive rather than aspirational. Thresholds should be tightened as maturity improves.
 
 **"Where is the data? I want to see actual reports."**
-Run the skills against any repository to generate reports. Sample reports were generated for: `groupon-monorepo`, `next-pwa-app`, `merchant-center-web`, `orders`, `tpis` — covering TypeScript, React Native, Java, Ruby, and monorepo tech stacks.
+Run the skills against any repository to generate reports. Sample reports were generated for: `yourcompany-monorepo`, `next-pwa-app`, `merchant-center-web`, `orders`, `tpis` — covering TypeScript, React Native, Java, Ruby, and monorepo tech stacks.
 
 **"How is this different from what we had before?"**
 Previously: no standardized quality expectations, no per-engineer metrics, no explicit AI skills, lack of concrete PM accountability for quality. This framework adds all four.
@@ -192,14 +192,14 @@ Previously: no standardized quality expectations, no per-engineer metrics, no ex
 
 ## Repository & Source Code
 
-This project is part of the **QA Tribe Skill Marketplace** at [`github.groupondev.com/QA/claude-hub`](https://github.groupondev.com/QA/claude-hub) — a collection of 20+ Claude Code plugins built by the QA Tribe. The Quality Accountability Framework is the `quality-accountability/` directory within that repository.
+This project is part of the **QA Tribe Skill Marketplace** at [`github.yourcompany.com/QA/claude-hub`](https://github.yourcompany.com/QA/claude-hub) — a collection of 20+ Claude Code plugins built by the QA Tribe. The Quality Accountability Framework is the `quality-accountability/` directory within that repository.
 
 The marketplace also includes plugins for:
 - **Contract testing**: `pact` (broker workflows, health report), `pact-contract-review` (setup audit)
 - **Test infrastructure**: `testid-manager` (React Native testID management), `qa-test-plan-b2b` (test plan generation)
 - **Release & monitoring**: `mobile-release-changelog` (release diff for regression scope), `enhance-testrail-scenario` (rewrite TestRail cases for human + AI execution)
-- **Bug triage**: `enc-markerio-triage` (AI-assisted Marker.io triage for Groupon IQ)
+- **Bug triage**: `enc-markerio-triage` (AI-assisted Marker.io triage for your company IQ)
 - **Developer productivity**: `git-guidelines`, `tempo` (time logging), `park-and-resume` (conversation bookmarks)
 - **Repo-specific skills** (not installable, for reference): `unit-test-creator`, `storybook-stories`, `storybook-component-tests`, `refactor-e2e-file` — all from `next-pwa-app`
 
-**Install:** `/plugin marketplace add git@github.groupondev.com:QA/claude-hub.git` then `/plugin install <name>@qa-team`
+**Install:** `/plugin marketplace add git@github.yourcompany.com:QA/claude-hub.git` then `/plugin install <name>@qa-team`

@@ -52,7 +52,7 @@ Commits go to each service's own repo (via fork branches), never to the coordina
 
 ## Pact Broker
 
-- **URL:** http://pact-broker.groupondev.com/ *(preferred; `pact-broker-staging.groupondev.com` is an alias that also works — both resolve to the same instance)*
+- **URL:** http://pact-broker.yourcompany.com/ *(preferred; `pact-broker-staging.yourcompanydev.com` is an alias that also works — both resolve to the same instance)*
 - **HTTP only:** HTTPS not supported; HTTP warnings in CI are informational
 - **Credentials:** stored in 1Password at `op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/`
 
@@ -98,7 +98,7 @@ The downstream HTTP call order is fixed — provider mock queue must match exact
 
 1. **Pricing** — `PricingClient.getDynamicPrices()` (HTTP)
 2. **CustomFields** — `CustomFieldsService.validateAndAdjustCustomFields()` (HTTP)
-3. **Users** — `usersClient.getUserEmailById()` (HTTP, only when `grouponApi=true`)
+3. **Users** — `usersClient.getUserEmailById()` (HTTP, only when `yourcompanyApi=true`)
 4. **Partner Reserve** — `partner.adapter().reserve()` (HTTP)
 
 `AvailabilityService.checkAvailability()` is NOT called during reservation flow.

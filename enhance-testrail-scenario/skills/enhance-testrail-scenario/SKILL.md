@@ -17,15 +17,15 @@ The skill outputs a reviewed markdown proposal first. **No TestRail writes** unt
 
 | Item | Value |
 |---|---|
-| TestRail base URL | Loaded from `~/groupon/gp-testrail-creds` |
-| Codebase grounding path | `~/groupon/next-pwa-app/libs/mobile` (hardcoded) |
+| TestRail base URL | Loaded from `~/yourcompany/gp-testrail-creds` |
+| Codebase grounding path | `~/yourcompany/next-pwa-app/libs/mobile` (hardcoded) |
 | Default output directory | `~/claude/output/` |
 | Max frames | 80 (when video provided) |
 | Scene threshold | 0.12 (lower = more frames) |
 | Min interval between frames | 1.5s |
 | Frame resize width | 828px (portrait mobile - keeps height ≤1800px for Claude's multi-image limit) |
 
-**Credentials** sourced from `~/groupon/gp-testrail-creds`:
+**Credentials** sourced from `~/yourcompany/gp-testrail-creds`:
 ```bash
 # Load and map credentials (no eval - file content is never executed)
 while IFS='=' read -r key value; do
@@ -38,7 +38,7 @@ while IFS='=' read -r key value; do
     TESTRAIL_EMAIL) export TESTRAIL_USER="$value" ;;
     TESTRAIL_API)   export TESTRAIL_API_KEY="$value" ;;
   esac
-done < ~/groupon/gp-testrail-creds
+done < ~/yourcompany/gp-testrail-creds
 ```
 
 ---
@@ -108,7 +108,7 @@ Load credentials per the **Credentials** block in the Config section above, then
 
 ```bash
 [ -n "$TESTRAIL_URL" ] && [ -n "$TESTRAIL_USER" ] && [ -n "$TESTRAIL_API_KEY" ] && echo "env OK" || echo "missing env vars"
-test -d ~/groupon/next-pwa-app/libs/mobile && echo "codebase OK" || echo "codebase path missing"
+test -d ~/yourcompany/next-pwa-app/libs/mobile && echo "codebase OK" || echo "codebase path missing"
 ```
 
 **Only if a video path was provided**, additionally check ffmpeg + the video file:
@@ -192,10 +192,10 @@ ffmpeg -i "<video_path>" -vf "fps=1,scale=828:-2" -q:v 3 "$TMPDIR/frame-%04d.jpg
 
 **Always run this section, whether or not a video was provided.** The codebase is the primary grounding signal for understanding the user scenario — feature scope, UI labels, conditional rendering, A/B tests. A video can sharpen visual details when present, but it never replaces this step.
 
-Grep `~/groupon/next-pwa-app/libs/mobile` for the feature's keywords:
+Grep `~/yourcompany/next-pwa-app/libs/mobile` for the feature's keywords:
 
 ```bash
-grep -r "<feature keyword>" ~/groupon/next-pwa-app/libs/mobile --include="*.tsx" -l | head -10
+grep -r "<feature keyword>" ~/yourcompany/next-pwa-app/libs/mobile --include="*.tsx" -l | head -10
 ```
 
 Answer:

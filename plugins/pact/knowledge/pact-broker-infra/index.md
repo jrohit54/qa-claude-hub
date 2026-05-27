@@ -14,7 +14,7 @@ tech_stack:
 
 # Pact Broker Documentation
 
-Infrastructure configuration repository for the centralized Pact Broker service operated by the QA Tribe at Groupon.
+Infrastructure configuration repository for the centralized Pact Broker service operated by the QA Tribe at your company.
 
 ## Contents
 

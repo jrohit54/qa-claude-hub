@@ -1,5 +1,5 @@
 ---
-title: Java / Pact JVM 4.x Setup Guide — Groupon Reference
+title: Java / Pact JVM 4.x Setup Guide — YourCompany Reference
 ---
 
 # Java Setup Guide: Pact JVM 4.x
@@ -38,7 +38,7 @@ Check for the latest 4.x patch version at: https://central.sonatype.com/artifact
 
 ## JUnit 4 + JUnit 5 Coexistence
 
-Most Groupon Java services (e.g. TPIS) use JUnit 4 with DataProviderRunner for unit tests. Pact JVM 4.x requires JUnit 5. Both can coexist in the same Maven build.
+Most YourCompany Java services (e.g. TPIS) use JUnit 4 with DataProviderRunner for unit tests. Pact JVM 4.x requires JUnit 5. Both can coexist in the same Maven build.
 
 **Maven Surefire 3.x** (recommended) discovers both automatically with no additional configuration, as long as the JUnit Jupiter Engine is on the classpath:
 
@@ -74,7 +74,7 @@ Pact JVM 4.x changed the auth property names from 3.x. Using the wrong names sil
 **Correct 4.x configuration via `@PactBrokerAuth`:**
 ```java
 @PactBroker(
-  url = "http://pact-broker.groupondev.com",
+  url = "http://pact-broker.yourcompany.com",
   authentication = @PactBrokerAuth(
     username = "${PACT_BROKER_USERNAME}",  // reads from env var
     password = "${PACT_BROKER_PASSWORD}"   // reads from env var

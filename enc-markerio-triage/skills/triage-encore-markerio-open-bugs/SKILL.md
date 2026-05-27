@@ -11,7 +11,7 @@ Orchestrates `generate-markerio-steps-to-reproduce` and `validate-jira-issue-com
 
 **Invocation:** `/triage-encore-markerio-open-bugs`
 
-**Secrets:** Ask Bogdan Spuze for the passwords/API keys needed.
+**Secrets:** Ask your QA platform lead for the passwords/API keys needed.
 
 ---
 
@@ -65,7 +65,7 @@ If the generate skill reports an empty session replay or no Marker.io link → l
 
 Invoke the `validate-jira-issue-comment-and-tag` skill for this ticket.
 
-The skill will show the parsed steps, ask for confirmation, and wait for the user's "yes" or "skip" before touching GrouponIQ. If the user skips → log as "user skipped" → move to next issue.
+The skill will show the parsed steps, ask for confirmation, and wait for the user's "yes" or "skip" before touching your QA platform. If the user skips → log as "user skipped" → move to next issue.
 
 ### Step D — Log result
 
@@ -117,7 +117,7 @@ If no more issues remain, report final totals and stop.
 |---|---|
 | JQL returns 0 results | Check projects = ENC/DL/MCE, status = "To Do", description has "Open in Marker.io" link |
 | Generate skill skips (empty replay) | Comment was posted; ticket is processed — move on |
-| Validate skill fails login | GrouponIQ session may be stale — re-run login from `validate-jira-issue-comment-and-tag` Section 3 |
+| Validate skill fails login | your QA platform session may be stale — re-run login from `validate-jira-issue-comment-and-tag` Section 3 |
 | Circuit breaker trips on `markerio_fetch` | MARKER_SESSION expired — refresh via `tsx src/index.ts extractCookie` |
 | Circuit breaker trips on `claude_api` | Check LITELLM_API_KEY |
 | User wants to stop mid-batch | Say "stop" — log what was completed, exit cleanly |

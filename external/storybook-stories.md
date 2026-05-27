@@ -15,4 +15,4 @@ Entry point for creating Storybook stories for any component. Handles component 
 
 This skill lives in the `next-pwa-app` repository:
 
-[View full skill on GitHub](https://github.groupondev.com/Mobile-Next/next-pwa-app/tree/main/.claude/skills/storybook-stories)
+[View full skill on GitHub](https://github.yourcompany.com/Mobile-Next/next-pwa-app/tree/main/.claude/skills/storybook-stories)

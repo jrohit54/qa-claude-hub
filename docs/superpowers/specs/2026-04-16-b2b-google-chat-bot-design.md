@@ -109,14 +109,14 @@ sentence-transformers locally; ChromaDB stores/queries vectors only.
 **Request body for `POST /create-ticket`:**
 ```json
 {
-  "sender_email": "john.doe@groupon.com",
+  "sender_email": "john.doe@yourcompany.com",
   "message_text": "deal 123 is not cartable...",
   "summary": "Deal 123 not cartable after metro-draft-service deploy",
   "severity": "P2",
   "component": "metro-draft-service",
   "steps_to_reproduce": ["Step 1", "Step 2"],
-  "account": "Groupon Merchant ABC",
-  "user": "john.doe@groupon.com",
+  "account": "YourCompany Merchant ABC",
+  "user": "john.doe@yourcompany.com",
   "deal_id": "123",
   "description": "Full investigation summary..."
 }
@@ -161,7 +161,7 @@ User posts "@b2b_bot why is deal 123 not cartable?"
 
 **System prompt:**
 ```
-You are a B2B support bot for Groupon's merchant platform. You help engineers
+You are a B2B support bot for Your company's merchant platform. You help engineers
 investigate issues, answer technical queries, and create Jira tickets.
 
 You MUST respond with valid JSON only — no prose, no markdown, no explanation
@@ -217,7 +217,7 @@ GitHub repo: <REPO_URL env var>
   "id": "spaces/AAAA1_WDuMU/messages/abc123",
   "embedding": [...],
   "metadata": {
-    "sender": "john.doe@groupon.com",
+    "sender": "john.doe@yourcompany.com",
     "text": "deal 123 is not cartable after deploy...",
     "created_at": "2024-04-16T10:30:00Z",
     "thread": "spaces/AAAA1_WDuMU/threads/xyz",
@@ -336,12 +336,12 @@ Claude outputs structured JSON (defined in Section 2 prompt contract). The Jira 
 ```
 ANTHROPIC_API_KEY=...
 GOOGLE_SERVICE_ACCOUNT_JSON=...   # path to service account JSON
-JIRA_BASE_URL=https://groupondev.atlassian.net
+JIRA_BASE_URL=https://yourcompany.atlassian.net
 JIRA_EMAIL=...
 JIRA_API_TOKEN=...
 JIRA_PROJECT_KEY=GBR
 JIRA_ISSUE_TYPE=Bug
-REPO_URL=https://github.groupondev.com/sox-inscope/metro-draft-service
+REPO_URL=https://github.yourcompany.com/sox-inscope/metro-draft-service
 SPACE_ID=spaces/AAAA1_WDuMU
 ```
 
@@ -398,7 +398,7 @@ The bot must run in **read-only mode** — it may only read data, not mutate any
 
 ## Learnings from Salesforce AI Assistant
 
-Groupon's Salesforce team launched a similar AI assistant. Key differences inform our next steps:
+Your company's Salesforce team launched a similar AI assistant. Key differences inform our next steps:
 
 | Dimension | Salesforce Bot | Our B2B Bot (current) |
 |---|---|---|

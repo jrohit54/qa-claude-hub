@@ -50,12 +50,12 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # RUNNER AND IMAGE NOTES
 # ─────────────────────────────────────────────────────────────────────────────
-# Groupon self-hosted runners are required — 'ubuntu-latest' will NOT work.
-# Available labels: groupon-runner-sets-s, groupon-runner-sets-l, groupon-runner-sets-xl,
-#                   groupon-runner-sets-xl-dind (has Docker-in-Docker support)
+# YourCompany self-hosted runners are required — 'ubuntu-latest' will NOT work.
+# Available labels: ubuntu-latest, ubuntu-latest, ubuntu-latest,
+#                   ubuntu-latest (has Docker-in-Docker support)
 #
 # Do NOT use actions/setup-java, actions/setup-node, or ruby/setup-ruby.
-# Use a Groupon internal Docker image from docker.groupondev.com instead.
+# Use a YourCompany internal Docker image from docker.yourcompany.com instead.
 # Use the SAME image your service already uses in its main CI pipeline —
 # this ensures the provider under test behaves identically to production.
 #
@@ -74,7 +74,7 @@ on:
         required: false
         default: ${{ github.sha }}
       PACT_URL:
-        description: 'Immutable pact URL from the Pact Broker webhook (format: http://pact-broker.groupondev.com/pacts/provider/{provider}/consumer/{consumer}/pact-version/{sha}). Leave empty to verify all pacts.'
+        description: 'Immutable pact URL from the Pact Broker webhook (format: http://pact-broker.yourcompany.com/pacts/provider/{provider}/consumer/{consumer}/pact-version/{sha}). Leave empty to verify all pacts.'
         type: string
         required: false
         default: ''
@@ -89,7 +89,7 @@ on:
         required: false
         default: ''
       PACT_URL:
-        description: 'Immutable pact URL from the Pact Broker webhook (format: http://pact-broker.groupondev.com/pacts/provider/{provider}/consumer/{consumer}/pact-version/{sha}). Leave empty to verify all pacts.'
+        description: 'Immutable pact URL from the Pact Broker webhook (format: http://pact-broker.yourcompany.com/pacts/provider/{provider}/consumer/{consumer}/pact-version/{sha}). Leave empty to verify all pacts.'
         type: string
         required: false
         default: ''
@@ -98,7 +98,7 @@ on:
   pull_request:
 
 env:
-  PACT_BROKER_BASE_URL: http://pact-broker.groupondev.com
+  PACT_BROKER_BASE_URL: http://pact-broker.yourcompany.com
   PACT_BROKER_USERNAME: ${{ secrets.PACT_BROKER_USERNAME }}
   PACT_BROKER_PASSWORD: ${{ secrets.PACT_BROKER_PASSWORD }}
   # Use provided PROVIDER_VERSION or fall back to the SHA triggering this run.
@@ -109,25 +109,25 @@ env:
 jobs:
   contract_tests:
     name: Verify consumer pacts
-    runs-on: groupon-runner-sets-s
+    runs-on: ubuntu-latest
     # TODO: uncomment the 'container:' block for your stack.
     # IMPORTANT: use the SAME image your service already uses in its main CI pipeline.
     # Look for 'image:' or 'container:' in your existing .github/workflows/*.yml files.
     #
-    # Java/Maven (Java 21 with Maven, Groupon Artifactory settings pre-configured):
+    # Java/Maven (Java 21 with Maven, YourCompany Artifactory settings pre-configured):
     # container:
-    #   image: docker.groupondev.com/jtier/dev-java21-maven:3
+    #   image: docker.yourcompany.com/jtier/dev-java21-maven:3
     #
     # Node.js (verify the exact image tag used by your team):
     # container:
-    #   image: docker.groupondev.com/node:20
+    #   image: docker.yourcompany.com/node:20
     #
     # Ruby (check with the QA team or your existing workflows for the right image):
     # container:
-    #   image: docker.groupondev.com/ruby:3.3
+    #   image: docker.yourcompany.com/ruby:3.3
     #
     # For services with sidecar dependencies (databases, caches), use Docker Compose:
-    #   runs-on: groupon-runner-sets-xl-dind
+    #   runs-on: ubuntu-latest
     #   steps:
     #     - run: docker compose run --rm contract-tests
     steps:
@@ -195,7 +195,7 @@ jobs:
       #       echo "the contract testing pipeline is being set up. Remove \`continue-on-error\`"
       #       echo "once the can-i-deploy gate is active end-to-end."
       #       echo ""
-      #       echo "Results: http://pact-broker.groupondev.com"
+      #       echo "Results: http://pact-broker.yourcompany.com"
       #     } >> "\$GITHUB_STEP_SUMMARY"
 
       # ── Record deployment ───────────────────────────────────────────────────
@@ -208,6 +208,6 @@ jobs:
       #   with:
       #     pacticipant: "{SERVICE_NAME}"
       #     environment: staging-us-central1  # use deploy.config_key from Deploybot payload
-      #     broker-url: http://pact-broker.groupondev.com
+      #     broker-url: http://pact-broker.yourcompany.com
       #     broker-username: ${{ secrets.PACT_BROKER_USERNAME }}
       #     broker-password: ${{ secrets.PACT_BROKER_PASSWORD }}

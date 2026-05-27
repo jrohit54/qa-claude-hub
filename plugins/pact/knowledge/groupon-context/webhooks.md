@@ -1,7 +1,7 @@
 # Pact Broker Webhooks — GitHub Actions Integration
 
 > Researched and validated: 2026-04-15
-> Environment: Groupon GitHub Enterprise (github.groupondev.com) + pact-broker.groupondev.com
+> Environment: YourCompany GitHub Enterprise (github.yourcompany.com) + pact-broker.yourcompany.com
 > See also: `ci.md` for CI configuration per service (workflows, PACT_URL support, can-i-deploy status)
 
 ---
@@ -48,14 +48,14 @@ The key variable is `${pactbroker.pactUrl}`. It resolves to the immutable URL of
 **After substitution (actual HTTP request the broker sends to GitHub):**
 
 ```text
-POST https://github.groupondev.com/api/v3/repos/sox-inscope/tpis/actions/workflows/ci.yml/dispatches
+POST https://github.yourcompany.com/api/v3/repos/sox-inscope/tpis/actions/workflows/ci.yml/dispatches
 Content-Type: application/json
 Authorization: Bearer ghp_...
 
 {
   "ref": "master",
   "inputs": {
-    "PACT_URL": "http://pact-broker.groupondev.com/pacts/provider/third-party-inventory-service/consumer/breakage-reduction-service/pact-version/a3f9c1d2e5b8...",
+    "PACT_URL": "http://pact-broker.yourcompany.com/pacts/provider/third-party-inventory-service/consumer/breakage-reduction-service/pact-version/a3f9c1d2e5b8...",
     "PROVIDER_VERSION": "356bdec3c243400391f1692397103a39c07b135e"
   }
 }
@@ -75,7 +75,7 @@ Both TPIS (`ci.yml`) and VIS (`contract_tests.yml` in PR #2182) support targeted
 
 ## GitHub Actions Trigger Methods
 
-Two methods exist to trigger a GitHub Actions workflow via API. Only **workflow_dispatch** is recommended at Groupon.
+Two methods exist to trigger a GitHub Actions workflow via API. Only **workflow_dispatch** is recommended at your company.
 
 ### workflow_dispatch (recommended)
 
@@ -109,7 +109,7 @@ Two methods exist to trigger a GitHub Actions workflow via API. Only **workflow_
   ],
   "request": {
     "method": "POST",
-    "url": "https://github.groupondev.com/api/v3/repos/{org}/{repo}/actions/workflows/{workflow-filename}/dispatches",
+    "url": "https://github.yourcompany.com/api/v3/repos/{org}/{repo}/actions/workflows/{workflow-filename}/dispatches",
     "headers": {
       "content-type": "application/json",
       "authorization": "Bearer {PAT}"
@@ -157,9 +157,9 @@ The PAT used in the webhook `authorization` header must:
 2. Have the **`workflow` scope** (triggers `workflow_dispatch`) — or `repo` scope which includes it
 3. Be valid (not expired)
 
-### Secrets storage (Groupon)
+### Secrets storage (YourCompany)
 
-The repo `QA/pact-broker-secrets` on `github.groupondev.com` is the designated store for Pact Broker credentials. As of 2026-04-15, it contains only:
+The repo `QA/pact-broker-secrets` on `github.yourcompany.com` is the designated store for Pact Broker credentials. As of 2026-04-15, it contains only:
 
 | Secret | Purpose |
 |--------|---------|
@@ -169,7 +169,7 @@ The repo `QA/pact-broker-secrets` on `github.groupondev.com` is the designated s
 
 **Webhook PATs are not stored there.** This is a gap: the PATs configured in the broker's webhook `authorization` headers have no entry in `pact-broker-secrets`, no 1Password entry, and no documented owner. QAT-484 tracks the fix.
 
-### PAT inventory (Groupon)
+### PAT inventory (YourCompany)
 
 > Validated 2026-04-15: both 1Password entries tested against GHE API — both expired (401).
 > Webhooks DjSyI, XqmqAfAR, _xum9HvmH use valid tokens NOT documented in any known vault entry.
@@ -181,7 +181,7 @@ The repo `QA/pact-broker-secrets` on `github.groupondev.com` is the designated s
 | BRS→VIS (_xum9HvmH) | unknown | ✅ valid (returns 204 — fixed 2026-04-15) | not found in any vault | Token not tracked anywhere |
 | GAPI→TPIS (Ha8UTK7) | "Pact Broker token (sox-inscope)" | ✅ valid (fixed 2026-04-25, expires 2027-01-20) | "Pact Broker token (sox-inscope)" in B2B/Backend QA Squad — ✅ VALID (expires 2027-01-20) | Fixed 2026-04-25 via PUT. /execute returns 204. |
 | GAPI→orders (7h_eP6B) | c-pgoncalves | ✅ valid (PAT from "Pact Broker token (sox-inscope)", expires 2027-01-20) | "Pact Broker token (sox-inscope)" in B2B/Backend QA Squad | Created 2026-04-25. Returns 404 on /execute because pact-verify.yml not on master yet (PR #2628 pending). |
-| gha-playground (_mhkYvAC) | c-pgoncalves | ✅ valid (returns 204) | Employee/Personal access token - Github.groupondev | Valid until 2027-03-06 |
+| gha-playground (_mhkYvAC) | c-pgoncalves | ✅ valid (returns 204) | Employee/Personal access token - Github.yourcompanydev | Valid until 2027-03-06 |
 
 **1Password entries in B2B/Backend QA Squad vault:**
 
@@ -195,7 +195,7 @@ The repo `QA/pact-broker-secrets` on `github.groupondev.com` is the designated s
 > the webhooks will break silently with no way to identify or renew them.
 > A dedicated machine user with documented credentials is the only sustainable fix.
 
-> To create a PAT for a new webhook: navigate to Settings > Developer Settings > Personal Access Tokens on github.groupondev.com. Required scopes: `workflow` + `repo`.
+> To create a PAT for a new webhook: navigate to Settings > Developer Settings > Personal Access Tokens on github.yourcompany.com. Required scopes: `workflow` + `repo`.
 
 ---
 
@@ -223,7 +223,7 @@ on:
 
 jobs:
   contract-tests:
-    runs-on: groupon-runner-sets-s
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Run provider verification
@@ -378,13 +378,13 @@ Resolution path: QAT-484 creates a machine user. Once that user has Write access
 `sox-inscope/tpis`, generate a PAT with `workflow` scope and PATCH the header:
 
 ```bash
-PACT_USER=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username" --account groupon.1password.com)
-PACT_PASS=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password" --account groupon.1password.com)
+PACT_USER=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username" --account yourcompany.1password.com)
+PACT_PASS=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password" --account yourcompany.1password.com)
 NEW_PAT="github_pat_..."  # new PAT from machine user
 
 curl -s -u "$PACT_USER:$PACT_PASS" \
   -X PUT -H "Content-Type: application/json" \
-  "http://pact-broker.groupondev.com/webhooks/Ha8UTK7o4LBPazp_EX22gQ" \
+  "http://pact-broker.yourcompany.com/webhooks/Ha8UTK7o4LBPazp_EX22gQ" \
   -d "{
     \"description\": \"Trigger third-party-inventory-service CI when gapi-api-lazlo pact changes\",
     \"consumer\": { \"name\": \"gapi-api-lazlo\" },
@@ -393,7 +393,7 @@ curl -s -u "$PACT_USER:$PACT_PASS" \
     \"events\": [{ \"name\": \"contract_content_changed\" }],
     \"request\": {
       \"method\": \"POST\",
-      \"url\": \"https://github.groupondev.com/api/v3/repos/sox-inscope/tpis/actions/workflows/ci.yml/dispatches\",
+      \"url\": \"https://github.yourcompany.com/api/v3/repos/sox-inscope/tpis/actions/workflows/ci.yml/dispatches\",
       \"headers\": {
         \"content-type\": \"application/json\",
         \"authorization\": \"Bearer $NEW_PAT\"
@@ -411,7 +411,7 @@ curl -s -u "$PACT_USER:$PACT_PASS" \
 
 Note: Pact Broker returns 405 for PATCH — always use PUT with the full webhook body.
 
-Test after: `curl -s -u "$PACT_USER:$PACT_PASS" -X POST "http://pact-broker.groupondev.com/webhooks/Ha8UTK7o4LBPazp_EX22gQ/execute" | python3 -m json.tool`
+Test after: `curl -s -u "$PACT_USER:$PACT_PASS" -X POST "http://pact-broker.yourcompany.com/webhooks/Ha8UTK7o4LBPazp_EX22gQ/execute" | python3 -m json.tool`
 Expected: `"status": 204`
 
 ---
@@ -438,12 +438,12 @@ The VIS `contract_tests.yml` workflow already supports `pact_url` (lowercase) in
 After PR #2182 merges to master, apply via PUT (Pact Broker returns 405 for PATCH):
 
 ```bash
-PACT_USER=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username" --account groupon.1password.com)
-PACT_PASS=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password" --account groupon.1password.com)
+PACT_USER=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username" --account yourcompany.1password.com)
+PACT_PASS=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password" --account yourcompany.1password.com)
 
 curl -s -o /dev/null -w "%{http_code}" -u "$PACT_USER:$PACT_PASS" \
   -X PUT -H "Content-Type: application/json" \
-  "http://pact-broker.groupondev.com/webhooks/DjSyI-dYX1VeV28Z_-5FaQ" \
+  "http://pact-broker.yourcompany.com/webhooks/DjSyI-dYX1VeV28Z_-5FaQ" \
   -d '{
     "description": "Trigger voucher-inventory-service CI",
     "provider": { "name": "voucher-inventory-service" },
@@ -451,7 +451,7 @@ curl -s -o /dev/null -w "%{http_code}" -u "$PACT_USER:$PACT_PASS" \
     "events": [{ "name": "contract_content_changed" }],
     "request": {
       "method": "POST",
-      "url": "https://github.groupondev.com/api/v3/repos/sox-inscope/voucher-inventory-service/actions/workflows/contract_tests.yml/dispatches",
+      "url": "https://github.yourcompany.com/api/v3/repos/sox-inscope/voucher-inventory-service/actions/workflows/contract_tests.yml/dispatches",
       "headers": {
         "content-type": "application/json",
         "accept": "application/vnd.github.everest-preview+json",
@@ -468,7 +468,7 @@ curl -s -o /dev/null -w "%{http_code}" -u "$PACT_USER:$PACT_PASS" \
   }'
 ```
 
-Expected: `200`. Then verify: `curl -s -u "$PACT_USER:$PACT_PASS" -X POST "http://pact-broker.groupondev.com/webhooks/DjSyI-dYX1VeV28Z_-5FaQ/execute" | python3 -m json.tool`
+Expected: `200`. Then verify: `curl -s -u "$PACT_USER:$PACT_PASS" -X POST "http://pact-broker.yourcompany.com/webhooks/DjSyI-dYX1VeV28Z_-5FaQ/execute" | python3 -m json.tool`
 
 Note: input name is `pact_url` (lowercase) — matches the VIS workflow definition. The `authorization: "**********"` sentinel preserves the existing token. No consumer field: DjSyI covers all consumers (N:1 scope).
 
@@ -477,7 +477,7 @@ Also apply the same change to `_xum9HvmH` (BRS→VIS dedicated webhook):
 ```bash
 curl -s -o /dev/null -w "%{http_code}" -u "$PACT_USER:$PACT_PASS" \
   -X PUT -H "Content-Type: application/json" \
-  "http://pact-broker.groupondev.com/webhooks/_xum9HvmH4n4d-HqAnIyCg" \
+  "http://pact-broker.yourcompany.com/webhooks/_xum9HvmH4n4d-HqAnIyCg" \
   -d '{
     "description": "Trigger voucher-inventory-service CI",
     "consumer": { "name": "breakage-reduction-service" },
@@ -486,7 +486,7 @@ curl -s -o /dev/null -w "%{http_code}" -u "$PACT_USER:$PACT_PASS" \
     "events": [{ "name": "contract_content_changed" }],
     "request": {
       "method": "POST",
-      "url": "https://github.groupondev.com/api/v3/repos/sox-inscope/voucher-inventory-service/actions/workflows/contract_tests.yml/dispatches",
+      "url": "https://github.yourcompany.com/api/v3/repos/sox-inscope/voucher-inventory-service/actions/workflows/contract_tests.yml/dispatches",
       "headers": {
         "content-type": "application/json",
         "accept": "application/vnd.github.everest-preview+json",
@@ -503,7 +503,7 @@ curl -s -o /dev/null -w "%{http_code}" -u "$PACT_USER:$PACT_PASS" \
   }'
 ```
 
-Expected: `200`. Then verify: `curl -s -u "$PACT_USER:$PACT_PASS" -X POST "http://pact-broker.groupondev.com/webhooks/_xum9HvmH4n4d-HqAnIyCg/execute" | python3 -m json.tool`
+Expected: `200`. Then verify: `curl -s -u "$PACT_USER:$PACT_PASS" -X POST "http://pact-broker.yourcompany.com/webhooks/_xum9HvmH4n4d-HqAnIyCg/execute" | python3 -m json.tool`
 
 **Fix 5 (optional) — create dedicated GAPI→VIS webhook**
 
@@ -518,9 +518,9 @@ Webhook created: UUID `7h_eP6ByIV3JTYFVR4BJIQ`. PAT used: "Pact Broker token (so
 
 `/execute` test result: GHA returned 404 (Not Found) — expected, because `pact-verify.yml` does not exist on master yet (PR #2628 still open). Auth passed (no 401/403). Once PR #2628 merges, the webhook will fire and trigger provider verification automatically on the next GAPI pact change.
 
-**Note:** the broker whitelist requires `github.groupondev.com` as the host. The URL `api.github.groupondev.com` is NOT whitelisted. Always use `https://github.groupondev.com/api/v3/repos/...` for GHE webhook URLs. See pitfalls.md ("GHE API URL format in webhook configuration").
+**Note:** the broker whitelist requires `github.yourcompany.com` as the host. The URL `api.github.yourcompany.com` is NOT whitelisted. Always use `https://github.yourcompany.com/api/v3/repos/...` for GHE webhook URLs. See pitfalls.md ("GHE API URL format in webhook configuration").
 
-Test after: `curl -s -u "$PACT_USER:$PACT_PASS" -X POST "http://pact-broker.groupondev.com/webhooks/<UUID>/execute" | python3 -m json.tool`
+Test after: `curl -s -u "$PACT_USER:$PACT_PASS" -X POST "http://pact-broker.yourcompany.com/webhooks/<UUID>/execute" | python3 -m json.tool`
 Expected: `"status": 204`
 
 ---
@@ -530,17 +530,17 @@ Expected: `"status": 204`
 The pact-broker webhook is just an HTTP POST to the GitHub API. You can reproduce it exactly with curl — the only thing the broker does before firing is substitute the `${pactbroker.*}` template variables.
 
 ```bash
-GH_TOKEN=$(op read "op://Employee/Personal access token - Github.groupondev/Secrets/GITHUB_PERSONAL_ACCESS_TOKEN" \
-  --account groupon.1password.com)
+GH_TOKEN=$(op read "op://Employee/Personal access token - Github.yourcompanydev/Secrets/GITHUB_PERSONAL_ACCESS_TOKEN" \
+  --account yourcompany.1password.com)
 
 curl -X POST \
   -H "Authorization: Bearer $GH_TOKEN" \
   -H "Content-Type: application/json" \
-  "https://github.groupondev.com/api/v3/repos/{org}/{repo}/actions/workflows/{workflow}.yml/dispatches" \
+  "https://github.yourcompany.com/api/v3/repos/{org}/{repo}/actions/workflows/{workflow}.yml/dispatches" \
   -d '{
     "ref": "main",
     "inputs": {
-      "PACT_URL": "http://pact-broker.groupondev.com/pacts/provider/third-party-inventory-service/consumer/gapi-api-lazlo/latest",
+      "PACT_URL": "http://pact-broker.yourcompany.com/pacts/provider/third-party-inventory-service/consumer/gapi-api-lazlo/latest",
       "PROVIDER_VERSION": "abc123deadbeef",
       "triggered_by": "manual-simulating-pact-broker"
     }
@@ -566,7 +566,7 @@ Before firing, the broker replaces these placeholders in the webhook body:
 
 ```bash
 curl -s -H "Authorization: Bearer $GH_TOKEN" \
-  "https://github.groupondev.com/api/v3/repos/{org}/{repo}/actions/runs?per_page=3" | \
+  "https://github.yourcompany.com/api/v3/repos/{org}/{repo}/actions/runs?per_page=3" | \
   python3 -c "
 import sys, json
 for r in json.load(sys.stdin)['workflow_runs']:
@@ -581,11 +581,11 @@ for r in json.load(sys.stdin)['workflow_runs']:
 ### Via pact-broker API (execute endpoint)
 
 ```bash
-PACT_USER=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username" --account groupon.1password.com)
-PACT_PASS=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password" --account groupon.1password.com)
+PACT_USER=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username" --account yourcompany.1password.com)
+PACT_PASS=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password" --account yourcompany.1password.com)
 
 curl -s -u "$PACT_USER:$PACT_PASS" -X POST \
-  "http://pact-broker.groupondev.com/webhooks/{uuid}/execute" | python3 -m json.tool
+  "http://pact-broker.yourcompany.com/webhooks/{uuid}/execute" | python3 -m json.tool
 ```
 
 Look for `"success": true` and `"status": 204` in the response. The full request/response and logs are included.
@@ -593,13 +593,13 @@ Look for `"success": true` and `"status": 204` in the response. The full request
 ### Via GitHub API (direct trigger)
 
 ```bash
-GH_TOKEN=$(op read "op://Employee/Personal access token - Github.groupondev/Secrets/GITHUB_PERSONAL_ACCESS_TOKEN" --account groupon.1password.com)
+GH_TOKEN=$(op read "op://Employee/Personal access token - Github.yourcompanydev/Secrets/GITHUB_PERSONAL_ACCESS_TOKEN" --account yourcompany.1password.com)
 
 curl -s -o /dev/null -w "%{http_code}" \
   -X POST \
   -H "Authorization: token $GH_TOKEN" \
   -H "Content-Type: application/json" \
-  "https://github.groupondev.com/api/v3/repos/{org}/{repo}/actions/workflows/{workflow-file}/dispatches" \
+  "https://github.yourcompany.com/api/v3/repos/{org}/{repo}/actions/workflows/{workflow-file}/dispatches" \
   -d '{"ref": "main", "inputs": {"PACT_URL": "test-url", "PROVIDER_VERSION": "test-sha"}}'
 ```
 
@@ -611,24 +611,24 @@ Expected: `204`.
 
 Sandbox repository for the QA team to test GitHub Actions, webhook triggers, and CI experiments.
 
-- **URL**: https://github.groupondev.com/QA/gha-playground
+- **URL**: https://github.yourcompany.com/QA/gha-playground
 - **Purpose**: Any QA team member can test GHA ideas without touching production repos
 - **Workflow**: `.github/workflows/pact-webhook-test.yml` — accepts `workflow_dispatch` with `PACT_URL` and `PROVIDER_VERSION` inputs
-- **Runner**: `groupon-runner-sets-s` (Groupon self-hosted — required for all GHA workflows in GHE)
-- **PAT for webhook**: c-pgoncalves PAT (saved in 1Password "Employee/Personal access token - Github.groupondev") — valid until 2027-03-06
+- **Runner**: `ubuntu-latest` (YourCompany self-hosted — required for all GHA workflows in GHE)
+- **PAT for webhook**: c-pgoncalves PAT (saved in 1Password "Employee/Personal access token - Github.yourcompanydev") — valid until 2027-03-06
 - **Test webhook on broker**: `_mhkYvACOI6JaGQEc_xZtQ` (global — not scoped to any consumer/provider pair)
 
 ---
 
-## Runner Label (Groupon Standard)
+## Runner Label (YourCompany Standard)
 
 All GHA workflows in GHE must use:
 
 ```yaml
-runs-on: groupon-runner-sets-s
+runs-on: ubuntu-latest
 ```
 
-Never use `ubuntu-latest` — it will queue indefinitely. Confirmed across all Groupon repos (BRS, TPIS, GAPI, VIS, claude-hub).
+Never use `ubuntu-latest` — it will queue indefinitely. Confirmed across all YourCompany repos (BRS, TPIS, GAPI, VIS, claude-hub).
 
 ---
 
@@ -641,13 +641,13 @@ Never use `ubuntu-latest` — it will queue indefinitely. Confirmed across all G
 3. **Create webhook on pact-broker**:
 
 ```bash
-PACT_USER=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username" --account groupon.1password.com)
-PACT_PASS=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password" --account groupon.1password.com)
+PACT_USER=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username" --account yourcompany.1password.com)
+PACT_PASS=$(op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password" --account yourcompany.1password.com)
 GH_TOKEN="ghp_..."   # PAT with workflow scope
 
 curl -s -u "$PACT_USER:$PACT_PASS" \
   -X POST -H "Content-Type: application/json" \
-  "http://pact-broker.groupondev.com/webhooks" \
+  "http://pact-broker.yourcompany.com/webhooks" \
   -d "{
     \"description\": \"Trigger {provider} CI when {consumer} pact changes\",
     \"consumer\": { \"name\": \"{consumer-name}\" },
@@ -655,7 +655,7 @@ curl -s -u "$PACT_USER:$PACT_PASS" \
     \"events\": [{ \"name\": \"contract_content_changed\" }],
     \"request\": {
       \"method\": \"POST\",
-      \"url\": \"https://github.groupondev.com/api/v3/repos/{org}/{repo}/actions/workflows/{workflow}.yml/dispatches\",
+      \"url\": \"https://github.yourcompany.com/api/v3/repos/{org}/{repo}/actions/workflows/{workflow}.yml/dispatches\",
       \"headers\": {
         \"content-type\": \"application/json\",
         \"authorization\": \"Bearer \$GH_TOKEN\"
@@ -675,7 +675,7 @@ curl -s -u "$PACT_USER:$PACT_PASS" \
 
 ```bash
 curl -s -u "$PACT_USER:$PACT_PASS" -X POST \
-  "http://pact-broker.groupondev.com/webhooks/{uuid}/execute" | python3 -m json.tool
+  "http://pact-broker.yourcompany.com/webhooks/{uuid}/execute" | python3 -m json.tool
 ```
 
 5. **Confirm GHA run was created**:
@@ -683,6 +683,6 @@ curl -s -u "$PACT_USER:$PACT_PASS" -X POST \
 ```bash
 GH_TOKEN="..."
 curl -s -H "Authorization: token $GH_TOKEN" \
-  "https://github.groupondev.com/api/v3/repos/{org}/{repo}/actions/runs?per_page=3" | \
+  "https://github.yourcompany.com/api/v3/repos/{org}/{repo}/actions/runs?per_page=3" | \
   python3 -c "import sys,json; [print(r['html_url'], r['status']) for r in json.load(sys.stdin)['workflow_runs']]"
 ```

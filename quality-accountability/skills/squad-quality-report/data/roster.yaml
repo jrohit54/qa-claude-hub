@@ -11,7 +11,7 @@ scope:
 github:
   hosts:
     - "github.com"
-    - "github.groupondev.com"
+    - "github.yourcompany.com"
 
 jira:
   project_keys:

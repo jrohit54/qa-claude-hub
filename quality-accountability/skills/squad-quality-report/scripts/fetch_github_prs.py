@@ -5,7 +5,7 @@ Fetch all merged PRs authored by a given user in a date range, across any repo.
 Uses the GitHub GraphQL search API:
   query: "author:<login> is:pr is:merged merged:<start>..<end>"
 
-Works for both github.com and github.groupondev.com (via --hostname flag on gh).
+Works for both github.com and github.yourcompany.com (via --hostname flag on gh).
 
 Output per engineer: prs_<slug>.json with fields needed by downstream scripts.
 """

@@ -7,17 +7,17 @@ from scan_github import detect_pact_files, find_gaps
 
 def test_detect_pact_files_positive():
     files = [
-        "src/test/java/com/groupon/BrsProviderPactIT.java",
-        "src/main/java/com/groupon/Service.java",
-        "src/test/java/com/groupon/OtherTest.java",
+        "src/test/java/com/yourcompany/BrsProviderPactIT.java",
+        "src/main/java/com/yourcompany/Service.java",
+        "src/test/java/com/yourcompany/OtherTest.java",
     ]
     result = detect_pact_files(files)
     assert result is True
 
 def test_detect_pact_files_negative():
     files = [
-        "src/main/java/com/groupon/Service.java",
-        "src/test/java/com/groupon/ServiceTest.java",
+        "src/main/java/com/yourcompany/Service.java",
+        "src/test/java/com/yourcompany/ServiceTest.java",
     ]
     result = detect_pact_files(files)
     assert result is False

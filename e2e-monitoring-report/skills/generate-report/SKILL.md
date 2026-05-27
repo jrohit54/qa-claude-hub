@@ -3,7 +3,7 @@ name: generate-report
 description: >
   Generate an E2E production monitoring HTML report from Grafana Prometheus metrics. Shows suite health, flaky tests, repeat offenders, and key takeaways for all monitoring suites. Trigger phrases — "e2e monitoring report", "generate monitoring report", "production monitoring report", "e2e report", "monitoring health report"
 user-invocable: true
-compatibility: "Requires the Grafana MCP server (gf-prod-us-central1-mcp) connected with access to the thanos-querier Prometheus datasource. Setup guide: https://groupondev.atlassian.net/wiki/spaces/EO/pages/82729271320/Grafana+MCP+Server+-+Usage+Guidelines"
+compatibility: "Requires the Grafana MCP server (gf-prod-us-central1-mcp) connected with access to the thanos-querier Prometheus datasource. Setup guide: https://yourcompany.atlassian.net/wiki/spaces/EO/pages/82729271320/Grafana+MCP+Server+-+Usage+Guidelines"
 allowed-tools: ["mcp__gf-prod-us-central1-mcp__query_prometheus", "mcp__gf-prod-us-central1-mcp__list_prometheus_label_values", "Bash", "Read", "Write"]
 metadata:
   version: "1.0.0"

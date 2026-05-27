@@ -1,31 +1,31 @@
 # Knowledge Sources
 
 Documents the origin and update procedure for each embedded knowledge source.
-Run `bash scripts/update-sources.sh` to refresh pact-broker-actions, pact-broker-upstream, and (optionally) groupon-context in one step.
+Run `bash scripts/update-sources.sh` to refresh pact-broker-actions, pact-broker-upstream, and (optionally) yourcompany-context in one step.
 After any update: bump the patch version in `.claude-plugin/plugin.json` and submit a PR.
 
 ---
 
 ## pact-broker-infra
 
-**What**: Groupon's pact-broker deployment docs — configuration in use, operational runbook,
+**What**: Your company's pact-broker deployment docs — configuration in use, operational runbook,
 API surface, flows (can-i-deploy, webhooks, contract publishing, verification).
 
-**Source**: `github.groupondev.com/QA/pact-broker` (deployment repo)
+**Source**: `github.yourcompany.com/QA/pact-broker` (deployment repo)
 
 **How to update** (Claude can follow these steps when asked):
 
 ```bash
 # 1. Clone the repo if not already cloned (any local directory)
-gh repo clone QA/pact-broker --hostname github.groupondev.com
+gh repo clone QA/pact-broker --hostname github.yourcompany.com
 
 # 2. Update to latest main branch
 cd pact-broker
 git fetch --prune && git switch main && git pull --rebase
 
-# 3. Install the repo2docs skill (from github.com/groupon/architecture plugin)
+# 3. Install the repo2docs skill (from github.com/yourcompany/architecture plugin)
 #    Skip if already installed:
-#    /plugin install architecture@groupon
+#    /plugin install architecture@yourcompany
 #
 #    Then run repo2docs inside the pact-broker directory:
 #    claude   →   /repo2docs
@@ -35,7 +35,7 @@ git fetch --prune && git switch main && git pull --rebase
 cp -r docs/. <plugin-dir>/plugins/pact/knowledge/pact-broker-infra/
 ```
 
-**Update trigger**: Broker version upgrade at Groupon, Helm config change, runbook update.
+**Update trigger**: Broker version upgrade at your company, Helm config change, runbook update.
 
 ---
 
@@ -68,7 +68,7 @@ cp "$TMPDIR/README.md" knowledge/pact-broker-upstream/README.md
 rm -rf "$TMPDIR"
 ```
 
-**Update trigger**: When Groupon upgrades the pact-broker version. Change the tag in
+**Update trigger**: When YourCompany upgrades the pact-broker version. Change the tag in
 `scripts/update-sources.sh` and in the manual command above to the new version tag.
 
 ---
@@ -77,7 +77,7 @@ rm -rf "$TMPDIR"
 
 **What**: Reusable GitHub Actions for Pact Broker interactions (`record-deployment` action).
 
-**Source**: `github.groupondev.com/QA/pact-broker-actions`
+**Source**: `github.yourcompany.com/QA/pact-broker-actions`
 
 **How to update** (automated — Claude can run this):
 
@@ -90,13 +90,13 @@ existing action is modified.
 
 ---
 
-## groupon-context
+## yourcompany-context
 
-**What**: Groupon-specific operational knowledge — integration map, service Nirvana
+**What**: YourCompany-specific operational knowledge — integration map, service Nirvana
 checklist, webhook status, CI pattern, pitfalls, Confluence references, and the
 canonical Pact Nirvana flow diagram.
 
-**Source**: Curated snapshot. Each file documents a different aspect of the live Groupon
+**Source**: Curated snapshot. Each file documents a different aspect of the live YourCompany
 contract testing setup. The table below shows where to get current data for each file:
 
 | File | How to get current data |
@@ -114,12 +114,12 @@ contract testing setup. The table below shows where to get current data for each
 
 For any contributor (no special setup required):
 1. Gather the current data from the sources above (live Pact Broker, GHE, Confluence).
-2. Edit the relevant files directly under `plugins/pact/knowledge/groupon-context/`.
+2. Edit the relevant files directly under `plugins/pact/knowledge/yourcompany-context/`.
 3. Submit a PR to `QA/claude-hub`.
 
 For the plugin author (if you maintain a local copy of these docs):
 ```bash
-GROUPON_CONTEXT_SRC=/path/to/your/contract-testing-docs bash scripts/update-sources.sh
+COMPANY_CONTEXT_SRC=/path/to/your/contract-testing-docs bash scripts/update-sources.sh
 ```
 
 **Update trigger**: After changes to the Nirvana checklist, webhook status, or pitfall list.
@@ -143,7 +143,7 @@ GROUPON_CONTEXT_SRC=/path/to/your/contract-testing-docs bash scripts/update-sour
 
 ## Confluence Documentation
 
-**What**: The [Pact Plugin for Claude Code](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82707841031/Pact+Plugin+for+Claude+Code) page in the QAT space — scenario-oriented guide for QA team and squad developers.
+**What**: The [Pact Plugin for Claude Code](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82707841031/Pact+Plugin+for+Claude+Code) page in the QAT space — scenario-oriented guide for QA team and squad developers.
 
 **Page ID**: `82707841031`
 
@@ -152,7 +152,7 @@ GROUPON_CONTEXT_SRC=/path/to/your/contract-testing-docs bash scripts/update-sour
 Use the Atlassian MCP `updateConfluencePage` tool:
 ```
 updateConfluencePage(
-  cloudId="groupondev.atlassian.net",
+  cloudId="yourcompany.atlassian.net",
   pageId="82707841031",
   contentFormat="markdown",
   body=<updated content>,
@@ -193,7 +193,7 @@ npm install -g @mermaid-js/mermaid-cli
 bash scripts/generate-diagram.sh
 
 # 3. Update ASCII version to match:
-#    Edit knowledge/groupon-context/nirvana-flow.md
+#    Edit knowledge/yourcompany-context/nirvana-flow.md
 
 # 4. Upload the PNG to Confluence page 82707841031 as an attachment named nirvana-flow.png.
 #    The "The Pact Nirvana flow" section on that page references it by filename.
@@ -205,7 +205,7 @@ bash scripts/generate-diagram.sh
 #    Via API (requires Atlassian API token):
 #      ATLASSIAN_TOKEN=<your-token>
 #      curl -s -X POST \
-#        "https://groupondev.atlassian.net/wiki/rest/api/content/82707841031/child/attachment" \
+#        "https://yourcompany.atlassian.net/wiki/rest/api/content/82707841031/child/attachment" \
 #        -H "Authorization: Bearer $ATLASSIAN_TOKEN" \
 #        -H "X-Atlassian-Token: no-check" \
 #        -F "file=@assets/nirvana-flow.png;type=image/png" \
@@ -218,7 +218,7 @@ bash scripts/generate-diagram.sh
 #    Update the table in skills/review/SKILL.md (Output Format section)
 ```
 
-**Update trigger**: When the Pact Nirvana flow changes at Groupon — new step confirmed,
+**Update trigger**: When the Pact Nirvana flow changes at your company — new step confirmed,
 step removed, or sequence changed.
 
 ---
@@ -235,17 +235,17 @@ bash scripts/update-sources.sh
 # Step 1b: Regenerate flow diagram (if assets/nirvana-flow.mmd changed)
 bash scripts/generate-diagram.sh
 # Then:
-#   - Update knowledge/groupon-context/nirvana-flow.md ASCII version to match
+#   - Update knowledge/yourcompany-context/nirvana-flow.md ASCII version to match
 #   - Upload assets/nirvana-flow.png as an attachment to Confluence page 82707841031
 #     (replaces the previous version if the filename is the same — see "assets/nirvana-flow.mmd"
 #     section above for the UI and curl procedures)
 
 # Step 2: pact-broker-infra (requires repo2docs skill)
 # 2a. Clone or update the deployment repo:
-gh repo clone QA/pact-broker --hostname github.groupondev.com   # if not cloned yet
+gh repo clone QA/pact-broker --hostname github.yourcompany.com   # if not cloned yet
 # OR: cd pact-broker && git fetch --prune && git switch main && git pull --rebase
 
-# 2b. Run repo2docs (Claude Code skill from github.com/groupon/architecture):
+# 2b. Run repo2docs (Claude Code skill from github.com/yourcompany/architecture):
 cd pact-broker
 claude   # then invoke: /repo2docs
 
@@ -262,8 +262,8 @@ git diff plugins/pact/knowledge/
 #     webhooks.md and pact-broker-actions/record-deployment/action.yml
 #
 # Files that trigger a plan-skill review:
-#   groupon-context/architecture.md, groupon-context/ci.md, groupon-context/webhooks.md,
-#   groupon-context/nirvana-flow.md, groupon-context/pitfalls.md,
+#   yourcompany-context/architecture.md, yourcompany-context/ci.md, yourcompany-context/webhooks.md,
+#   yourcompany-context/nirvana-flow.md, yourcompany-context/pitfalls.md,
 #   pact-broker-actions/record-deployment/action.yml
 
 # Step 4: Bump patch version and commit
@@ -279,9 +279,9 @@ git push
 ```
 
 **Note on repo2docs**: The skill is distributed as part of the `architecture` plugin at
-`github.com/groupon/architecture`. Install it with:
+`github.com/yourcompany/architecture`. Install it with:
 ```bash
-/plugin install architecture@groupon
+/plugin install architecture@yourcompany
 ```
 Then run `/repo2docs` from within the target repository directory in a Claude Code session.
 
@@ -301,7 +301,7 @@ Without this, the pact-specialist agent will silently ignore the new knowledge d
 **Note on file size**: Each knowledge file loaded in Tier 1 consumes context window space. After running `/repo2docs`, verify that no individual file in `knowledge/pact-broker-infra/` exceeds approximately 500 lines. If a file is larger, split it or remove non-essential content before committing.
 
 **Files covered by Tier 1 Globs** (verified 2026-05-04):
-- `knowledge/groupon-context/` — 8 files, approximately 2,400 lines
+- `knowledge/yourcompany-context/` — 8 files, approximately 2,400 lines
 - `knowledge/pact-broker-infra/` — 11 files, approximately 700 lines
 - `knowledge/pact-broker-infra/flows/` — 7 files, approximately 260 lines
 - `knowledge/review-audit-checklist.md` — 1 file, approximately 150 lines

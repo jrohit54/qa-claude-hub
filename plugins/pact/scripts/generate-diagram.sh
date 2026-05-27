@@ -53,4 +53,4 @@ $MMDC \
 echo "Done: $OUTPUT"
 echo ""
 echo "Next: commit assets/nirvana-flow.png alongside assets/nirvana-flow.mmd"
-echo "      and update knowledge/groupon-context/nirvana-flow.md if the flow changed."
+echo "      and update knowledge/yourcompany-context/nirvana-flow.md if the flow changed."

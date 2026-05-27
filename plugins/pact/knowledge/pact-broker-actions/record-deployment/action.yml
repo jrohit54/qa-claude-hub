@@ -14,7 +14,7 @@ inputs:
   pact_broker_base_url:
     description: 'The base URL of the Pact Broker'
     required: false
-    default: 'http://pact-broker-staging.groupondev.com'
+    default: 'http://pact-broker-staging.yourcompanydev.com'
   pact_broker_username:
     description: 'Username for the Pact Broker'
     required: true
@@ -39,7 +39,7 @@ runs:
           -e PACT_BROKER_BASE_URL \
           -e PACT_BROKER_USERNAME \
           -e PACT_BROKER_PASSWORD \
-          docker.groupondev.com/pactfoundation/pact-cli:latest \
+          docker.yourcompany.com/pactfoundation/pact-cli:latest \
           pact-broker record-deployment \
           --pacticipant "$PACTICIPANT" \
           --version "$VERSION" \

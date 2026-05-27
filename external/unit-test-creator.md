@@ -13,4 +13,4 @@ Creates Jest tests for **pure functions and utilities** - data transformations, 
 
 This skill lives in the `next-pwa-app` repository:
 
-[View full skill on GitHub](https://github.groupondev.com/Mobile-Next/next-pwa-app/tree/main/.claude/skills/unit-test-creator)
+[View full skill on GitHub](https://github.yourcompany.com/Mobile-Next/next-pwa-app/tree/main/.claude/skills/unit-test-creator)

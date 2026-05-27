@@ -1,8 +1,8 @@
 ---
-title: Pact Nirvana Checklist — Groupon Reference
+title: Pact Nirvana Checklist — YourCompany Reference
 ---
 
-# Pact Nirvana at Groupon
+# Pact Nirvana at your company
 
 Pact Nirvana is the state where contract testing is fully automated and provides
 a reliable deployment safety net. Each step builds on the previous one.
@@ -41,7 +41,7 @@ ls -la spec/pacts/
 - Branch allows provider to select pacts for the consumer's main branch (`{ main_branch: true }` selector).
 - SHA version is what `can-i-deploy` and `record-deployment` track through environments.
 
-**How to verify:** Check http://pact-broker.groupondev.com — your service appears under the consumer tab with a version that looks like a SHA.
+**How to verify:** Check http://pact-broker.yourcompany.com — your service appears under the consumer tab with a version that looks like a SHA.
 
 **Legacy flag to avoid:** `--tag-with-git-branch` — this is superseded by `--branch`. Using only the tag means `{ mainBranch: true }` selector on the provider side won't work.
 
@@ -56,7 +56,7 @@ ls -la spec/pacts/
 **Why it matters:** Without published results, `can-i-deploy` always returns false for the consumer — even if the contract is satisfied.
 
 **How to verify:**
-- Check the Pact Broker matrix: http://pact-broker.groupondev.com/matrix
+- Check the Pact Broker matrix: http://pact-broker.yourcompany.com/matrix
 - Find your consumer/provider pair — it should show a green or red result, not "unverified".
 
 **Done when:** The matrix shows a verification result (pass or fail) for your consumer-provider pair.
@@ -95,7 +95,7 @@ ls -la spec/pacts/
 
 **Why it matters:** Without a webhook, the provider only verifies pacts when their own CI runs. New consumer pacts sit unverified until the next provider push — which could be days. Consumers are blocked from deploying.
 
-**Webhook pattern at Groupon:**
+**Webhook pattern at your company:**
 ```
 Consumer publishes pact → Pact Broker fires webhook →
   POST .../repos/{org}/{provider-repo}/actions/workflows/contract_tests.yml/dispatches
@@ -114,7 +114,7 @@ Consumer publishes pact → Pact Broker fires webhook →
 
 **Why it matters:** This is the core safety net. Without a blocking gate, broken contracts reach production. The entire contract testing setup is only as strong as the can-i-deploy gate.
 
-**Groupon reference:** BRS is the reference implementation — `can-i-deploy` runs with `--retry-while-unknown=30` and no `continue-on-error`. This is the target for all consumer services.
+**YourCompany reference:** BRS is the reference implementation — `can-i-deploy` runs with `--retry-while-unknown=30` and no `continue-on-error`. This is the target for all consumer services.
 
 **Done when:** `can-i-deploy` is in CI, blocking deployment, with no `continue-on-error: true`.
 
@@ -131,7 +131,7 @@ Consumer publishes pact → Pact Broker fires webhook →
 
 **Important:** Use the `deploy.config_key` environment identifier — not `deploy.kube_cluster`. Services may share a cluster but should have separate environment entries.
 
-**How to verify:** http://pact-broker.groupondev.com/environments — your service version appears under the target environment.
+**How to verify:** http://pact-broker.yourcompany.com/environments — your service version appears under the target environment.
 
 **Done when:** Every deployment pipeline (staging, production) ends with `record-deployment`.
 
@@ -144,7 +144,7 @@ Use this table to check the current state of a service:
 | Step | Check | Tool |
 |------|-------|------|
 | 1. Consumer tests | `ls target/pacts/*.json` or `ls spec/pacts/*.json` | Local run |
-| 2. Published with branch + SHA | Broker UI → consumer tab | http://pact-broker.groupondev.com |
+| 2. Published with branch + SHA | Broker UI → consumer tab | http://pact-broker.yourcompany.com |
 | 3. Verification results published | Broker matrix → green/red (not "unverified") | /matrix |
 | 4. Both selectors in provider config | Read verification test source | Code review |
 | 5. Pending + WIP enabled | Read provider config | Code review |
@@ -156,7 +156,7 @@ Use this table to check the current state of a service:
 
 ---
 
-## Groupon Reference Services
+## YourCompany Reference Services
 
 | Service | Alias | Role | Nirvana Status |
 |---------|-------|------|----------------|

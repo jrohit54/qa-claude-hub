@@ -14,7 +14,7 @@ architecture_refs:
 
 ## System Context
 
-The Pact Broker sits at the center of Groupon's consumer-driven contract testing workflow. It acts as the shared truth store that decouples consumer and provider test execution in time and space.
+The Pact Broker sits at the center of Your company's consumer-driven contract testing workflow. It acts as the shared truth store that decouples consumer and provider test execution in time and space.
 
 ```
   Consumer services          Pact Broker (this service)         Provider services
@@ -39,7 +39,7 @@ The deployed unit is a single container:
 
 | Property | Value |
 |----------|-------|
-| Image | docker-conveyor.groupondev.com/pact-foundation/pact-broker:2.135.0-pactbroker2.117.1 |
+| Image | docker-conveyor.yourcompanydev.com/pact-foundation/pact-broker:2.135.0-pactbroker2.117.1 |
 | Port | 9292 (HTTP) |
 | Replicas | 2 (fixed, staging and production) |
 | HPA | Disabled (minReplicas = maxReplicas = 2, hpaTargetUtilization: 100) |

@@ -10,7 +10,7 @@
           "members": [
             {
               "name": "Aniket Sen",
-              "email": "asen@groupon.com",
+              "email": "asen@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -20,7 +20,7 @@
             },
             {
               "name": "Juraj Javorsky",
-              "email": "c_jjavorsky@groupon.com",
+              "email": "c_jjavorsky@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -30,7 +30,7 @@
             },
             {
               "name": "Matthieu de Villele",
-              "email": "c_mdevillele@groupon.com",
+              "email": "c_mdevillele@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -40,17 +40,17 @@
             },
             {
               "name": "Milosz Gniewek",
-              "email": "c_mgniewek@groupon.com",
+              "email": "c_mgniewek@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
                 "ghe": "c-mgniewek",
-                "github": "cmgniewek-groupon"
+                "github": "cmgniewek-yourcompany"
               }
             },
             {
               "name": "Nazarii Sobchuk",
-              "email": "c_nsobchuk@groupon.com",
+              "email": "c_nsobchuk@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -60,7 +60,7 @@
             },
             {
               "name": "Piotr Brzost",
-              "email": "pbrzost@groupon.com",
+              "email": "pbrzost@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -70,7 +70,7 @@
             },
             {
               "name": "Sabin Selea",
-              "email": "c_sselea@groupon.com",
+              "email": "c_sselea@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -80,11 +80,11 @@
             },
             {
               "name": "Zev Blut",
-              "email": "zblut@groupon.com",
+              "email": "zblut@yourcompany.com",
               "role": "",
               "jira_user_id": "",
               "github_usernames": {
-                "github": "zblutgroupon"
+                "github": "zblutyourcompany"
               }
             },
             {
@@ -102,7 +102,7 @@
               "role": "Principal Engineer",
               "github_usernames": {
                 "ghe": "",
-                "github": "amatagroupon"
+                "github": "amatayourcompany"
               }
             }
           ]
@@ -112,7 +112,7 @@
           "members": [
             {
               "name": "Aleksandr Kartavchenko",
-              "email": "c_akartavchenko@groupon.com",
+              "email": "c_akartavchenko@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -122,7 +122,7 @@
             },
             {
               "name": "Mahmoud Ghonem",
-              "email": "c_mghonem@groupon.com",
+              "email": "c_mghonem@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -132,7 +132,7 @@
             },
             {
               "name": "Palvinder Kaur Bhatia",
-              "email": "pbhatia@groupon.com",
+              "email": "pbhatia@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -142,12 +142,12 @@
             },
             {
               "name": "Seth Rivers",
-              "email": "srivers@groupon.com",
+              "email": "srivers@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
                 "ghe": "srivers",
-                "github": "srivers-groupon"
+                "github": "srivers-yourcompany"
               }
             }
           ]
@@ -176,17 +176,17 @@
           "members": [
             {
               "name": "Akshit Kumar",
-              "email": "akskumar@groupon.com",
+              "email": "akskumar@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
                 "ghe": "akskumar",
-                "github": "AkshitKumarGroupon"
+                "github": "AkshitKumarYourCompany"
               }
             },
             {
               "name": "Deepak Tiwary",
-              "email": "dtiwary@groupon.com",
+              "email": "dtiwary@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -196,7 +196,7 @@
             },
             {
               "name": "Ivan Martynau",
-              "email": "c_imartynau@groupon.com",
+              "email": "c_imartynau@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -206,7 +206,7 @@
             },
             {
               "name": "Mayank Jain",
-              "email": "mjain@groupon.com",
+              "email": "mjain@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -217,34 +217,34 @@
           ],
           "repositories": [
             {
-              "name": "groupon-monorepo",
-              "fullName": "encore/groupon-monorepo",
+              "name": "yourcompany-monorepo",
+              "fullName": "encore/yourcompany-monorepo",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/encore/groupon-monorepo"
+              "url": "https://github.yourcompany.com/encore/yourcompany-monorepo"
             },
             {
               "name": "bynder-integration-service",
               "fullName": "editorial/bynder-integration-service",
               "language": "Java",
-              "url": "https://github.groupondev.com/editorial/bynder-integration-service"
+              "url": "https://github.yourcompany.com/editorial/bynder-integration-service"
             },
             {
               "name": "contract-service",
               "fullName": "sox-inscope/contract-service",
               "language": "Ruby",
-              "url": "https://github.groupondev.com/sox-inscope/contract-service"
+              "url": "https://github.yourcompany.com/sox-inscope/contract-service"
             },
             {
               "name": "metro-draft-service",
               "fullName": "sox-inscope/metro-draft-service",
               "language": "XSLT",
-              "url": "https://github.groupondev.com/sox-inscope/metro-draft-service"
+              "url": "https://github.yourcompany.com/sox-inscope/metro-draft-service"
             },
             {
               "name": "metro-ui",
               "fullName": "sox-inscope/metro-ui",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/sox-inscope/metro-ui"
+              "url": "https://github.yourcompany.com/sox-inscope/metro-ui"
             }
           ]
         },
@@ -253,7 +253,7 @@
           "members": [
             {
               "name": "Tomas Zaruba",
-              "email": "c_tzaruba@groupon.com",
+              "email": "c_tzaruba@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -277,7 +277,7 @@
           "members": [
             {
               "name": "Datta Maddala",
-              "email": "dmaddala@groupon.com",
+              "email": "dmaddala@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -287,17 +287,17 @@
             },
             {
               "name": "Rakesh Haridas",
-              "email": "rharidas@groupon.com",
+              "email": "rharidas@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
                 "ghe": "rharidas",
-                "github": "rharidas-groupon"
+                "github": "rharidas-yourcompany"
               }
             },
             {
               "name": "Ravi Kumar",
-              "email": "kumarra@groupon.com",
+              "email": "kumarra@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "6102c58b3900e60070a7037f",
               "github_usernames": {
@@ -307,7 +307,7 @@
             },
             {
               "name": "Vijayamoorthy R",
-              "email": "viramamoorthy@groupon.com",
+              "email": "viramamoorthy@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -317,7 +317,7 @@
             },
             {
               "name": "Ravindra Kumar",
-              "email": "ravikumar@groupon.com",
+              "email": "ravikumar@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:29df6cba-1632-48fa-8ec0-e26154d639e2",
               "github_usernames": {
@@ -328,21 +328,21 @@
           ]
         },
         {
-          "name": "GrouponIQ",
+          "name": "your QA platform",
           "members": [
             {
               "name": "Ajri Silhasi",
-              "email": "c_asilhasi@groupon.com",
+              "email": "c_asilhasi@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
                 "ghe": "c-asilhasi",
-                "github": "ajrisylhasiGroupon"
+                "github": "ajrisylhasiYourCompany"
               }
             },
             {
               "name": "Lukas Baliak",
-              "email": "c_lbaliak@groupon.com",
+              "email": "c_lbaliak@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -352,27 +352,27 @@
             },
             {
               "name": "Marek Mojzis",
-              "email": "c_mmojzis@groupon.com",
+              "email": "c_mmojzis@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
                 "ghe": "c-mmojzis",
-                "github": "c-mmojzis-groupon"
+                "github": "c-mmojzis-yourcompany"
               }
             },
             {
               "name": "Michael Pocar",
-              "email": "c_mpocar@groupon.com",
+              "email": "c_mpocar@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
                 "ghe": "c-mpocar",
-                "github": "mpocar-groupon"
+                "github": "mpocar-yourcompany"
               }
             },
             {
               "name": "Mikulas Hayek",
-              "email": "c_mhayek@groupon.com",
+              "email": "c_mhayek@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -382,7 +382,7 @@
             },
             {
               "name": "Nick Pokhilko",
-              "email": "c_npokhilko@groupon.com",
+              "email": "c_npokhilko@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -392,21 +392,21 @@
             },
             {
               "name": "Tomas Pruha",
-              "email": "c_tpruha@groupon.com",
+              "email": "c_tpruha@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
                 "ghe": "",
-                "github": "tpruha-groupon"
+                "github": "tpruha-yourcompany"
               }
             }
           ],
           "repositories": [
             {
-              "name": "groupon-monorepo",
-              "fullName": "encore/groupon-monorepo",
+              "name": "yourcompany-monorepo",
+              "fullName": "encore/yourcompany-monorepo",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/encore/groupon-monorepo"
+              "url": "https://github.yourcompany.com/encore/yourcompany-monorepo"
             }
           ]
         },
@@ -415,7 +415,7 @@
           "members": [
             {
               "name": "Bhawani Pratap Singh",
-              "email": "bpratapsingh@groupon.com",
+              "email": "bpratapsingh@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -425,7 +425,7 @@
             },
             {
               "name": "Cristiano Dias Santos Seabra",
-              "email": "c_cdiassantosseabra@groupon.com",
+              "email": "c_cdiassantosseabra@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -435,7 +435,7 @@
             },
             {
               "name": "Deepak Brahmania",
-              "email": "dbrahmania@groupon.com",
+              "email": "dbrahmania@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -445,7 +445,7 @@
             },
             {
               "name": "Harsh Agarwal",
-              "email": "haagarwal@groupon.com",
+              "email": "haagarwal@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -455,7 +455,7 @@
             },
             {
               "name": "Luis Nuno Cavadas Serralheiro",
-              "email": "c_lcavadasserralheir@groupon.com",
+              "email": "c_lcavadasserralheir@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -465,7 +465,7 @@
             },
             {
               "name": "Sanath Salil Raghavan",
-              "email": "ssalil@groupon.com",
+              "email": "ssalil@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -475,7 +475,7 @@
             },
             {
               "name": "Tomas Petrik",
-              "email": "c_tpetrik@groupon.com",
+              "email": "c_tpetrik@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -490,7 +490,7 @@
           "members": [
             {
               "name": "Amit Patil",
-              "email": "amipatil@groupon.com",
+              "email": "amipatil@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -500,7 +500,7 @@
             },
             {
               "name": "Ankur Goyal",
-              "email": "agoyal@groupon.com",
+              "email": "agoyal@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -510,7 +510,7 @@
             },
             {
               "name": "Ashwinkrishna M",
-              "email": "akrishnam@groupon.com",
+              "email": "akrishnam@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -520,7 +520,7 @@
             },
             {
               "name": "Kumar Ankit",
-              "email": "kankit@groupon.com",
+              "email": "kankit@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -530,7 +530,7 @@
             },
             {
               "name": "Nirajkumar Shelke",
-              "email": "nshelke@groupon.com",
+              "email": "nshelke@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -540,7 +540,7 @@
             },
             {
               "name": "Niveditha Ramegowda",
-              "email": "niver@groupon.com",
+              "email": "niver@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -550,7 +550,7 @@
             },
             {
               "name": "Srilakshmi K S",
-              "email": "sriks@groupon.com",
+              "email": "sriks@yourcompany.com",
               "role": "lead-engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -560,7 +560,7 @@
             },
             {
               "name": "Utkarsh Pathak",
-              "email": "upathak@groupon.com",
+              "email": "upathak@yourcompany.com",
               "role": "lead-engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -574,7 +574,7 @@
               "name": "SFDC",
               "fullName": "sox-inscope/SFDC",
               "language": "Apex",
-              "url": "https://github.groupondev.com/sox-inscope/SFDC"
+              "url": "https://github.yourcompany.com/sox-inscope/SFDC"
             }
           ]
         },
@@ -583,7 +583,7 @@
           "members": [
             {
               "name": "Josef Sima",
-              "email": "jsima@groupon.com",
+              "email": "jsima@yourcompany.com",
               "role": "",
               "jira_user_id": "",
               "github_usernames": {
@@ -602,7 +602,7 @@
           "members": [
             {
               "name": "Agnideep Bagchi",
-              "email": "abagchi@groupon.com",
+              "email": "abagchi@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:ee0fa77c",
               "github_usernames": {
@@ -612,7 +612,7 @@
             },
             {
               "name": "Minas Arustamyan",
-              "email": "c_marustamyan@groupon.com",
+              "email": "c_marustamyan@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": "712020:4ec551ba",
               "github_usernames": {
@@ -627,7 +627,7 @@
           "members": [
             {
               "name": "Akshay Katoch",
-              "email": "akatoch@groupon.com",
+              "email": "akatoch@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:ededf550",
               "github_usernames": {
@@ -637,7 +637,7 @@
             },
             {
               "name": "Ivar Johansson",
-              "email": "ijohansson@groupon.com",
+              "email": "ijohansson@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "61847ae0",
               "github_usernames": {
@@ -647,7 +647,7 @@
             },
             {
               "name": "Jakub Sutak",
-              "email": "c_jsutak@groupon.com",
+              "email": "c_jsutak@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:7eb3ecb9",
               "github_usernames": {
@@ -657,7 +657,7 @@
             },
             {
               "name": "Karthick Jayakumar",
-              "email": "kajayakumar@groupon.com",
+              "email": "kajayakumar@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:7471a3bd",
               "github_usernames": {
@@ -667,7 +667,7 @@
             },
             {
               "name": "Marcos Garcia",
-              "email": "marcgarcia@groupon.com",
+              "email": "marcgarcia@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "6102c72b",
               "github_usernames": {
@@ -677,7 +677,7 @@
             },
             {
               "name": "Michal Ufnal",
-              "email": "c_mufnal@groupon.com",
+              "email": "c_mufnal@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:29cd8574",
               "github_usernames": {
@@ -687,7 +687,7 @@
             },
             {
               "name": "Minas Arustamyan",
-              "email": "c_marustamyan@groupon.com",
+              "email": "c_marustamyan@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": "712020:4ec551ba",
               "github_usernames": {
@@ -697,7 +697,7 @@
             },
             {
               "name": "Richard Downes",
-              "email": "rdownes@groupon.com",
+              "email": "rdownes@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "557058:8a9b018e",
               "github_usernames": {
@@ -711,61 +711,61 @@
               "name": "coupons-ui",
               "fullName": "Coupons/coupons-ui",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/Coupons/coupons-ui"
+              "url": "https://github.yourcompany.com/Coupons/coupons-ui"
             },
             {
               "name": "coupons-cachefiller",
               "fullName": "Coupons/coupons-cachefiller",
               "language": "C#",
-              "url": "https://github.groupondev.com/Coupons/coupons-cachefiller"
+              "url": "https://github.yourcompany.com/Coupons/coupons-cachefiller"
             },
             {
               "name": "coupons-cc",
               "fullName": "Coupons/coupons-cc",
               "language": "C#",
-              "url": "https://github.groupondev.com/Coupons/coupons-cc"
+              "url": "https://github.yourcompany.com/Coupons/coupons-cc"
             },
             {
               "name": "coupons-shared",
               "fullName": "Coupons/coupons-shared",
               "language": "C#",
-              "url": "https://github.groupondev.com/Coupons/coupons-shared"
+              "url": "https://github.yourcompany.com/Coupons/coupons-shared"
             },
             {
               "name": "genie-extension",
               "fullName": "Coupons/genie-extension",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/Coupons/genie-extension"
+              "url": "https://github.yourcompany.com/Coupons/genie-extension"
             },
             {
               "name": "vouchercloud-idl",
               "fullName": "Coupons/vouchercloud-idl",
               "language": "C#",
-              "url": "https://github.groupondev.com/Coupons/vouchercloud-idl"
+              "url": "https://github.yourcompany.com/Coupons/vouchercloud-idl"
             },
             {
               "name": "vouchercloud-android",
               "fullName": "Coupons/vouchercloud-android",
               "language": "Java",
-              "url": "https://github.groupondev.com/Coupons/vouchercloud-android"
+              "url": "https://github.yourcompany.com/Coupons/vouchercloud-android"
             },
             {
               "name": "vouchercloud-ios",
               "fullName": "Coupons/vouchercloud-ios",
               "language": "Objective-C",
-              "url": "https://github.groupondev.com/Coupons/vouchercloud-ios"
+              "url": "https://github.yourcompany.com/Coupons/vouchercloud-ios"
             },
             {
               "name": "ad-inventory",
               "fullName": "sox-inscope/ad-inventory",
               "language": "Java",
-              "url": "https://github.groupondev.com/sox-inscope/ad-inventory"
+              "url": "https://github.yourcompany.com/sox-inscope/ad-inventory"
             },
             {
               "name": "ai-reporting",
               "fullName": "sox-inscope/ai-reporting",
               "language": "Java",
-              "url": "https://github.groupondev.com/sox-inscope/ai-reporting"
+              "url": "https://github.yourcompany.com/sox-inscope/ai-reporting"
             }
           ]
         },
@@ -774,7 +774,7 @@
           "members": [
             {
               "name": "Patryk Kotarski",
-              "email": "c_pkotarski@groupon.com",
+              "email": "c_pkotarski@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:767d03c1",
               "github_usernames": {
@@ -784,7 +784,7 @@
             },
             {
               "name": "Adam Korinek",
-              "email": "akorinek@groupon.com",
+              "email": "akorinek@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": "63cb6afb2c6573abb08e0dd7",
               "github_usernames": {
@@ -798,7 +798,7 @@
               "name": "echelon",
               "fullName": "Mobile-Next/echelon",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/Mobile-Next/echelon"
+              "url": "https://github.yourcompany.com/Mobile-Next/echelon"
             }
           ]
         },
@@ -807,7 +807,7 @@
           "members": [
             {
               "name": "Andrei Sofineti",
-              "email": "asofineti@groupon.com",
+              "email": "asofineti@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -817,7 +817,7 @@
             },
             {
               "name": "Costel Ignat",
-              "email": "c_coignat@groupon.com",
+              "email": "c_coignat@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -827,7 +827,7 @@
             },
             {
               "name": "Dan Albotean",
-              "email": "c_dalbotean@groupon.com",
+              "email": "c_dalbotean@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -837,7 +837,7 @@
             },
             {
               "name": "Diana Mihai",
-              "email": "c_diamihai@groupon.com",
+              "email": "c_diamihai@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -847,7 +847,7 @@
             },
             {
               "name": "Nicolae Mocanasu",
-              "email": "c_nmocanasu@groupon.com",
+              "email": "c_nmocanasu@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -861,13 +861,13 @@
               "name": "android-consumer",
               "fullName": "mobile/android-consumer",
               "language": "Java",
-              "url": "https://github.groupondev.com/mobile/android-consumer"
+              "url": "https://github.yourcompany.com/mobile/android-consumer"
             },
             {
               "name": "ios-consumer",
               "fullName": "mobile/ios-consumer",
               "language": "Swift",
-              "url": "https://github.groupondev.com/mobile/ios-consumer"
+              "url": "https://github.yourcompany.com/mobile/ios-consumer"
             }
           ]
         },
@@ -876,7 +876,7 @@
           "members": [
             {
               "name": "Jakub Holaza",
-              "email": "c_jholaza@groupon.com",
+              "email": "c_jholaza@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "63a4fbac6ad11358a0976a43",
               "github_usernames": {
@@ -886,7 +886,7 @@
             },
             {
               "name": "Josef Dolezal",
-              "email": "jdolezal@groupon.com",
+              "email": "jdolezal@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -896,7 +896,7 @@
             },
             {
               "name": "Krzysztof Kowalski",
-              "email": "c_kkowalski@groupon.com",
+              "email": "c_kkowalski@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -906,7 +906,7 @@
             },
             {
               "name": "Maksym Hlushkov",
-              "email": "mhlushkov@groupon.com",
+              "email": "mhlushkov@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:dd097ea6-106b-4259-889f-40e6e77ac71e",
               "github_usernames": {
@@ -916,7 +916,7 @@
             },
             {
               "name": "Martin Kraina",
-              "email": "c_makraina@groupon.com",
+              "email": "c_makraina@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:79f0becf-4563-4d9c-8ae8-97368213b105",
               "github_usernames": {
@@ -926,7 +926,7 @@
             },
             {
               "name": "Abraham Thiao",
-              "email": "c_athiao@groupon.com",
+              "email": "c_athiao@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:f724a8dd-b98f-403a-8728-e124d7be8033",
               "github_usernames": {
@@ -940,7 +940,7 @@
               "name": "next-pwa-app",
               "fullName": "Mobile-Next/next-pwa-app",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/Mobile-Next/next-pwa-app"
+              "url": "https://github.yourcompany.com/Mobile-Next/next-pwa-app"
             }
           ]
         },
@@ -949,7 +949,7 @@
           "members": [
             {
               "name": "Lukas Vaic",
-              "email": "c_lvaic@groupon.com",
+              "email": "c_lvaic@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "63002a772e3849d137788e75",
               "github_usernames": {
@@ -959,7 +959,7 @@
             },
             {
               "name": "Mikita Hancharou",
-              "email": "c_mhancharou@groupon.com",
+              "email": "c_mhancharou@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:c972cd62-2cf3-4437-b78a-4e576e82dfb5",
               "github_usernames": {
@@ -969,7 +969,7 @@
             },
             {
               "name": "Richard Trembecky",
-              "email": "rtrembecky@groupon.com",
+              "email": "rtrembecky@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -979,7 +979,7 @@
             },
             {
               "name": "Tomas Slama",
-              "email": "c_tslama@groupon.com",
+              "email": "c_tslama@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -989,7 +989,7 @@
             },
             {
               "name": "Peter Hlavena",
-              "email": "phlavena@groupon.com",
+              "email": "phlavena@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": "712020:2ff0d2c4-0aeb-4aad-8663-8c11be98df1e",
               "github_usernames": {
@@ -1004,7 +1004,7 @@
           "members": [
             {
               "name": "Andre de Albuquerque",
-              "email": "c_adealbuquerque@groupon.com",
+              "email": "c_adealbuquerque@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1014,7 +1014,7 @@
             },
             {
               "name": "Jack Ford",
-              "email": "jaford@groupon.com",
+              "email": "jaford@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1024,7 +1024,7 @@
             },
             {
               "name": "Jakub Skorepa",
-              "email": "jskorepa@groupon.com",
+              "email": "jskorepa@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1034,7 +1034,7 @@
             },
             {
               "name": "Lukas Maska",
-              "email": "c_lmaska@groupon.com",
+              "email": "c_lmaska@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1044,7 +1044,7 @@
             },
             {
               "name": "Roman Pikna",
-              "email": "c_rpikna@groupon.com",
+              "email": "c_rpikna@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1054,7 +1054,7 @@
             },
             {
               "name": "Tanmay Awasthi",
-              "email": "tawasthi@groupon.com",
+              "email": "tawasthi@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": "6102c18afc68c10069997fbb",
               "github_usernames": {
@@ -1069,17 +1069,17 @@
           "members": [
             {
               "name": "Ivan Garcia Maya",
-              "email": "imaya@groupon.com",
+              "email": "imaya@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "5f9c81c5c9b15a0078c5c688",
               "github_usernames": {
                 "ghe": "imaya",
-                "github": "IvanGroupon"
+                "github": "IvanYourCompany"
               }
             },
             {
               "name": "James Hill",
-              "email": "jahill@groupon.com",
+              "email": "jahill@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "70121:b30ce3ee-7b25-49fe-8f1e-5db8e86fc443",
               "github_usernames": {
@@ -1089,7 +1089,7 @@
             },
             {
               "name": "Mahesh Chandak",
-              "email": "mchandak@groupon.com",
+              "email": "mchandak@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:6d3f5187-83dd-43d2-9bb3-e5d3283bae77",
               "github_usernames": {
@@ -1099,7 +1099,7 @@
             },
             {
               "name": "Robbie Lynch",
-              "email": "rlynch@groupon.com",
+              "email": "rlynch@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1109,7 +1109,7 @@
             },
             {
               "name": "Adam Korinek",
-              "email": "akorinek@groupon.com",
+              "email": "akorinek@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": "63cb6afb2c6573abb08e0dd7",
               "github_usernames": {
@@ -1123,7 +1123,7 @@
               "name": "next-pwa-app",
               "fullName": "Mobile-Next/next-pwa-app",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/Mobile-Next/next-pwa-app"
+              "url": "https://github.yourcompany.com/Mobile-Next/next-pwa-app"
             }
           ]
         },
@@ -1132,17 +1132,17 @@
           "members": [
             {
               "name": "Andres Camera Martinez",
-              "email": "acameramartinez@groupon.com",
+              "email": "acameramartinez@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
                 "ghe": "acameramartinez",
-                "github": "Andres-Camera-Groupon"
+                "github": "Andres-Camera-YourCompany"
               }
             },
             {
               "name": "Michal Hybler",
-              "email": "c_mhybler@groupon.com",
+              "email": "c_mhybler@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1152,7 +1152,7 @@
             },
             {
               "name": "Somu Kumar",
-              "email": "sokumar@groupon.com",
+              "email": "sokumar@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1162,7 +1162,7 @@
             },
             {
               "name": "Zdenek Philipp",
-              "email": "zphilipp@groupon.com",
+              "email": "zphilipp@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:65558512-53bb-4f24-8741-dbf27fd0e303",
               "github_usernames": {
@@ -1172,7 +1172,7 @@
             },
             {
               "name": "Roman Dusek",
-              "email": "rdusek@groupon.com",
+              "email": "rdusek@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:1c2e4770-7607-424f-9465-a9294f584f51",
               "github_usernames": {
@@ -1187,7 +1187,7 @@
           "members": [
             {
               "name": "Tomas Rous",
-              "email": "trous@groupon.com",
+              "email": "trous@yourcompany.com",
               "role": "Director, B2C Tribe",
               "jira_user_id": null,
               "github_usernames": {
@@ -1207,28 +1207,28 @@
           "members": [
             {
               "name": "Abhishek Kumar",
-              "email": "abhishekumar@groupon.com",
+              "email": "abhishekumar@yourcompany.com",
               "role": "",
               "jira_user_id": "6073f15b9d131b0074d5701f",
               "github_usernames": {}
             },
             {
               "name": "Gabriela Alice da Silva",
-              "email": "gdasilva@groupon.com",
+              "email": "gdasilva@yourcompany.com",
               "role": "",
               "jira_user_id": "70121:3d3b5269-5733-4f7f-b8dc-98132bf11593",
               "github_usernames": {}
             },
             {
               "name": "Kamil Radziszewski",
-              "email": "c_kradziszewski@groupon.com",
+              "email": "c_kradziszewski@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:21ea90f1-1d83-448e-baa8-071951b1181b",
               "github_usernames": {}
             },
             {
               "name": "Talex Maxim",
-              "email": "c_tmaxim@groupon.com",
+              "email": "c_tmaxim@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:0dfec077-6240-416d-acf1-5b37f59af95e",
               "github_usernames": {}
@@ -1240,49 +1240,49 @@
           "members": [
             {
               "name": "Dan Serban Tarmure",
-              "email": "c_dtarmure@groupon.com",
+              "email": "c_dtarmure@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:de241453-a123-4997-b80c-e81671316d00",
               "github_usernames": {}
             },
             {
               "name": "Edson Ribeiro Junior",
-              "email": "c_eribeirojunior@groupon.com",
+              "email": "c_eribeirojunior@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:5b9b0792-f1fe-42f4-bbc2-36cc359aad19",
               "github_usernames": {}
             },
             {
               "name": "M Jayaseelan",
-              "email": "jayam@groupon.com",
+              "email": "jayam@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:51d9537c-ec51-48d7-ba1f-43b784b23405",
               "github_usernames": {}
             },
             {
               "name": "Matias Picco",
-              "email": "c_mapicco@groupon.com",
+              "email": "c_mapicco@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:8264cea5-b8d2-4db2-96ea-a6da5232d24c",
               "github_usernames": {}
             },
             {
               "name": "Nicholas Simmonds",
-              "email": "c_nsimmonds@groupon.com",
+              "email": "c_nsimmonds@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:0b70ca01-c6fd-46d7-aa30-749544cbe807",
               "github_usernames": {}
             },
             {
               "name": "Ricardo Herrera",
-              "email": "c_rherrera@groupon.com",
+              "email": "c_rherrera@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:6767048f-ca5a-4d0f-90af-525aaa2551fc",
               "github_usernames": {}
             },
             {
               "name": "Sher Hafiz Muhammad Falak",
-              "email": "c_hsher@groupon.com",
+              "email": "c_hsher@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:054a8ee2-ebf8-4ad9-b08a-2dd63789512a",
               "github_usernames": {
@@ -1296,14 +1296,14 @@
           "members": [
             {
               "name": "Bogdan Rada",
-              "email": "c_brada@groupon.com",
+              "email": "c_brada@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:2e8c5a7f-0a08-4b2f-af12-5ab7471eac3c",
               "github_usernames": {}
             },
             {
               "name": "Iulia Cata",
-              "email": "c_icata@groupon.com",
+              "email": "c_icata@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:ee4efc39-b205-4f0c-b5bb-4dc34e975fd7",
               "github_usernames": {}
@@ -1315,42 +1315,42 @@
           "members": [
             {
               "name": "Alin Grecu",
-              "email": "c_agrecu@groupon.com",
+              "email": "c_agrecu@yourcompany.com",
               "role": "",
               "jira_user_id": "6408ee694d5e4b44e234d83f",
               "github_usernames": {}
             },
             {
               "name": "Clarisse Sauvage",
-              "email": "csauvage@groupon.com",
+              "email": "csauvage@yourcompany.com",
               "role": "",
               "jira_user_id": "619cea01ef18ca007113e7c5",
               "github_usernames": {}
             },
             {
               "name": "Conor Farrell",
-              "email": "confarrell@groupon.com",
+              "email": "confarrell@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c019ae72b2006f1009c4",
               "github_usernames": {}
             },
             {
               "name": "Ishwarya Mullai Selvapandian",
-              "email": "iselvapandian@groupon.com",
+              "email": "iselvapandian@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c3ae6051c5006a9f2b12",
               "github_usernames": {}
             },
             {
               "name": "Jiri Broulik",
-              "email": "c_jbroulik@groupon.com",
+              "email": "c_jbroulik@yourcompany.com",
               "role": "",
               "jira_user_id": "63eb17ff3030fa7db808ba85",
               "github_usernames": {}
             },
             {
               "name": "Sidiney Crescencio",
-              "email": "c_screscencio@groupon.com",
+              "email": "c_screscencio@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:8cf4bf5b-fe60-4509-ba98-c887a6dccf75",
               "github_usernames": {
@@ -1364,56 +1364,56 @@
           "members": [
             {
               "name": "Bruno Miguel",
-              "email": "c_bmiguel@groupon.com",
+              "email": "c_bmiguel@yourcompany.com",
               "role": "",
               "jira_user_id": "626347ca0f5cf5006980d724",
               "github_usernames": {}
             },
             {
               "name": "Chetan Yadav",
-              "email": "chyadav@groupon.com",
+              "email": "chyadav@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:adf98c51-23c2-4f17-94df-bb2133adf925",
               "github_usernames": {}
             },
             {
               "name": "Filippos Kalamidas",
-              "email": "fkalamidas@groupon.com",
+              "email": "fkalamidas@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c6386051c5006a9f4b93",
               "github_usernames": {}
             },
             {
               "name": "Kharthigeyan Satyamurthy",
-              "email": "khsatyamurthy@groupon.com",
+              "email": "khsatyamurthy@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:9571b0c5-ea3d-4a8e-a5e2-89e2bff63e0a",
               "github_usernames": {}
             },
             {
               "name": "Manimaran Subramanian",
-              "email": "msubramanian@groupon.com",
+              "email": "msubramanian@yourcompany.com",
               "role": "",
               "jira_user_id": "5b202100467c9a09caa6f47d",
               "github_usernames": {}
             },
             {
               "name": "Mohamedmoosa J",
-              "email": "mohjamal@groupon.com",
+              "email": "mohjamal@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:f1563099-9fac-4a25-8a5d-34a8e115576e",
               "github_usernames": {}
             },
             {
               "name": "Ruchi S Agarwal",
-              "email": "rsagarwal@groupon.com",
+              "email": "rsagarwal@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:abfbe432-1a6e-45a1-af5a-7945618a36ed",
               "github_usernames": {}
             },
             {
               "name": "Venkata Vijay Krishna Gadde",
-              "email": "vgadde@groupon.com",
+              "email": "vgadde@yourcompany.com",
               "role": "",
               "jira_user_id": "614d24ceaea6880072793437",
               "github_usernames": {}
@@ -1425,70 +1425,70 @@
           "members": [
             {
               "name": "Barnali Basu",
-              "email": "bbasu@groupon.com",
+              "email": "bbasu@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c50e4e8d8d00693d7f76",
               "github_usernames": {}
             },
             {
               "name": "Brian Ospina",
-              "email": "c_bospina@groupon.com",
+              "email": "c_bospina@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:0fc4f1ac-91e4-4a38-a39d-c2e6b53c892e",
               "github_usernames": {}
             },
             {
               "name": "Catherine Byrne Crowley",
-              "email": "cabyrne@groupon.com",
+              "email": "cabyrne@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c5c1fc68c1006999b4a6",
               "github_usernames": {}
             },
             {
               "name": "Gavin Kelly",
-              "email": "gakelly@groupon.com",
+              "email": "gakelly@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c333627b560068ca8d24",
               "github_usernames": {}
             },
             {
               "name": "Gopi Krishna S",
-              "email": "gops@groupon.com",
+              "email": "gops@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:a5895f65-6370-4f09-848b-3b6e431e818b",
               "github_usernames": {}
             },
             {
               "name": "Liam Dunne",
-              "email": "ldunne@groupon.com",
+              "email": "ldunne@yourcompany.com",
               "role": "",
               "jira_user_id": "60aeb7de39ab6f00712405e6",
               "github_usernames": {}
             },
             {
               "name": "Malleswari Kolavennu",
-              "email": "mkolavennu@groupon.com",
+              "email": "mkolavennu@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:c3a84c8e-3576-4db1-a7ca-912bde3082b5",
               "github_usernames": {}
             },
             {
               "name": "Sandhya Ashokan",
-              "email": "sharish@groupon.com",
+              "email": "sharish@yourcompany.com",
               "role": "",
               "jira_user_id": "5e8c2461f5bd7d0b87b3a807",
               "github_usernames": {}
             },
             {
               "name": "Vikas Bisht",
-              "email": "vibisht@groupon.com",
+              "email": "vibisht@yourcompany.com",
               "role": "",
               "jira_user_id": "614b79ecaea6880072671929",
               "github_usernames": {}
             },
             {
               "name": "Nathan Long",
-              "email": "nlong@groupon.com",
+              "email": "nlong@yourcompany.com",
               "role": "",
               "jira_user_id": "",
               "github_usernames": {
@@ -1502,7 +1502,7 @@
           "members": [
             {
               "name": "Gopinath B",
-              "email": "gopb@groupon.com",
+              "email": "gopb@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:62c89a80-3d88-420c-831c-80d0637bbec0",
               "github_usernames": {}
@@ -1514,14 +1514,14 @@
           "members": [
             {
               "name": "Fabian Pierre Pena Jacobo",
-              "email": "c_fpenajacobo@groupon.com",
+              "email": "c_fpenajacobo@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:95663c31-b6d8-47ee-9a3e-f610f2a1e875",
               "github_usernames": {}
             },
             {
               "name": "Martin McCarthy",
-              "email": "mamccarthy@groupon.com",
+              "email": "mamccarthy@yourcompany.com",
               "role": "",
               "jira_user_id": "62011996f5d29a0068fa7701",
               "github_usernames": {}
@@ -1538,28 +1538,28 @@
           "members": [
             {
               "name": "Josef Pokorny",
-              "email": "jopokorny@groupon.com",
+              "email": "jopokorny@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:45dae446-4e99-443d-a254-a733a6e06e45",
               "github_usernames": {}
             },
             {
               "name": "Rajesh R",
-              "email": "rajesr@groupon.com",
+              "email": "rajesr@yourcompany.com",
               "role": "",
               "jira_user_id": "63692521c383ad84214618ea",
               "github_usernames": {}
             },
             {
               "name": "Ranjith Kantamneni",
-              "email": "rkantamneni@groupon.com",
+              "email": "rkantamneni@yourcompany.com",
               "role": "",
               "jira_user_id": "70121:dfd054c2-147f-4809-8785-690a8418fe03",
               "github_usernames": {}
             },
             {
               "name": "Saurabh Verma",
-              "email": "sauverma@groupon.com",
+              "email": "sauverma@yourcompany.com",
               "role": "",
               "jira_user_id": "5b3cd9846e9a0b2e46a46ce6",
               "github_usernames": {}
@@ -1571,28 +1571,28 @@
           "members": [
             {
               "name": "Katerina Pinova",
-              "email": "c_kpinova@groupon.com",
+              "email": "c_kpinova@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:38ca46e3-45c6-4ad1-8e30-50bfcd963427",
               "github_usernames": {}
             },
             {
               "name": "Michal Charvat",
-              "email": "c_mcharvat@groupon.com",
+              "email": "c_mcharvat@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:1cfb7509-5bd5-46e7-a1c1-e3d93c5a720a",
               "github_usernames": {}
             },
             {
               "name": "Patricia Gogova",
-              "email": "pgogova@groupon.com",
+              "email": "pgogova@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:f3c98f6c-00b0-4f3f-b000-a378019e17c3",
               "github_usernames": {}
             },
             {
               "name": "Thiliban Varadarajan",
-              "email": "thv@groupon.com",
+              "email": "thv@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c1c2eb7aef0069a57dea",
               "github_usernames": {}
@@ -1604,35 +1604,35 @@
           "members": [
             {
               "name": "Alejandro Valle",
-              "email": "avalle@groupon.com",
+              "email": "avalle@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:c808d041-d162-4a47-8865-bf0041865f68",
               "github_usernames": {}
             },
             {
               "name": "Aleksandra Czepierga",
-              "email": "aczepierga@groupon.com",
+              "email": "aczepierga@yourcompany.com",
               "role": "",
               "jira_user_id": "5e7da648dde7030c4f2b8087",
               "github_usernames": {}
             },
             {
               "name": "Mohamed Zulkifl",
-              "email": "mzulkifl@groupon.com",
+              "email": "mzulkifl@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:a5fec0af-3f98-4c45-9c91-7536fab1f6a0",
               "github_usernames": {}
             },
             {
               "name": "Pavel Stepanek",
-              "email": "c_pstepanek@groupon.com",
+              "email": "c_pstepanek@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:483117ce-99bc-4790-a2f9-da194adb3450",
               "github_usernames": {}
             },
             {
               "name": "Saurav Sneh",
-              "email": "sasneh@groupon.com",
+              "email": "sasneh@yourcompany.com",
               "role": "",
               "jira_user_id": "6225f2adc4d0fe0069552fa0",
               "github_usernames": {}
@@ -1644,28 +1644,28 @@
           "members": [
             {
               "name": "Daniel Herzog",
-              "email": "dherzog@groupon.com",
+              "email": "dherzog@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:60b684b4-a031-4f5e-b06a-9b16230ff68c",
               "github_usernames": {}
             },
             {
               "name": "Jan Nekola",
-              "email": "c_jnekola@groupon.com",
+              "email": "c_jnekola@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:bcf731d4-4dc2-4855-9a2d-8b5c0723b475",
               "github_usernames": {}
             },
             {
               "name": "Pavel Cernik",
-              "email": "pcernik@groupon.com",
+              "email": "pcernik@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:b07b8260-31bf-498e-a5fd-c9b9b9067dce",
               "github_usernames": {}
             },
             {
               "name": "Radomir Vychodil",
-              "email": "rvychodil@groupon.com",
+              "email": "rvychodil@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:1e22b250-e934-4c15-a6b6-dc70b0d8617b",
               "github_usernames": {}
@@ -1677,28 +1677,28 @@
           "members": [
             {
               "name": "Matej Vidim",
-              "email": "mvidim@groupon.com",
+              "email": "mvidim@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:ee30b555-4fdb-4458-a93c-fa048efc97c5",
               "github_usernames": {}
             },
             {
               "name": "Miroslav Strba",
-              "email": "c_mstrba@groupon.com",
+              "email": "c_mstrba@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:492c06c6-2e06-49ef-a649-f63fbdbae817",
               "github_usernames": {}
             },
             {
               "name": "Piyus Kumar Rout",
-              "email": "pkumarrout@groupon.com",
+              "email": "pkumarrout@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:0aaf435e-d94d-476a-979c-fa3c726e375e",
               "github_usernames": {}
             },
             {
               "name": "Roopinder Kishore",
-              "email": "rkishore@groupon.com",
+              "email": "rkishore@yourcompany.com",
               "role": "",
               "jira_user_id": "613ab1a2bba6c7006a4d8e3f",
               "github_usernames": {}
@@ -1715,7 +1715,7 @@
           "members": [
             {
               "name": "Aleksei Dorofeev",
-              "email": "c_adorofeev@groupon.com",
+              "email": "c_adorofeev@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:bdfd6676-4dc6-40a5-a5db-f39e65d16a52",
               "github_usernames": {
@@ -1725,7 +1725,7 @@
             },
             {
               "name": "Lukas Figura",
-              "email": "c_lfigura@groupon.com",
+              "email": "c_lfigura@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -1735,7 +1735,7 @@
             },
             {
               "name": "Martin Ragan",
-              "email": "c_mragan@groupon.com",
+              "email": "c_mragan@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:9052e0df-7e31-42ff-ac72-0e686800fbd2",
               "github_usernames": {
@@ -1745,7 +1745,7 @@
             },
             {
               "name": "Michal Truhan",
-              "email": "c_mtruhan@groupon.com",
+              "email": "c_mtruhan@yourcompany.com",
               "role": "engineer",
               "jira_user_id": "712020:5f89ee36-5f63-4c03-a980-51b6071e1cc5",
               "github_usernames": {
@@ -1759,13 +1759,13 @@
               "name": "next-pwa-app",
               "fullName": "Mobile-Next/next-pwa-app",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/Mobile-Next/next-pwa-app"
+              "url": "https://github.yourcompany.com/Mobile-Next/next-pwa-app"
             },
             {
               "name": "api-lazlo-client",
               "fullName": "itier-service-clients/api-lazlo-client",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/itier-service-clients/api-lazlo-client"
+              "url": "https://github.yourcompany.com/itier-service-clients/api-lazlo-client"
             }
           ]
         },
@@ -1774,7 +1774,7 @@
           "members": [
             {
               "name": "Abhishek Gupta",
-              "email": "abhgupta@groupon.com",
+              "email": "abhgupta@yourcompany.com",
               "role": "lead-engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1784,7 +1784,7 @@
             },
             {
               "name": "Gopakumar Kunduveedu",
-              "email": "gkk@groupon.com",
+              "email": "gkk@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1794,7 +1794,7 @@
             },
             {
               "name": "Indresh Srivastava",
-              "email": "isrivastava@groupon.com",
+              "email": "isrivastava@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1804,7 +1804,7 @@
             },
             {
               "name": "Mohsin Moideen T",
-              "email": "mmoideent@groupon.com",
+              "email": "mmoideent@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1814,7 +1814,7 @@
             },
             {
               "name": "Ragavendra Selvam S",
-              "email": "rsubramani@groupon.com",
+              "email": "rsubramani@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1824,7 +1824,7 @@
             },
             {
               "name": "Saud Alam",
-              "email": "ssaudalam@groupon.com",
+              "email": "ssaudalam@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1834,7 +1834,7 @@
             },
             {
               "name": "Sibani Prasad Dash",
-              "email": "sdash@groupon.com",
+              "email": "sdash@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -1844,12 +1844,12 @@
             },
             {
               "name": "Vicki Liu",
-              "email": "vliu@groupon.com",
+              "email": "vliu@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
                 "ghe": "vliu",
-                "github": "vliu-groupon"
+                "github": "vliu-yourcompany"
               }
             }
           ]
@@ -1859,7 +1859,7 @@
           "members": [
             {
               "name": "Abhishek Gupta",
-              "email": "abhgupta@groupon.com",
+              "email": "abhgupta@yourcompany.com",
               "role": "lead-engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1869,7 +1869,7 @@
             },
             {
               "name": "Arnima Aggarwal",
-              "email": "araggarwal@groupon.com",
+              "email": "araggarwal@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1879,17 +1879,17 @@
             },
             {
               "name": "Arunabh Pandey",
-              "email": "arpandey@groupon.com",
+              "email": "arpandey@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
                 "ghe": "arpandey",
-                "github": "arpandey-groupon"
+                "github": "arpandey-yourcompany"
               }
             },
             {
               "name": "Dhirendrakumar Ram",
-              "email": "dram@groupon.com",
+              "email": "dram@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -1899,7 +1899,7 @@
             },
             {
               "name": "Hitesh Kalra",
-              "email": "hkalra@groupon.com",
+              "email": "hkalra@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1909,7 +1909,7 @@
             },
             {
               "name": "Prarthana .",
-              "email": "prart@groupon.com",
+              "email": "prart@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -1919,12 +1919,12 @@
             },
             {
               "name": "Roland Abou Younes",
-              "email": "c_rabouyounes@groupon.com",
+              "email": "c_rabouyounes@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
                 "ghe": "c-rabouyounes",
-                "github": "RolandGroupon"
+                "github": "RolandYourCompany"
               }
             }
           ],
@@ -1933,37 +1933,37 @@
               "name": "orders",
               "fullName": "sox-inscope/orders",
               "language": "Ruby",
-              "url": "https://github.groupondev.com/sox-inscope/orders"
+              "url": "https://github.yourcompany.com/sox-inscope/orders"
             },
             {
               "name": "orders-ext",
               "fullName": "orders/orders-ext",
               "language": "Ruby",
-              "url": "https://github.groupondev.com/orders/orders-ext"
+              "url": "https://github.yourcompany.com/orders/orders-ext"
             },
             {
               "name": "billing-record-service",
               "fullName": "Intl-Checkout/billing-record-service",
               "language": "Java",
-              "url": "https://github.groupondev.com/Intl-Checkout/billing-record-service"
+              "url": "https://github.yourcompany.com/Intl-Checkout/billing-record-service"
             },
             {
               "name": "clo-service",
               "fullName": "sox-inscope/clo-service",
               "language": "Ruby",
-              "url": "https://github.groupondev.com/sox-inscope/clo-service"
+              "url": "https://github.yourcompany.com/sox-inscope/clo-service"
             },
             {
               "name": "fraud-arbiter",
               "fullName": "fraud/fraud-arbiter",
               "language": "Ruby",
-              "url": "https://github.groupondev.com/fraud/fraud-arbiter"
+              "url": "https://github.yourcompany.com/fraud/fraud-arbiter"
             },
             {
               "name": "giftcard_service",
               "fullName": "sox-inscope/giftcard_service",
               "language": "Ruby",
-              "url": "https://github.groupondev.com/sox-inscope/giftcard_service"
+              "url": "https://github.yourcompany.com/sox-inscope/giftcard_service"
             }
           ]
         }
@@ -1977,42 +1977,42 @@
           "members": [
             {
               "name": "Anjana Janardanan M M",
-              "email": "ajanardananmm@groupon.com",
+              "email": "ajanardananmm@yourcompany.com",
               "role": "",
               "jira_user_id": "622b2a4ba687c5006a636479",
               "github_usernames": {}
             },
             {
               "name": "Deepak Mahato",
-              "email": "demahato@groupon.com",
+              "email": "demahato@yourcompany.com",
               "role": "",
               "jira_user_id": "6102bfe34e8d8d00693d3ce3",
               "github_usernames": {}
             },
             {
               "name": "Kishore Bandaru",
-              "email": "kbandaru@groupon.com",
+              "email": "kbandaru@yourcompany.com",
               "role": "",
               "jira_user_id": "602579e298875800689f1223",
               "github_usernames": {}
             },
             {
               "name": "M Danish Siddiqui",
-              "email": "mdans@groupon.com",
+              "email": "mdans@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:b6b29cfc-acbe-4efd-8af6-f8fde11bc7fd",
               "github_usernames": {}
             },
             {
               "name": "Shankar Golla",
-              "email": "shgolla@groupon.com",
+              "email": "shgolla@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:582af63b-53b9-4b16-95e1-a72403656a86",
               "github_usernames": {}
             },
             {
               "name": "Wilbrown Fernandes",
-              "email": "wifernandes@groupon.com",
+              "email": "wifernandes@yourcompany.com",
               "role": "",
               "jira_user_id": "613ab6ce70405d00680be12b",
               "github_usernames": {}
@@ -2024,28 +2024,28 @@
           "members": [
             {
               "name": "Gokulvel Subramani",
-              "email": "gsubramani@groupon.com",
+              "email": "gsubramani@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c5f475ad960069e6270b",
               "github_usernames": {}
             },
             {
               "name": "Mayank Sharma",
-              "email": "maysharma@groupon.com",
+              "email": "maysharma@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:778951e8-7458-41c9-93ae-9d59a813252b",
               "github_usernames": {}
             },
             {
               "name": "Pratyush Raizada",
-              "email": "praizada@groupon.com",
+              "email": "praizada@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c36ce6e6f80071b697c3",
               "github_usernames": {}
             },
             {
               "name": "Sait Dogan",
-              "email": "sdogan@groupon.com",
+              "email": "sdogan@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c3dfeb7aef0069a59901",
               "github_usernames": {}
@@ -2057,35 +2057,35 @@
           "members": [
             {
               "name": "Aaditya Raj",
-              "email": "aaraj@groupon.com",
+              "email": "aaraj@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c50fec92ab0070831bb6",
               "github_usernames": {}
             },
             {
               "name": "Colin Wright",
-              "email": "cwright@groupon.com",
+              "email": "cwright@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c8238ad5b60070a53071",
               "github_usernames": {}
             },
             {
               "name": "Divanshu Kapoor",
-              "email": "dkapoor@groupon.com",
+              "email": "dkapoor@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:35d3b9e5-3397-4d96-af61-0d7c4469a30f",
               "github_usernames": {}
             },
             {
               "name": "Harshal Patil",
-              "email": "hpatil@groupon.com",
+              "email": "hpatil@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:d6f996f7-0e0d-484a-81c2-fc2796dd25f5",
               "github_usernames": {}
             },
             {
               "name": "Mehmet Aktas",
-              "email": "c_maktas@groupon.com",
+              "email": "c_maktas@yourcompany.com",
               "role": "",
               "jira_user_id": "6218adea6b7e24006a7bba51",
               "github_usernames": {}
@@ -2097,56 +2097,56 @@
           "members": [
             {
               "name": "Aditya Jajpure",
-              "email": "ajajpure@groupon.com",
+              "email": "ajajpure@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c907eb7aef0069a5d8fb",
               "github_usernames": {}
             },
             {
               "name": "Arivoli Venkatesan",
-              "email": "arvenkatesan@groupon.com",
+              "email": "arvenkatesan@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:ada51de6-1802-4b68-a16f-d32807c7c2c4",
               "github_usernames": {}
             },
             {
               "name": "Gabriel Roberto Pendiuk",
-              "email": "c_gpendiuk@groupon.com",
+              "email": "c_gpendiuk@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:5c73a501-f23b-4583-b1d1-bde58dd4a761",
               "github_usernames": {}
             },
             {
               "name": "Jaji Venkatesh",
-              "email": "e_jvenkatesh@groupon.com",
+              "email": "e_jvenkatesh@yourcompany.com",
               "role": "",
               "jira_user_id": "621416ac802e76007547d9bd",
               "github_usernames": {}
             },
             {
               "name": "Pratheek Muskula",
-              "email": "prmuskula@groupon.com",
+              "email": "prmuskula@yourcompany.com",
               "role": "",
               "jira_user_id": "5fc546940dd553006fbbe0d6",
               "github_usernames": {}
             },
             {
               "name": "Pratyush Raizada",
-              "email": "praizada@groupon.com",
+              "email": "praizada@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c36ce6e6f80071b697c3",
               "github_usernames": {}
             },
             {
               "name": "Shivam Pandey",
-              "email": "spandey@groupon.com",
+              "email": "spandey@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:868d4fa8-4669-4776-8c36-e28303305b9d",
               "github_usernames": {}
             },
             {
               "name": "svc pre",
-              "email": "svc_pre@groupon.com",
+              "email": "svc_pre@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c01b8ad5b60070a4c7d0",
               "github_usernames": {}
@@ -2158,49 +2158,49 @@
           "members": [
             {
               "name": "Akshay Padiyar",
-              "email": "apadiyar@groupon.com",
+              "email": "apadiyar@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c1fefc68c100699985c2",
               "github_usernames": {}
             },
             {
               "name": "Ashwini Patil",
-              "email": "aspatil@groupon.com",
+              "email": "aspatil@yourcompany.com",
               "role": "",
               "jira_user_id": "610f15d36051c5006a22d660",
               "github_usernames": {}
             },
             {
               "name": "Evion Cane",
-              "email": "c_ecane@groupon.com",
+              "email": "c_ecane@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:05b86df1-da63-4e1b-8b45-acebf1ee27c5",
               "github_usernames": {}
             },
             {
               "name": "Ihor Nosach",
-              "email": "c_inosach@groupon.com",
+              "email": "c_inosach@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:d9cc458f-a537-482d-9c31-8405024590d4",
               "github_usernames": {}
             },
             {
               "name": "James Dempsey",
-              "email": "jdempsey@groupon.com",
+              "email": "jdempsey@yourcompany.com",
               "role": "",
               "jira_user_id": "62464a77f40798007056e496",
               "github_usernames": {}
             },
             {
               "name": "Ravikumar Padala",
-              "email": "rpadala@groupon.com",
+              "email": "rpadala@yourcompany.com",
               "role": "",
               "jira_user_id": "5b20234985f7f7170d7ecb33",
               "github_usernames": {}
             },
             {
               "name": "Sinchana Shantha Kumar",
-              "email": "sikumar@groupon.com",
+              "email": "sikumar@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c8d375ad960069e64c7c",
               "github_usernames": {}
@@ -2217,21 +2217,21 @@
           "members": [
             {
               "name": "Greg Kabulski",
-              "email": "gkabulski@groupon.com",
+              "email": "gkabulski@yourcompany.com",
               "role": "",
               "jira_user_id": "5b2017176116e24d2bfc8cca",
               "github_usernames": {}
             },
             {
               "name": "Manoj Gadi",
-              "email": "mgadi@groupon.com",
+              "email": "mgadi@yourcompany.com",
               "role": "",
               "jira_user_id": "5b20161f19a35054ca963a84",
               "github_usernames": {}
             },
             {
               "name": "Rico Hollatz",
-              "email": "rico.hollatz@groupon.com",
+              "email": "rico.hollatz@yourcompany.com",
               "role": "",
               "jira_user_id": "5b2025958b08c009c48b176e",
               "github_usernames": {}
@@ -2243,56 +2243,56 @@
           "members": [
             {
               "name": "Anup Junagade",
-              "email": "ajunagade@groupon.com",
+              "email": "ajunagade@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c3e76051c5006a9f2dfb",
               "github_usernames": {}
             },
             {
               "name": "Arkadzi Salnikau",
-              "email": "c_asalnikau@groupon.com",
+              "email": "c_asalnikau@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:e3137c91-2010-4b02-8fab-a8610ecc3dd7",
               "github_usernames": {}
             },
             {
               "name": "Bogdan Rada",
-              "email": "c_brada@groupon.com",
+              "email": "c_brada@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:2e8c5a7f-0a08-4b2f-af12-5ab7471eac3c",
               "github_usernames": {}
             },
             {
               "name": "Brian Gray",
-              "email": "bgray@groupon.com",
+              "email": "bgray@yourcompany.com",
               "role": "",
               "jira_user_id": "70121:9f4aca8b-5567-4809-9876-8eff564df547",
               "github_usernames": {}
             },
             {
               "name": "Mateus Veloso Felipe",
-              "email": "c_mvelosofelipe@groupon.com",
+              "email": "c_mvelosofelipe@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:dbf77c73-43ce-4e6e-bae0-5a51442c92fc",
               "github_usernames": {}
             },
             {
               "name": "Rares Petric",
-              "email": "c_rpetric@groupon.com",
+              "email": "c_rpetric@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c458a539cb00684a71ed",
               "github_usernames": {}
             },
             {
               "name": "Salvador Di Renzo",
-              "email": "c_sdirenzo@groupon.com",
+              "email": "c_sdirenzo@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:6f01f38b-76a1-45d2-9fa9-8f70decb4d7c",
               "github_usernames": {}
             },
             {
               "name": "Sanny Muharem",
-              "email": "e_smuharem@groupon.com",
+              "email": "e_smuharem@yourcompany.com",
               "role": "",
               "jira_user_id": "712020:7d757a7c-abb6-4aca-be01-ba9b68592855",
               "github_usernames": {}
@@ -2304,21 +2304,21 @@
           "members": [
             {
               "name": "Bart Robinson",
-              "email": "barobinson@groupon.com",
+              "email": "barobinson@yourcompany.com",
               "role": "",
               "jira_user_id": "6102c58bec92ab0070832206",
               "github_usernames": {}
             },
             {
               "name": "Jeff Horn",
-              "email": "jehorn@groupon.com",
+              "email": "jehorn@yourcompany.com",
               "role": "",
               "jira_user_id": "621cf8e49c3cce006949fb87",
               "github_usernames": {}
             },
             {
               "name": "Mathew Komyanek",
-              "email": "mkomyanek@groupon.com",
+              "email": "mkomyanek@yourcompany.com",
               "role": "",
               "jira_user_id": "557058:445ba153-0d48-4263-ab7e-62e3da0e5976",
               "github_usernames": {}
@@ -2335,7 +2335,7 @@
           "members": [
             {
               "name": "Chetanya Gupta",
-              "email": "chegupta@groupon.com",
+              "email": "chegupta@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2345,7 +2345,7 @@
             },
             {
               "name": "Dagmar Trabal\u00edkov\u00e1",
-              "email": "dtrabalikova@groupon.com",
+              "email": "dtrabalikova@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2355,7 +2355,7 @@
             },
             {
               "name": "Deepak Joshi",
-              "email": "dejoshi@groupon.com",
+              "email": "dejoshi@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2365,7 +2365,7 @@
             },
             {
               "name": "Mohit Agarwal",
-              "email": "mohagarwal@groupon.com",
+              "email": "mohagarwal@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2375,7 +2375,7 @@
             },
             {
               "name": "Stefan Bertos",
-              "email": "sbertos@groupon.com",
+              "email": "sbertos@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -2385,7 +2385,7 @@
             },
             {
               "name": "Tomas Marinak",
-              "email": "c_tmarinak@groupon.com",
+              "email": "c_tmarinak@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2400,7 +2400,7 @@
           "members": [
             {
               "name": "Bubesh P",
-              "email": "bubp@groupon.com",
+              "email": "bubp@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2410,7 +2410,7 @@
             },
             {
               "name": "Jakub Krhovjak",
-              "email": "c_jkrhovjak@groupon.com",
+              "email": "c_jkrhovjak@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2420,7 +2420,7 @@
             },
             {
               "name": "Rajesh kumar Dubey",
-              "email": "rajdubey@groupon.com",
+              "email": "rajdubey@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -2430,7 +2430,7 @@
             },
             {
               "name": "Sridhar Vinodarao",
-              "email": "svinodarao@groupon.com",
+              "email": "svinodarao@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2445,7 +2445,7 @@
           "members": [
             {
               "name": "Deepak Joshi",
-              "email": "dejoshi@groupon.com",
+              "email": "dejoshi@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2455,7 +2455,7 @@
             },
             {
               "name": "Dennis Otto",
-              "email": "c_dotto@groupon.com",
+              "email": "c_dotto@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2465,7 +2465,7 @@
             },
             {
               "name": "Rahul Agrawal",
-              "email": "rahagrawal@groupon.com",
+              "email": "rahagrawal@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2475,7 +2475,7 @@
             },
             {
               "name": "Xiaochuan Sun",
-              "email": "xsun@groupon.com",
+              "email": "xsun@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2489,25 +2489,25 @@
               "name": "tpis",
               "fullName": "sox-inscope/tpis",
               "language": "Java",
-              "url": "https://github.groupondev.com/sox-inscope/tpis"
+              "url": "https://github.yourcompany.com/sox-inscope/tpis"
             },
             {
               "name": "voucher-inventory-service",
               "fullName": "sox-inscope/voucher-inventory-service",
               "language": "Ruby",
-              "url": "https://github.groupondev.com/sox-inscope/voucher-inventory-service"
+              "url": "https://github.yourcompany.com/sox-inscope/voucher-inventory-service"
             },
             {
               "name": "checkout-reloaded",
               "fullName": "workflow/checkout-reloaded",
               "language": "JavaScript",
-              "url": "https://github.groupondev.com/workflow/checkout-reloaded"
+              "url": "https://github.yourcompany.com/workflow/checkout-reloaded"
             },
             {
-              "name": "mygroupons",
-              "fullName": "redemption/mygroupons",
+              "name": "myyourcompanys",
+              "fullName": "redemption/myyourcompanys",
               "language": "JavaScript",
-              "url": "https://github.groupondev.com/redemption/mygroupons"
+              "url": "https://github.yourcompany.com/redemption/myyourcompanys"
             }
           ]
         },
@@ -2516,7 +2516,7 @@
           "members": [
             {
               "name": "Prabakaran Santhalingam",
-              "email": "psanthalingam@groupon.com",
+              "email": "psanthalingam@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2526,7 +2526,7 @@
             },
             {
               "name": "Radovan Smitala",
-              "email": "c_rsmitala@groupon.com",
+              "email": "c_rsmitala@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2536,7 +2536,7 @@
             },
             {
               "name": "Shubham Gupta",
-              "email": "shubgupta@groupon.com",
+              "email": "shubgupta@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2546,7 +2546,7 @@
             },
             {
               "name": "Sibasish Subhadarshee",
-              "email": "ssubhadarshee@groupon.com",
+              "email": "ssubhadarshee@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2556,7 +2556,7 @@
             },
             {
               "name": "Sparsh Duggal",
-              "email": "sduggal@groupon.com",
+              "email": "sduggal@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2566,7 +2566,7 @@
             },
             {
               "name": "Vaibhav Arora",
-              "email": "vaarora@groupon.com",
+              "email": "vaarora@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -2576,7 +2576,7 @@
             },
             {
               "name": "Vishnu Satheesan",
-              "email": "vsatheesan@groupon.com",
+              "email": "vsatheesan@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2586,7 +2586,7 @@
             },
             {
               "name": "Yash Gagneja",
-              "email": "ygagneja@groupon.com",
+              "email": "ygagneja@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2600,31 +2600,31 @@
               "name": "epods",
               "fullName": "sox-inscope/epods",
               "language": "Java",
-              "url": "https://github.groupondev.com/sox-inscope/epods"
+              "url": "https://github.yourcompany.com/sox-inscope/epods"
             },
             {
               "name": "ingestion-jtier",
               "fullName": "sox-inscope/ingestion-jtier",
               "language": "Java",
-              "url": "https://github.groupondev.com/sox-inscope/ingestion-jtier"
+              "url": "https://github.yourcompany.com/sox-inscope/ingestion-jtier"
             },
             {
               "name": "partner-service",
               "fullName": "sox-inscope/partner-service",
               "language": "Java",
-              "url": "https://github.groupondev.com/sox-inscope/partner-service"
+              "url": "https://github.yourcompany.com/sox-inscope/partner-service"
             },
             {
               "name": "bookability-dashboard",
               "fullName": "3PIP-CBE/bookability-dashboard",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/3PIP-CBE/bookability-dashboard"
+              "url": "https://github.yourcompany.com/3PIP-CBE/bookability-dashboard"
             },
             {
               "name": "itier-3pip",
               "fullName": "engage/itier-3pip",
               "language": "JavaScript",
-              "url": "https://github.groupondev.com/engage/itier-3pip"
+              "url": "https://github.yourcompany.com/engage/itier-3pip"
             }
           ]
         },
@@ -2633,7 +2633,7 @@
           "members": [
             {
               "name": "Ankur Ojha",
-              "email": "anojha@groupon.com",
+              "email": "anojha@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2643,7 +2643,7 @@
             },
             {
               "name": "Bhargav Khamar",
-              "email": "bhkhamar@groupon.com",
+              "email": "bhkhamar@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2653,7 +2653,7 @@
             },
             {
               "name": "Himanshu Prakash Jain",
-              "email": "hijain@groupon.com",
+              "email": "hijain@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -2663,7 +2663,7 @@
             },
             {
               "name": "Petr Holecek",
-              "email": "c_pholecek@groupon.com",
+              "email": "c_pholecek@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2673,7 +2673,7 @@
             },
             {
               "name": "Prateek Srivastava",
-              "email": "psrivastava@groupon.com",
+              "email": "psrivastava@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2687,31 +2687,31 @@
               "name": "push-infrastructure",
               "fullName": "Rocketman/push-infrastructure",
               "language": "Java",
-              "url": "https://github.groupondev.com/Rocketman/push-infrastructure"
+              "url": "https://github.yourcompany.com/Rocketman/push-infrastructure"
             },
             {
               "name": "mailman",
               "fullName": "Rocketman/mailman",
               "language": "Java",
-              "url": "https://github.groupondev.com/Rocketman/mailman"
+              "url": "https://github.yourcompany.com/Rocketman/mailman"
             },
             {
               "name": "CampaignManagement",
               "fullName": "Push/CampaignManagement",
               "language": "CoffeeScript",
-              "url": "https://github.groupondev.com/Push/CampaignManagement"
+              "url": "https://github.yourcompany.com/Push/CampaignManagement"
             },
             {
               "name": "arbitration-service",
               "fullName": "Push/arbitration-service",
               "language": "Go",
-              "url": "https://github.groupondev.com/Push/arbitration-service"
+              "url": "https://github.yourcompany.com/Push/arbitration-service"
             },
             {
               "name": "global_subscription_service",
               "fullName": "subscription/global_subscription_service",
               "language": "Java",
-              "url": "https://github.groupondev.com/subscription/global_subscription_service"
+              "url": "https://github.yourcompany.com/subscription/global_subscription_service"
             }
           ]
         },
@@ -2720,7 +2720,7 @@
           "members": [
             {
               "name": "Aishwary Kumar Jain",
-              "email": "aijain@groupon.com",
+              "email": "aijain@yourcompany.com",
               "role": "lead-engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2730,7 +2730,7 @@
             },
             {
               "name": "Himanshu Prakash Jain",
-              "email": "hijain@groupon.com",
+              "email": "hijain@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": null,
               "github_usernames": {
@@ -2740,7 +2740,7 @@
             },
             {
               "name": "Ishan Gupta",
-              "email": "igupta@groupon.com",
+              "email": "igupta@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2750,7 +2750,7 @@
             },
             {
               "name": "Shreyansh Sharma",
-              "email": "shresharma@groupon.com",
+              "email": "shresharma@yourcompany.com",
               "role": "engineer",
               "jira_user_id": null,
               "github_usernames": {
@@ -2764,25 +2764,25 @@
               "name": "incentive-service",
               "fullName": "sox-inscope/incentive-service",
               "language": "Java",
-              "url": "https://github.groupondev.com/sox-inscope/incentive-service"
+              "url": "https://github.yourcompany.com/sox-inscope/incentive-service"
             },
             {
               "name": "dynamic_pricing",
               "fullName": "sox-inscope/dynamic_pricing",
               "language": "Java",
-              "url": "https://github.groupondev.com/sox-inscope/dynamic_pricing"
+              "url": "https://github.yourcompany.com/sox-inscope/dynamic_pricing"
             },
             {
               "name": "message-service",
               "fullName": "crm/message-service",
               "language": "Java",
-              "url": "https://github.groupondev.com/crm/message-service"
+              "url": "https://github.yourcompany.com/crm/message-service"
             },
             {
               "name": "badges",
               "fullName": "deal-platform/badges",
               "language": "Java",
-              "url": "https://github.groupondev.com/deal-platform/badges"
+              "url": "https://github.yourcompany.com/deal-platform/badges"
             }
           ]
         }
@@ -2796,7 +2796,7 @@
           "members": [
             {
               "name": "Anupam Biswas",
-              "email": "abiswas@groupon.com",
+              "email": "abiswas@yourcompany.com",
               "role": "",
               "jira_user_id": "",
               "github_usernames": {
@@ -2836,7 +2836,7 @@
               "role": "Product Manager",
               "github_usernames": {
                 "ghe": "",
-                "github": "hajekvojtech-groupon"
+                "github": "hajekvojtech-yourcompany"
               }
             }
           ]
@@ -2851,29 +2851,29 @@
           "members": [
             {
               "name": "Bogdan Spuze",
-              "email": "c_bspuze@groupon.com",
+              "email": "c_bspuze@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": "712020:aa484836-96a3-419a-b914-bd60330b755a",
               "github_usernames": {
                 "ghe": "",
-                "github": "bspuze-groupon"
+                "github": "bspuze-yourcompany"
               },
               "seniority": null
             },
             {
               "name": "Jacek Maciag",
-              "email": "c_jmaciag@groupon.com",
+              "email": "c_jmaciag@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:c5b90163-510e-427b-89ab-34cd4a072cb6",
               "github_usernames": {
                 "ghe": "c-jmaciag",
-                "github": "jacek-maciag-groupon"
+                "github": "jacek-maciag-yourcompany"
               },
               "seniority": "senior"
             },
             {
               "name": "Paulo Goncalves",
-              "email": "c_pgoncalves@groupon.com",
+              "email": "c_pgoncalves@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:802f3477-ad3d-4a48-afeb-57608ceb9041",
               "github_usernames": {
@@ -2884,7 +2884,7 @@
             },
             {
               "name": "Ramses Almeida",
-              "email": "c_ralmeida@groupon.com",
+              "email": "c_ralmeida@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:0910c6dd-b9c5-4da4-a447-e9c4b579e14a",
               "github_usernames": {
@@ -2895,40 +2895,40 @@
             },
             {
               "name": "Thialison Souza",
-              "email": "c_tsouza@groupon.com",
+              "email": "c_tsouza@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:4181570f-6234-4515-82f8-e0a271b773dc",
               "github_usernames": {
                 "ghe": "c-tsouza",
-                "github": "thialison-groupon"
+                "github": "thialison-yourcompany"
               },
               "seniority": "senior"
             }
           ],
           "repositories": [
             {
-              "name": "groupon-monorepo",
-              "fullName": "encore/groupon-monorepo",
+              "name": "yourcompany-monorepo",
+              "fullName": "encore/yourcompany-monorepo",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/encore/groupon-monorepo"
+              "url": "https://github.yourcompany.com/encore/yourcompany-monorepo"
             },
             {
               "name": "merchant-center-web",
               "fullName": "merchant-experience/merchant-center-web",
               "language": "TypeScript",
-              "url": "https://github.groupondev.com/merchant-experience/merchant-center-web"
+              "url": "https://github.yourcompany.com/merchant-experience/merchant-center-web"
             },
             {
               "name": "pact-broker",
               "fullName": "QA/pact-broker",
               "language": "Shell",
-              "url": "https://github.groupondev.com/QA/pact-broker"
+              "url": "https://github.yourcompany.com/QA/pact-broker"
             },
             {
               "name": "voucher-inventory-service",
               "fullName": "sox-inscope/voucher-inventory-service",
               "language": "Ruby",
-              "url": "https://github.groupondev.com/sox-inscope/voucher-inventory-service"
+              "url": "https://github.yourcompany.com/sox-inscope/voucher-inventory-service"
             }
           ]
         },
@@ -2937,7 +2937,7 @@
           "members": [
             {
               "name": "Aliaksandr Nahai",
-              "email": "c_anahai@groupon.com",
+              "email": "c_anahai@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:6f95d1c4-d9e7-46e2-8f7d-d97646998d68",
               "github_usernames": {
@@ -2948,7 +2948,7 @@
             },
             {
               "name": "Ece Akcicek",
-              "email": "c_eakcicek@groupon.com",
+              "email": "c_eakcicek@yourcompany.com",
               "role": "engineering-manager",
               "jira_user_id": "712020:7e76a25f-8748-449b-b9df-8476437bd295",
               "github_usernames": {
@@ -2959,7 +2959,7 @@
             },
             {
               "name": "Mariano Salerno",
-              "email": "c_msalerno@groupon.com",
+              "email": "c_msalerno@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:7de38d1e-2ed4-436d-af1b-3d231bb037e1",
               "github_usernames": {
@@ -2970,7 +2970,7 @@
             },
             {
               "name": "Mariusz Grochowski",
-              "email": "c_mgrochowski@groupon.com",
+              "email": "c_mgrochowski@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:2802795d-668d-4634-8927-c7875cbeb87b",
               "github_usernames": {
@@ -2981,7 +2981,7 @@
             },
             {
               "name": "Gustavo de Barros Rosa",
-              "email": "c_gdebarrosrosa@groupon.com",
+              "email": "c_gdebarrosrosa@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:81cfdbd0-aa3c-485a-8049-dcba77b55402",
               "github_usernames": {
@@ -2997,7 +2997,7 @@
           "members": [
             {
               "name": "Gabi Csernai",
-              "email": "c_gcsernai@groupon.com",
+              "email": "c_gcsernai@yourcompany.com",
               "role": "manual-qa",
               "jira_user_id": "557058:89d6779e-1ed1-40e3-be71-77caeb957abc",
               "github_usernames": {
@@ -3008,7 +3008,7 @@
             },
             {
               "name": "Henrieta Haller",
-              "email": "c_hhaller@groupon.com",
+              "email": "c_hhaller@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "630408b14c25135b9720cfba",
               "github_usernames": {
@@ -3019,7 +3019,7 @@
             },
             {
               "name": "Pawel Bilos",
-              "email": "c_pbilos@groupon.com",
+              "email": "c_pbilos@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:4244120b-6900-4e24-8c58-9a685308469a",
               "github_usernames": {
@@ -3030,7 +3030,7 @@
             },
             {
               "name": "James Heathcock",
-              "email": "c_jheathcock@groupon.com",
+              "email": "c_jheathcock@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:1f5545b6-8fcb-4a6f-84f7-a994016cb576",
               "github_usernames": {
@@ -3041,7 +3041,7 @@
             },
             {
               "name": "Tamara Ferreira",
-              "email": "c_tferreira@groupon.com",
+              "email": "c_tferreira@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:f6fdf6a4-840d-4ca9-a175-a7cc97c5e686",
               "github_usernames": {
@@ -3052,7 +3052,7 @@
             },
             {
               "name": "Alex Sebastian Petrisor",
-              "email": "c_apetrisor@groupon.com",
+              "email": "c_apetrisor@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "70121:802efd2f-ddf0-470f-b747-1f676e9e0c31",
               "github_usernames": {
@@ -3063,7 +3063,7 @@
             },
             {
               "name": "Igor Ferro Parreira",
-              "email": "c_iparreira@groupon.com",
+              "email": "c_iparreira@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:f1d46db4-b7c4-4300-8a6d-72eff9777889",
               "github_usernames": {
@@ -3074,7 +3074,7 @@
             },
             {
               "name": "Alex Radulescu",
-              "email": "c_aradulescu@groupon.com",
+              "email": "c_aradulescu@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:76cbc398-126d-4967-86ef-62ddab63cce0",
               "github_usernames": {
@@ -3090,7 +3090,7 @@
           "members": [
             {
               "name": "Rohit Jain",
-              "email": "rohjain@groupon.com",
+              "email": "rohjain@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:eb54f2ee-8df1-4ed5-b8ce-c5e1b3ceedea",
               "github_usernames": {
@@ -3101,7 +3101,7 @@
             },
             {
               "name": "Pavithra Hegde",
-              "email": "pahegde@groupon.com",
+              "email": "pahegde@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:f9b4e29e-a98b-40ae-bd47-4917f1188f30",
               "github_usernames": {
@@ -3112,7 +3112,7 @@
             },
             {
               "name": "Deniz G\u00fcnen\u00e7",
-              "email": "c_dgunenc@groupon.com",
+              "email": "c_dgunenc@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:8b9e453a-2f34-41a5-8d6d-6f9c408ba20c",
               "github_usernames": {
@@ -3123,7 +3123,7 @@
             },
             {
               "name": "Luan Silva",
-              "email": "c_lsilva@groupon.com",
+              "email": "c_lsilva@yourcompany.com",
               "role": "automation-qe",
               "jira_user_id": "712020:271baa73-526a-4cea-a1b5-0fca7ad34e00",
               "github_usernames": {

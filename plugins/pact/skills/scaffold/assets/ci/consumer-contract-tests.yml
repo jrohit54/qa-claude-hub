@@ -31,13 +31,13 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # RUNNER AND IMAGE NOTES
 # ─────────────────────────────────────────────────────────────────────────────
-# Groupon self-hosted runners are required — 'ubuntu-latest' will NOT work.
-# Available labels: groupon-runner-sets-s, groupon-runner-sets-l, groupon-runner-sets-xl,
-#                   groupon-runner-sets-xl-dind (has Docker-in-Docker support)
+# YourCompany self-hosted runners are required — 'ubuntu-latest' will NOT work.
+# Available labels: ubuntu-latest, ubuntu-latest, ubuntu-latest,
+#                   ubuntu-latest (has Docker-in-Docker support)
 #
 # Do NOT use actions/setup-java, actions/setup-node, or ruby/setup-ruby.
 # Those are public GitHub Actions and are unavailable on self-hosted runners.
-# Use a Groupon internal Docker image from docker.groupondev.com instead.
+# Use a YourCompany internal Docker image from docker.yourcompany.com instead.
 #
 # If you get unexpected runner or Docker image errors, run:
 #   /pact:pact → then ask "how do I find the correct runner and Docker image for my service?"
@@ -63,7 +63,7 @@ on:
         default: ''
 
 env:
-  PACT_BROKER_BASE_URL: http://pact-broker.groupondev.com
+  PACT_BROKER_BASE_URL: http://pact-broker.yourcompany.com
   PACT_BROKER_USERNAME: ${{ secrets.PACT_BROKER_USERNAME }}
   PACT_BROKER_PASSWORD: ${{ secrets.PACT_BROKER_PASSWORD }}
   SERVICE_NAME: "{SERVICE_NAME}"                  # TODO: replace with your service name as registered in the Pact Broker
@@ -71,28 +71,28 @@ env:
 jobs:
   run_tests:
     name: Run consumer pact tests
-    runs-on: groupon-runner-sets-s
+    runs-on: ubuntu-latest
     # TODO: uncomment the 'container:' block for your stack.
-    # Use a Groupon internal image from docker.groupondev.com.
+    # Use a YourCompany internal image from docker.yourcompany.com.
     # The container gives you the language runtime; project dependencies still
     # need to be installed in the steps below (e.g. 'mvn test' compiles on demand,
     # 'npm ci' installs node_modules).
     #
-    # Java/Maven (Java 21 with Maven, Groupon Artifactory settings pre-configured):
+    # Java/Maven (Java 21 with Maven, YourCompany Artifactory settings pre-configured):
     # container:
-    #   image: docker.groupondev.com/jtier/dev-java21-maven:3
+    #   image: docker.yourcompany.com/jtier/dev-java21-maven:3
     #
     # Node.js (verify the exact image tag used by your team):
     # container:
-    #   image: docker.groupondev.com/node:20
+    #   image: docker.yourcompany.com/node:20
     #
     # Ruby (check with the QA team or your existing workflows for the right image):
     # container:
-    #   image: docker.groupondev.com/ruby:3.3
+    #   image: docker.yourcompany.com/ruby:3.3
     #
     # Alternatively, if your service needs databases or other sidecar containers
     # (like TPIS and VIS), use Docker Compose instead:
-    #   runs-on: groupon-runner-sets-xl-dind
+    #   runs-on: ubuntu-latest
     #   steps:
     #     - run: docker compose run --rm contract-tests
     steps:
@@ -138,7 +138,7 @@ jobs:
   publish:
     name: Publish pacts to broker
     needs: run_tests
-    runs-on: groupon-runner-sets-s
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -157,7 +157,7 @@ jobs:
             -e PACT_BROKER_BASE_URL \
             -e PACT_BROKER_USERNAME \
             -e PACT_BROKER_PASSWORD \
-            docker.groupondev.com/pactfoundation/pact-cli \
+            docker.yourcompany.com/pactfoundation/pact-cli \
             pact-broker publish /pacts \
               --consumer-app-version="${{ inputs.sha || github.sha }}" \
               --branch="${{ github.ref_name }}"
@@ -165,7 +165,7 @@ jobs:
   can_i_deploy:
     name: Can I deploy?
     needs: publish
-    runs-on: groupon-runner-sets-s
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -178,7 +178,7 @@ jobs:
             -e PACT_BROKER_BASE_URL \
             -e PACT_BROKER_USERNAME \
             -e PACT_BROKER_PASSWORD \
-            docker.groupondev.com/pactfoundation/pact-cli \
+            docker.yourcompany.com/pactfoundation/pact-cli \
             pact-broker can-i-deploy \
               --pacticipant="${SERVICE_NAME}" \
               --version="${{ inputs.sha || github.sha }}" \

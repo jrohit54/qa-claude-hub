@@ -53,7 +53,7 @@ Fill in all `<placeholders>` with values gathered in Phases 0-4.
 
 ### Known Risks
 
-<relevant pitfalls from knowledge/groupon-context/pitfalls.md for this stack and pair>
+<relevant pitfalls from knowledge/yourcompany-context/pitfalls.md for this stack and pair>
 ```
 
 ---

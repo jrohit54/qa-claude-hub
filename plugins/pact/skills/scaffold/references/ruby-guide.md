@@ -1,5 +1,5 @@
 ---
-title: Ruby / Pact Ruby Setup Guide — Groupon Reference
+title: Ruby / Pact Ruby Setup Guide — YourCompany Reference
 ---
 
 # Ruby Setup Guide: pact-ruby
@@ -125,7 +125,7 @@ The broker is publicly readable — credentials are required only for publishing
 **Correct configuration:**
 ```ruby
 pact_broker_base_url(
-  'http://pact-broker.groupondev.com',
+  'http://pact-broker.yourcompany.com',
   { username: ENV.fetch('PACT_BROKER_USERNAME'),
     password: ENV.fetch('PACT_BROKER_PASSWORD') }
 )

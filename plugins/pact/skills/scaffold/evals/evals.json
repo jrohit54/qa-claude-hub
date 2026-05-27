@@ -5,7 +5,7 @@
   },
   {
     "query": "scaffold provider verification for my java spring boot service",
-    "expected_behavior": "Skill detects Java/Spring stack, generates a PactVerificationTest using @Provider and @PactBroker annotations with the Groupon broker URL, includes the standard CI configuration block with pactbroker.auth.username and pactbroker.auth.password (not the deprecated pact.broker.* 3.x property names)."
+    "expected_behavior": "Skill detects Java/Spring stack, generates a PactVerificationTest using @Provider and @PactBroker annotations with the YourCompany broker URL, includes the standard CI configuration block with pactbroker.auth.username and pactbroker.auth.password (not the deprecated pact.broker.* 3.x property names)."
   },
   {
     "query": "add contract tests to my node.js consumer service that calls the deals API",

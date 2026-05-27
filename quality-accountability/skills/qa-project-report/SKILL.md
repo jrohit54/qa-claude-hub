@@ -22,9 +22,9 @@ Generates per-engineer quality metrics for a repository over a date range. Produ
 
 ## Input
 
-- **Repositories:** Comma-separated list of `owner/repo` (e.g., `encore/groupon-monorepo, merchant-experience/merchant-center-web`)
+- **Repositories:** Comma-separated list of `owner/repo` (e.g., `encore/yourcompany-monorepo, merchant-experience/merchant-center-web`)
 - **Date range:** start and end dates (e.g., `2025-12-18 to 2026-03-18`)
-- **GitHub host (optional):** defaults to `github.groupondev.com` for GHE
+- **GitHub host (optional):** defaults to `github.yourcompany.com` for GHE
 
 ## Quick Start
 
@@ -184,7 +184,7 @@ The tool supports analyzing multiple repositories in a single run:
 ## GitHub Instance Handling
 
 The tool is repo-agnostic and works with any GitHub or GitHub Enterprise instance. Configuration in `config.py`:
-- `GITHUB_BASE_URL` — default GHE base URL (e.g., `github.groupondev.com`)
+- `GITHUB_BASE_URL` — default GHE base URL (e.g., `github.yourcompany.com`)
 - `PUBLIC_GITHUB_REPOS` — set of repos hosted on public `github.com`
 - PR links in the report automatically use the correct base URL per repo
 - The `get_github_url(repo)` function resolves the correct URL

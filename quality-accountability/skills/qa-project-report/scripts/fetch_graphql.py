@@ -66,7 +66,7 @@ QUERY_TEMPLATE = """
 
 
 def _ghe() -> bool:
-    return "groupondev" in os.environ.get("GH_HOST", "")
+    return "yourcompanydev" in os.environ.get("GH_HOST", "")
 
 
 def _api_base() -> str:
@@ -226,7 +226,7 @@ def fetch_extra_files(repo: str, prs_with_truncated_files: list) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description="Fetch PR data via GraphQL")
-    parser.add_argument("--repos", default="groupon/groupon-monorepo", help="Comma-separated repos")
+    parser.add_argument("--repos", default="your-org/monorepo", help="Comma-separated repos")
     parser.add_argument("--start", default="2026-02-25", help="Start date YYYY-MM-DD")
     parser.add_argument("--end", default="2026-03-25", help="End date YYYY-MM-DD")
     parser.add_argument("--output", default=None, help="Output JSON path")

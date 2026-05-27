@@ -6,7 +6,7 @@
     {
       "name": "enc-markerio-triage",
       "source": "./enc-markerio-triage",
-      "description": "Automated ENC bug triage using Marker.io session replays and GrouponIQ validation"
+      "description": "Automated ENC bug triage using Marker.io session replays and your QA platform validation"
     },
     {
       "name": "share-skill",

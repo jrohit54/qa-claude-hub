@@ -65,7 +65,7 @@ Both `{ mainBranch: true }` and `{ deployedOrReleased: true }` must be present.
 - ❌ Missing `{ mainBranch: true }` — provider won't verify the consumer's default branch on every PR
 - ⚠️ Using legacy `pactBrokerTags: ["main"]` — migrate to `consumerVersionSelectors`; tags are deprecated
 - ⚠️ `{ matchingBranch: true }` not present — optional but recommended for coordinated multi-repo branch development
-- ⚠️ VERSION-BLOCKED (pact gem < 2.0 detected): `consumer_version_selectors` is not available in pact 1.x. Use `consumer_version_tags ['main', 'staging']` as the closest approximation. Upgrading to pact 2.x requires Ruby >= 2.5 (zeitwerk ~> 2.3 dependency). See `knowledge/groupon-context/pitfalls.md`.
+- ⚠️ VERSION-BLOCKED (pact gem < 2.0 detected): `consumer_version_selectors` is not available in pact 1.x. Use `consumer_version_tags ['main', 'staging']` as the closest approximation. Upgrading to pact 2.x requires Ruby >= 2.5 (zeitwerk ~> 2.3 dependency). See `knowledge/yourcompany-context/pitfalls.md`.
 
 ### 6 — Pending and WIP pacts
 
@@ -77,7 +77,7 @@ Both `{ mainBranch: true }` and `{ deployedOrReleased: true }` must be present.
 - ⚠️ Only `enablePending` set — new consumer pacts during WIP won't auto-include until a full publish cycle
 - ⚠️ `includeWipPactsSince` is set to today's date or a future date — WIP pacts from past consumers won't be included; use an earlier date
 - ❌ Neither set — any new unverified consumer pact will fail provider CI immediately
-- ⚠️ VERSION-BLOCKED (pact gem < 2.0 detected): `enable_pending` and `include_wip_pacts_since` are not available in pact 1.x. Use `continue-on-error: true` on the verification step as a substitute. See `knowledge/groupon-context/pitfalls.md`.
+- ⚠️ VERSION-BLOCKED (pact gem < 2.0 detected): `enable_pending` and `include_wip_pacts_since` are not available in pact 1.x. Use `continue-on-error: true` on the verification step as a substitute. See `knowledge/yourcompany-context/pitfalls.md`.
 
 ### 7 — CI/CD pipeline completeness
 
@@ -98,7 +98,7 @@ If Pact Broker access is available, verify live via `pact-broker list-webhooks -
 - ❌ No `workflow_dispatch` trigger found in provider's `.github/workflows/` — provider cannot be triggered by the broker webhook
 - ❌ Provider workflow has `workflow_dispatch` but no `PACT_URL` input — webhook fires but verification is untargeted (verifies all pacts, not just the changed one)
 - ❌ No broker webhook registered for this pair — provider must be manually triggered after every consumer publish; automation is incomplete
-- ⏭ Broker unreachable and no `workflow_dispatch` trigger found in provider workflows — verify manually at http://pact-broker.groupondev.com
+- ⏭ Broker unreachable and no `workflow_dispatch` trigger found in provider workflows — verify manually at http://pact-broker.yourcompany.com
 
 **Credential hygiene (Ruby/Makefile publishers):**
 
@@ -109,7 +109,7 @@ If Pact Broker access is available, verify live via `pact-broker list-webhooks -
 
 **Look for:** Dockerfile, docker-compose.yml, or CI workflow base image for the contract test job.
 
-- ✅ Base image is `ruby:3.x-alpine` or an approved Groupon base image (`docker.groupondev.com/...`) — minimal attack surface
+- ✅ Base image is `ruby:3.x-alpine` or an approved YourCompany base image (`docker.yourcompany.com/...`) — minimal attack surface
 - ❌ Base image is `ubuntu:latest` or `debian:latest` — large image, non-pinned tag; pin to a specific digest or use a minimal image
 - ⚠️ Base image tag is not pinned (e.g. `ruby:3` without patch version) — tag can change silently; use `ruby:3.2.2-alpine` style
 - ✅ `bundler` and `rake` explicitly declared in Dockerfile or CI step — not assumed present in base image
@@ -126,17 +126,17 @@ If Pact Broker access is available, verify live via `pact-broker list-webhooks -
 
 ### 10 — Broker-registered webhook audit (live check, requires Pact Broker access)
 
-**Look for:** registered webhooks in the Pact Broker for this specific consumer-provider pair. This dimension requires VPN access to `http://pact-broker.groupondev.com`. If broker is unreachable, mark ⏭.
+**Look for:** registered webhooks in the Pact Broker for this specific consumer-provider pair. This dimension requires VPN access to `http://pact-broker.yourcompany.com`. If broker is unreachable, mark ⏭.
 
 Fetch the webhook list:
 ```bash
-curl -s http://pact-broker.groupondev.com/webhooks | jq '._links["pb:webhooks"][]'
+curl -s http://pact-broker.yourcompany.com/webhooks | jq '._links["pb:webhooks"][]'
 ```
 
 For each webhook whose `consumer.name` and `provider.name` match the audited pair, check:
 
 - ✅ Event is `contract_content_changed` — fires when the consumer publishes a new or changed pact
-- ✅ Endpoint URL uses `github.groupondev.com/api/v3/repos/{org}/{repo}/actions/workflows/{file}/dispatches` (GHE `workflow_dispatch`)
+- ✅ Endpoint URL uses `github.yourcompany.com/api/v3/repos/{org}/{repo}/actions/workflows/{file}/dispatches` (GHE `workflow_dispatch`)
 - ✅ Webhook body includes `${pactbroker.pactUrl}` mapped to the `PACT_URL` input — enables targeted verification
 - ✅ Webhook body includes `${pactbroker.providerVersionNumber}` mapped to the `PROVIDER_VERSION` input
 - ✅ Webhook is enabled (`"enabled": true`)

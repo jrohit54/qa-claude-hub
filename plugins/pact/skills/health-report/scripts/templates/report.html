@@ -251,7 +251,7 @@ tr[data-hidden="true"].show-hidden .example-tag { display: inline; }
   <div class="nav-brand">
     <div class="nav-brand-logo">
       <svg viewBox="-1 -1 26 26" fill="#75FF30" xmlns="http://www.w3.org/2000/svg"><path d="M3.316 20.334C5.618 22.736 8.554 24 12.012 24c3.988 0 7.739-1.95 9.978-5.163 1.353-1.95 2.01-4.158 2.01-6.755 0-.484-.032-1.006-.063-1.529H10.595v4.61h6.687c-1.155 2.012-3.094 3.12-5.27 3.12-3.229 0-6.125-2.824-6.125-6.497 0-3.315 2.699-6.069 6.125-6.069 1.844 0 3.355.749 4.811 2.239h6.52C21.468 3.019 17.084 0 12.083 0c-3.323 0-6.22 1.17-8.53 3.409C1.25 5.647 0 8.572 0 11.754c-.008 3.417 1.108 6.271 3.316 8.58z"/></svg>
-      <span style="color:#75FF30;font-size:13px;font-weight:700;letter-spacing:.02em;">Groupon</span>
+      <span style="color:#75FF30;font-size:13px;font-weight:700;letter-spacing:.02em;">YourCompany</span>
     </div>
     <span class="nav-brand-title">Pact Health Report</span>
   </div>
@@ -350,7 +350,7 @@ tr[data-hidden="true"].show-hidden .example-tag { display: inline; }
   <div class="header">
     <h1>Pact Health Report</h1>
     <p>Generated: {{ generated_at }} &nbsp;·&nbsp; Broker: <a href="{{ broker_url }}" target="_blank">{{ broker_url }}</a></p>
-    <p style="font-size:11px;color:#777;margin-top:2px;">Maintained by <a href="https://groupondev.atlassian.net/wiki/spaces/QAT/overview" target="_blank">QA Tribe</a></p>
+    <p style="font-size:11px;color:#777;margin-top:2px;">Maintained by <a href="https://yourcompany.atlassian.net/wiki/spaces/QAT/overview" target="_blank">QA Tribe</a></p>
   </div>
 
   {% if unknown_tribe_services %}
@@ -535,7 +535,7 @@ tr[data-hidden="true"].show-hidden .example-tag { display: inline; }
 
   <!-- 5. Gap Analysis -->
   <div class="section" id="gaps">
-    <div class="section-header dark">🔍 Gap Analysis — Not in Broker ({{ gaps | length }})<span class="src-badge" data-tooltip="GitHub · github.groupondev.com — scan for pact/ and spec/pacts/ directories">ⓘ Source</span></div>
+    <div class="section-header dark">🔍 Gap Analysis — Not in Broker ({{ gaps | length }})<span class="src-badge" data-tooltip="GitHub · github.yourcompany.com — scan for pact/ and spec/pacts/ directories">ⓘ Source</span></div>
     <div class="section-body">
       {% if gaps %}
       <table>
@@ -572,7 +572,7 @@ tr[data-hidden="true"].show-hidden .example-tag { display: inline; }
         <tbody>
         {% for svc in services %}
           <tr{% if svc.name in hidden_services %} data-hidden="true"{% endif %} data-svc="{{ svc.name }}">
-            <td><strong>{% if svc.portal_slug %}<a href="https://services.groupondev.com/services/{{ svc.portal_slug }}" target="_blank">{{ svc.name }}</a>{% else %}{{ svc.name }}{% endif %}</strong><span class="example-tag">example</span></td>
+            <td><strong>{% if svc.portal_slug %}<a href="https://services.yourcompany.com/services/{{ svc.portal_slug }}" target="_blank">{{ svc.name }}</a>{% else %}{{ svc.name }}{% endif %}</strong><span class="example-tag">example</span></td>
             <td style="font-size:12px">
               {% if svc.gh_org %}
                 <a href="{{ github_base }}/{{ svc.gh_org }}/{{ svc.name }}" target="_blank">{{ svc.gh_org }}/{{ svc.name }}</a>
@@ -674,7 +674,7 @@ tr[data-hidden="true"].show-hidden .example-tag { display: inline; }
 
   <!-- History Matrix -->
   <div class="section" id="history" style="margin-top:0;margin-bottom:24px">
-    <div class="section-header dark">📅 Nirvana Score History<span class="src-badge" data-tooltip="Groupon IQ · pact-snapshot JSON embedded in each previous report">ⓘ Source</span></div>
+    <div class="section-header dark">📅 Nirvana Score History<span class="src-badge" data-tooltip="your QA platform · pact-snapshot JSON embedded in each previous report">ⓘ Source</span></div>
     <div class="section-body" style="overflow-x:auto">
       {% if history_runs %}
         <div style="font-size:11px;color:#666;padding:8px 12px;border-bottom:1px solid #eee">
@@ -738,7 +738,7 @@ tr[data-hidden="true"].show-hidden .example-tag { display: inline; }
         </table>
       {% else %}
         <div class="empty">
-          📊 Run history will appear here as more reports are generated and uploaded to Groupon IQ.
+          📊 Run history will appear here as more reports are generated and uploaded to YourCompany IQ.
         </div>
       {% endif %}
     </div>
@@ -908,8 +908,8 @@ tr[data-hidden="true"].show-hidden .example-tag { display: inline; }
         <div class="ds-card">
           <div class="ds-card-header">
             <span class="ds-card-icon">📊</span>
-            <span class="ds-card-title">Groupon IQ</span>
-            <span class="ds-card-url">iq.groupon.com</span>
+            <span class="ds-card-title">your QA platform</span>
+            <span class="ds-card-url">platform.yourcompany.com</span>
           </div>
           <div class="ds-card-body">
             <div class="ds-card-desc">Historical Nirvana scores from previous report runs. Each report embeds a <code>pact-snapshot</code> JSON block; Stage 0 reads it from IQ to populate the History Matrix.</div>
@@ -953,7 +953,7 @@ tr[data-hidden="true"].show-hidden .example-tag { display: inline; }
       <a href="https://docs.pact.io/pact_nirvana" target="_blank" class="ref-link">🏆 Pact Nirvana</a>
       <a href="{{ broker_url }}" target="_blank" class="ref-link">🔗 Broker UI</a>
       <a href="{{ broker_url }}/hal-browser/browser.html" target="_blank" class="ref-link">🔧 HAL Browser</a>
-      <a href="https://groupondev.atlassian.net/wiki/spaces/QA/pages/4423991297" target="_blank" class="ref-link">📄 Confluence</a>
+      <a href="https://yourcompany.atlassian.net/wiki/spaces/QA/pages/4423991297" target="_blank" class="ref-link">📄 Confluence</a>
     </div>
   </div>
 
@@ -1082,7 +1082,7 @@ tr[data-hidden="true"].show-hidden .example-tag { display: inline; }
     <li><a href="https://docs.pact.io/pact_broker/recording_deployments_and_releases" target="_blank" class="ref-link">🌍 Recording deployments</a></li>
     <li><a href="{{ broker_url }}" target="_blank" class="ref-link">🔗 Pact Broker UI</a></li>
     <li><a href="{{ broker_url }}/hal-browser/browser.html" target="_blank" class="ref-link">🔧 HAL Browser</a></li>
-    <li><a href="https://groupondev.atlassian.net/wiki/spaces/QA/pages/4423991297" target="_blank" class="ref-link">📄 Groupon Confluence</a></li>
+    <li><a href="https://yourcompany.atlassian.net/wiki/spaces/QA/pages/4423991297" target="_blank" class="ref-link">📄 YourCompany Confluence</a></li>
   </ol>
 
 </div><!-- /.reference-panel -->

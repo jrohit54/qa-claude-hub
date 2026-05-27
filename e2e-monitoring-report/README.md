@@ -6,7 +6,7 @@ Generate a self-contained HTML dashboard report showing the health of all E2E pr
 
 | Requirement | Notes |
 |-------------|-------|
-| Grafana MCP | `gf-prod-us-central1-mcp` connected in Claude Code — see [Grafana MCP Server - Usage Guidelines](https://groupondev.atlassian.net/wiki/spaces/EO/pages/82729271320/Grafana+MCP+Server+-+Usage+Guidelines) for setup instructions |
+| Grafana MCP | `gf-prod-us-central1-mcp` connected in Claude Code — see [Grafana MCP Server - Usage Guidelines](https://yourcompany.atlassian.net/wiki/spaces/EO/pages/82729271320/Grafana+MCP+Server+-+Usage+Guidelines) for setup instructions |
 | Thanos Querier | Datasource UID `bdr94pj4npuyoa` accessible via the MCP (included by default) |
 
 ## Installation

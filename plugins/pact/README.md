@@ -1,10 +1,10 @@
 # pact
 
-Contract tests at Groupon catch breaking changes before they reach production. This plugin is the operational layer: eight skills covering the full contract testing lifecycle from zero to Pact Nirvana, including integration planning, developer Q&A, per-service audit, company-wide health reporting, and pact-broker infrastructure maintenance.
+Contract tests at your company catch breaking changes before they reach production. This plugin is the operational layer: eight skills covering the full contract testing lifecycle from zero to Pact Nirvana, including integration planning, developer Q&A, per-service audit, company-wide health reporting, and pact-broker infrastructure maintenance.
 
 ## What this plugin helps you achieve
 
-Contract testing at Groupon follows the [Pact Nirvana](https://docs.pact.io/pact_nirvana) maturity model — an 8-step journey from writing the first consumer test to having a fully automated, deployment-safe contract gate. The diagram below shows the complete flow:
+Contract testing at your company follows the [Pact Nirvana](https://docs.pact.io/pact_nirvana) maturity model — an 8-step journey from writing the first consumer test to having a fully automated, deployment-safe contract gate. The diagram below shows the complete flow:
 
 ```mermaid
 flowchart TD
@@ -21,7 +21,7 @@ flowchart TD
         c7[record-deployment staging]
     end
 
-    subgraph BRK["Pact Broker (pact-broker.groupondev.com)"]
+    subgraph BRK["Pact Broker (pact-broker.yourcompany.com)"]
         direction TB
         b1[("pacts stored")]
         b2[/"webhook fired\non contract change"/]
@@ -120,12 +120,12 @@ Use `/pact:review` to audit where a service currently sits in this journey.
 
 ## Environment
 
-- **Pact Broker:** `http://pact-broker.groupondev.com` (VPN required for write ops; open for reads)
+- **Pact Broker:** `http://pact-broker.yourcompany.com` (VPN required for write ops; open for reads)
 - **Auth:** 1Password vault "B2B/Backend QA Squad" via `op run`
-- **Docker image:** `docker.groupondev.com/pactfoundation/pact-cli`
-- **Internal docs:** [BE Contract Testing Index](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82289262779/BE+Contract+testing+-+Index)
-- **Plugin docs:** [Pact Plugin for Claude Code](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82707841031/Pact+Plugin+for+Claude+Code)
-- **Kibana:** [Pact Broker dashboard](https://stable-kibana-unified.us-central1.logging.stable.gcp.groupondev.com/app/dashboards#/view/597842dc-b77f-4b38-9d73-8bf0651a6c7b?_g=())
+- **Docker image:** `docker.yourcompany.com/pactfoundation/pact-cli`
+- **Internal docs:** [BE Contract Testing Index](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82289262779/BE+Contract+testing+-+Index)
+- **Plugin docs:** [Pact Plugin for Claude Code](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82707841031/Pact+Plugin+for+Claude+Code)
+- **Kibana:** [Pact Broker dashboard](https://stable-kibana-unified.us-central1.logging.stable.gcp.yourcompanydev.com/app/dashboards#/view/597842dc-b77f-4b38-9d73-8bf0651a6c7b?_g=())
 
 ## Typical flow
 
@@ -144,17 +144,17 @@ Use `/pact:review` to audit where a service currently sits in this journey.
 
 ### grpn plugin (required for automatic service discovery)
 
-The `grpn` plugin is the live knowledge layer for Groupon's platform. `/pact:plan` and `/pact:scaffold` require it for automatic service discovery: team ownership, repo path, tech stack, and deployment method. Without it, these skills ask for manual input instead of resolving platform details automatically.
+The `grpn` plugin is the live knowledge layer for Your company's platform. `/pact:plan` and `/pact:scaffold` require it for automatic service discovery: team ownership, repo path, tech stack, and deployment method. Without it, these skills ask for manual input instead of resolving platform details automatically.
 
 ```bash
 # Add the marketplace first (one-time setup)
-/plugin marketplace add https://github.groupondev.com/ai-foundry/claude-marketplace.git
+/plugin marketplace add https://github.yourcompany.com/ai-foundry/claude-marketplace.git
 
 # Then install grpn
-/plugin install grpn@groupon-ai-marketplace
+/plugin install grpn@qa-marketplace
 ```
 
-Plugin repository: [ai-foundry/claude-marketplace](https://github.groupondev.com/ai-foundry/claude-marketplace)
+Plugin repository: [ai-foundry/claude-marketplace](https://github.yourcompany.com/ai-foundry/claude-marketplace)
 
 Without `grpn`, core contract testing functionality (Q&A, operations, audit, health report) still works. Skills that depend on it (`/pact:plan`, `/pact:scaffold`, `/pact:review`) fall back to asking for manual input.
 
@@ -196,6 +196,6 @@ Copy `plugins/pact/templates/CLAUDE.md` to your service repo's `.claude/CLAUDE.m
 
 ### Layer 3: @pact-specialist agent
 
-The agent is loaded from `plugins/pact/agents/pact-specialist.md`. It reads all files in `knowledge/groupon-context/` on every invocation, guaranteeing current Groupon knowledge is applied to every autonomous task.
+The agent is loaded from `plugins/pact/agents/pact-specialist.md`. It reads all files in `knowledge/yourcompany-context/` on every invocation, guaranteeing current YourCompany knowledge is applied to every autonomous task.
 
 Use `@pact-specialist` for: multi-step CI diagnosis, cross-repo audits, PR review, batch `.claude/pact-context.md` generation.

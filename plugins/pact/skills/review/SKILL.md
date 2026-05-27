@@ -26,11 +26,11 @@ not a reason to skip the dimension.
 |---|---|---|
 | Target service/repo | User provides service name or repo path | Ask: "Which service or repo should I audit?" |
 | Repo code access | Can read CI config and test files | Stop: "Need repo access to audit — provide the path or paste the relevant files" |
-| Pact Broker access (optional) | VPN + http://pact-broker.groupondev.com reachable | Skip dimension 10 (broker webhook audit); mark ⏭ with note |
+| Pact Broker access (optional) | VPN + http://pact-broker.yourcompany.com reachable | Skip dimension 10 (broker webhook audit); mark ⏭ with note |
 
 **Resolving a service name to a repo path**: if the user provides only a service name (e.g. "audit TPIS"), use `grpn:query service <name>` to get the repo URL and local path before starting. This also provides architecture context (consumer/provider role, tech stack) useful for interpreting the audit dimensions.
 
-**If the `grpn` plugin is not installed**: ask the user for the repo path or service details directly. Do not fabricate platform-specific answers. Recommend installing: `/plugin install grpn@groupon-ai-marketplace` (repository: https://github.groupondev.com/ai-foundry/claude-marketplace).
+**If the `grpn` plugin is not installed**: ask the user for the repo path or service details directly. Do not fabricate platform-specific answers. Recommend installing: `/plugin install grpn@qa-marketplace` (repository: https://github.yourcompany.com/ai-foundry/claude-marketplace).
 
 ## When to Use
 
@@ -93,7 +93,7 @@ Produce this markdown structure:
 ### Pact Nirvana Progress
 
 Map the 10 audit dimensions to the 8 Nirvana steps using the table in
-`knowledge/groupon-context/nirvana-flow.md`. Derive each step's status from
+`knowledge/yourcompany-context/nirvana-flow.md`. Derive each step's status from
 the corresponding dimension result(s):
 
 | Nirvana Step | Description | Status dimension(s) |
@@ -151,7 +151,7 @@ Outputs vary based on the service's role and the audit context:
 - **No inference.** Do not fill in results based on patterns from similar repos or prior context — only what is directly readable.
 - **Jenkins is ⚠️ not ❌.** Flag it with migration recommendation; do not mark the pipeline as failing.
 - **Dimension 8 — check `.github/workflows/`, not CLAUDE.md.** For Dimension 8 (webhooks), read the provider's `.github/workflows/*.yml` files to find `workflow_dispatch` triggers. Do NOT inspect CLAUDE.md, README, or other documentation files. Read the actual workflow file's `on.workflow_dispatch.inputs` to determine what inputs the broker webhook must pass — never assume inputs based on knowledge of other services.
-- **Version-aware audit for Ruby providers.** Before evaluating Dimensions 5 and 6 on a Ruby service, read `Gemfile.lock` and check the installed `pact` gem version. If `pact < 2.0` (any `1.x` version), mark these dimensions ⚠️ VERSION-BLOCKED instead of ❌. The distinction matters: ❌ means "fixable by configuration change"; ⚠️ VERSION-BLOCKED means "requires a language version upgrade that may not be feasible." Upgrading to pact 2.x requires Ruby >= 2.5 (zeitwerk ~> 2.3 dependency) and rspec ~> 3.0. The note to include: "Use `consumer_version_tags ['main', 'staging']` as a pact 1.x approximation for Dimension 5. Use `continue-on-error: true` on the verification step as a substitute for `enable_pending` in Dimension 6. See `knowledge/groupon-context/pitfalls.md`."
+- **Version-aware audit for Ruby providers.** Before evaluating Dimensions 5 and 6 on a Ruby service, read `Gemfile.lock` and check the installed `pact` gem version. If `pact < 2.0` (any `1.x` version), mark these dimensions ⚠️ VERSION-BLOCKED instead of ❌. The distinction matters: ❌ means "fixable by configuration change"; ⚠️ VERSION-BLOCKED means "requires a language version upgrade that may not be feasible." Upgrading to pact 2.x requires Ruby >= 2.5 (zeitwerk ~> 2.3 dependency) and rspec ~> 3.0. The note to include: "Use `consumer_version_tags ['main', 'staging']` as a pact 1.x approximation for Dimension 5. Use `continue-on-error: true` on the verification step as a substitute for `enable_pending` in Dimension 6. See `knowledge/yourcompany-context/pitfalls.md`."
 
 ## Anti-Patterns
 
@@ -173,17 +173,17 @@ Outputs vary based on the service's role and the audit context:
 - [Pact documentation](https://docs.pact.io)
 - [Pact Nirvana](https://docs.pact.io/pact_nirvana)
 - [consumerVersionSelectors reference](https://docs.pact.io/pact_broker/advanced_topics/consumer_version_selectors)
-- [Groupon contract-test-nirvana guide](https://github.com/PauloGoncalvesBH/contract-test-nirvana)
-- [Groupon internal contract testing index](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82289262779/BE+Contract+testing+-+Index)
-- [Pact Broker UI](http://pact-broker.groupondev.com)
+- [YourCompany contract-test-nirvana guide](https://github.com/PauloGoncalvesBH/contract-test-nirvana)
+- [YourCompany internal contract testing index](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82289262779/BE+Contract+testing+-+Index)
+- [Pact Broker UI](http://pact-broker.yourcompany.com)
 
 ## Knowledge Files
 
-Before auditing, read the relevant Groupon-context files for service-specific gotchas and the integration map:
+Before auditing, read the relevant YourCompany-context files for service-specific gotchas and the integration map:
 
-- `knowledge/groupon-context/architecture.md` — integration map (which services are consumers/providers), Nirvana checklist per service
-- `knowledge/groupon-context/pitfalls.md` — known issues and why certain decisions were made; avoids re-diagnosing known root causes
-- `knowledge/groupon-context/nirvana-flow.md` — full ASCII flow diagram + Nirvana step → dimension mapping table (use when generating the Nirvana Progress section)
+- `knowledge/yourcompany-context/architecture.md` — integration map (which services are consumers/providers), Nirvana checklist per service
+- `knowledge/yourcompany-context/pitfalls.md` — known issues and why certain decisions were made; avoids re-diagnosing known root causes
+- `knowledge/yourcompany-context/nirvana-flow.md` — full ASCII flow diagram + Nirvana step → dimension mapping table (use when generating the Nirvana Progress section)
 
 ## Update Protocol
 

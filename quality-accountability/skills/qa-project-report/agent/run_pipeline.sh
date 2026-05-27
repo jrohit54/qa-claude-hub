@@ -30,7 +30,7 @@ for repo in $(echo "$REPOS" | tr ',' '\n' | xargs); do
   if [[ "$_http_code" =~ ^(200|401|403)$ ]]; then
     GH_BASE_URL_ARG=""
   else
-    GH_BASE_URL_ARG="--github-base-url https://github.groupondev.com"
+    GH_BASE_URL_ARG="--github-base-url https://github.yourcompany.com"
   fi
 
   echo ""

@@ -12,7 +12,7 @@ Create GBR (B2B bug reporting) tickets in Jira Service Desk directly from Claude
 
 ### `/create-gbr-ticket`
 
-Interactively gathers bug details, previews the ticket, and files it to the Groupon B2B Jira Service Desk portal.
+Interactively gathers bug details, previews the ticket, and files it to the B2B Jira Service Desk portal.
 
 **Usage:**
 ```
@@ -38,7 +38,7 @@ Provide context (Slack thread, deal IDs, error logs) before invoking and the ski
 
 | Requirement | Notes |
 |-------------|-------|
-| `JIRA_EMAIL` | Your Groupon Jira email (e.g. `rohjain@groupon.com`) |
+| `JIRA_EMAIL` | Your YourCompany Jira email (e.g. `rohjain@yourcompany.com`) |
 | `JIRA_API_TOKEN` | Generate at https://id.atlassian.com/manage-profile/security/api-tokens |
 
 Add both to your shell profile or a `.env` file at the project root.

@@ -4,7 +4,7 @@
 
 litellm:
   # Base URL for the LiteLLM proxy. Override with LITELLM_BASE_URL env var in CI.
-  base_url: "https://litellm-api.groupondev.com"
+  base_url: "https://litellm-api.yourcompanydev.com"
   cf_access_client_id: "14f33133761a57e2f6c0ea5f7766168a.access"
   model: "claude-opus-4-6"
   max_tokens: 8000

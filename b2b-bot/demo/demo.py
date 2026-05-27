@@ -22,7 +22,7 @@ CHROMA_PATH = "./chroma_data"
 COLLECTION_NAME = "chat_messages"
 
 SYSTEM_PROMPT = """\
-You are @b2b_bot, an AI assistant embedded in the Groupon B2B team's Google Chat space.
+You are @b2b_bot, an AI assistant embedded in the B2B team's Google Chat space.
 
 Your responsibilities:
 1. Answer merchant-side questions using the historical chat context provided.
@@ -57,7 +57,7 @@ EXAMPLE_QUERIES = [
     "@b2b_bot merchant account 98765 getting 'deal not available' error since this morning",
     "@b2b_bot how do we handle GBucks not applying at checkout for a merchant?",
     "@b2b_bot deal ID 123456 is not showing as cartable — what are the usual causes?",
-    "@b2b_bot please create a P1 ticket: account groupon_test is unable to activate deals, error 500",
+    "@b2b_bot please create a P1 ticket: account acme_test is unable to activate deals, error 500",
 ]
 
 

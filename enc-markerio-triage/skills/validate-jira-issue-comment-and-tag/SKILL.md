@@ -2,7 +2,7 @@
 name: validate-jira-issue-comment-and-tag
 description: >
   Use when the user runs `/validate-jira-issue-comment-and-tag ENC-XXXX` and wants to
-  automatically validate or reproduce a bug on GrouponIQ using the Machine
+  automatically validate or reproduce a bug on your QA platform using the Machine
   Readable steps from an existing `[AI Generated - Steps to Reproduce]` Jira
   comment on the specified ENC ticket.
 ---
@@ -21,8 +21,8 @@ description: >
 |---|---|
 | Jira Cloud ID | `d22269b5-12fa-4277-9276-734d96c6467d` |
 | Jira project | `ENC` |
-| GrouponIQ base URL | `https://iq.groupon.com` |
-| playwright-cli session | `groupon` |
+| your QA platform base URL | `https://platform.yourcompany.com` |
+| playwright-cli session | `yourcompany` |
 | Comment tag to find | `[AI Generated - Steps to Reproduce]` |
 | Comment tag to post | `[AI-Tester]` |
 | Label (reproducing) | `AI_Confirmed` |
@@ -41,42 +41,42 @@ ATLASSIAN_API_TOKEN=<your personal Atlassian API token>
 
 Generate a token at: https://id.atlassian.com/manage-profile/security/api-tokens
 
-## GrouponIQ Editor Login
+## your QA platform Editor Login
 
-- API key: stored in `GROUPONIQ_EDITOR_API_KEY` env var (see team vault)
-- User: `b2b-be-qa-platform+content-editor@groupon.com`
+- API key: stored in `QA_PLATFORM_EDITOR_API_KEY` env var (see team vault)
+- User: `b2b-be-qa-platform+content-editor@yourcompany.com`
 
 Add to `.env`:
 ```
-GROUPONIQ_EDITOR_API_KEY=<see secrets link below>
+QA_PLATFORM_EDITOR_API_KEY=<see secrets link below>
 ```
 
-**Secrets:** Ask Bogdan Spuze for the passwords/API keys needed above.
+**Secrets:** Ask your QA platform lead for the passwords/API keys needed above.
 
 Login command:
 
 ```bash
 TOKEN=$(curl -s \
-  -H "g-api-key: $GROUPONIQ_EDITOR_API_KEY" \
-  "https://api.enc.groupon.com/user/core/me" \
+  -H "g-api-key: $QA_PLATFORM_EDITOR_API_KEY" \
+  "https://api.yourcompany.com/user/core/me" \
   | python3 -c "import sys,json; print(json.load(sys.stdin)['token'])")
 
 # Set token and navigate in a single run-code call.
 # IMPORTANT: eval+reload does NOT work — React re-auth fires before reload completes.
 # Must use run-code with goto → setItem → waitForTimeout(1000) → goto deal URL, all in one call.
-playwright-cli -s=groupon run-code "async function(page){await page.goto('https://iq.groupon.com');await page.evaluate(function(t){localStorage.setItem('grpn_admin_token',t)}, '$TOKEN');await page.waitForTimeout(1000);return page.goto('<TARGET_DEAL_URL>')}"
+playwright-cli -s=yourcompany run-code "async function(page){await page.goto('https://platform.yourcompany.com');await page.evaluate(function(t){localStorage.setItem('grpn_admin_token',t)}, '$TOKEN');await page.waitForTimeout(1000);return page.goto('<TARGET_DEAL_URL>')}"
 sleep 4
-playwright-cli -s=groupon snapshot
+playwright-cli -s=yourcompany snapshot
 ```
 
 Replace `<TARGET_DEAL_URL>` with the actual deal URL from the `goto` step.
 
-After navigation, confirm the page title is "Deal | Groupon IQ" and URL matches — NOT the login page.
+After navigation, confirm the page title is "Deal | YourCompany IQ" and URL matches — NOT the login page.
 
 Navigate after login using `run-code` (NOT `open` — `open` resets the session):
 
 ```bash
-playwright-cli -s=groupon run-code "async function(page){return page.goto('<url>')}"
+playwright-cli -s=yourcompany run-code "async function(page){return page.goto('<url>')}"
 ```
 
 ## playwright-cli Rules (Critical)
@@ -95,19 +95,19 @@ playwright-cli -s=groupon run-code "async function(page){return page.goto('<url>
 
 ### Section 0 — Credentials Check
 
-Before doing anything else, check that `GROUPONIQ_EDITOR_API_KEY` is available by sourcing known `.env` locations:
+Before doing anything else, check that `QA_PLATFORM_EDITOR_API_KEY` is available by sourcing known `.env` locations:
 
 ```bash
 for f in ~/.env ~/work/claude_home/jira-issues-group-validate/.env; do
   [ -f "$f" ] && source "$f" 2>/dev/null
 done
-[ -n "$GROUPONIQ_EDITOR_API_KEY" ] && echo "set" || echo "missing"
+[ -n "$QA_PLATFORM_EDITOR_API_KEY" ] && echo "set" || echo "missing"
 ```
 
 If missing → **ask the user immediately**:
-> "What is the `GROUPONIQ_EDITOR_API_KEY` (the API key for `b2b-be-qa-platform+content-editor@groupon.com`)?"
+> "What is the `QA_PLATFORM_EDITOR_API_KEY` (the API key for `b2b-be-qa-platform+content-editor@yourcompany.com`)?"
 
-Store the answer in `GROUPONIQ_EDITOR_API_KEY`. Do not proceed until this is provided.
+Store the answer in `QA_PLATFORM_EDITOR_API_KEY`. Do not proceed until this is provided.
 
 ---
 
@@ -152,12 +152,12 @@ Store the parsed steps for execution in Section 4.
 
 ### Section 2b — Confirm Before Execution
 
-Show the user the full list of parsed steps and the target URL, and **wait for explicit confirmation before touching GrouponIQ**.
+Show the user the full list of parsed steps and the target URL, and **wait for explicit confirmation before touching your QA platform**.
 
 Present the steps like this:
 
 > **ENC-XXXX** — _[issue summary]_
-> Ready to execute N steps on: https://iq.groupon.com/...
+> Ready to execute N steps on: https://platform.yourcompany.com/...
 >
 > Steps:
 > 1. goto: ...
@@ -174,11 +174,11 @@ Rules:
 
 ---
 
-### Section 3 — Login to GrouponIQ as Editor
+### Section 3 — Login to your QA platform as Editor
 
-Run the login command from the "GrouponIQ Editor Login" section above, substituting `<TARGET_DEAL_URL>` with the `goto` URL from the parsed steps.
+Run the login command from the "your QA platform Editor Login" section above, substituting `<TARGET_DEAL_URL>` with the `goto` URL from the parsed steps.
 
-Confirm the page title is "Deal | Groupon IQ" and NOT the login page. If still on the login page, abort and report a login failure.
+Confirm the page title is "Deal | YourCompany IQ" and NOT the login page. If still on the login page, abort and report a login failure.
 
 ---
 
@@ -188,29 +188,29 @@ Execute each parsed step in order. After each step, take a snapshot to observe t
 
 **goto:**
 ```bash
-playwright-cli -s=groupon run-code "async function(page){return page.goto('<url>')}"
+playwright-cli -s=yourcompany run-code "async function(page){return page.goto('<url>')}"
 sleep 3
-playwright-cli -s=groupon snapshot
+playwright-cli -s=yourcompany snapshot
 ```
 
 **click:**
 ```bash
-playwright-cli -s=groupon run-code "async function(page){return page.click('<selector>')}"
+playwright-cli -s=yourcompany run-code "async function(page){return page.click('<selector>')}"
 sleep 1
-playwright-cli -s=groupon snapshot
+playwright-cli -s=yourcompany snapshot
 ```
 
 **fill:**
 ```bash
-playwright-cli -s=groupon run-code "async function(page){return page.fill('<selector>', '<value>')}"
+playwright-cli -s=yourcompany run-code "async function(page){return page.fill('<selector>', '<value>')}"
 sleep 0.5
-playwright-cli -s=groupon snapshot
+playwright-cli -s=yourcompany snapshot
 ```
 
 **assert:**
 ```bash
-playwright-cli -s=groupon run-code "async function(page){return page.isVisible('<selector>')}"
-playwright-cli -s=groupon snapshot
+playwright-cli -s=yourcompany run-code "async function(page){return page.isVisible('<selector>')}"
+playwright-cli -s=yourcompany snapshot
 ```
 - Capture the result (`true` or `false`). Do NOT fail execution on `false` — just record it.
 
@@ -261,7 +261,7 @@ Rules:
 ### Section 5 — Take Screenshot
 
 ```bash
-playwright-cli -s=groupon run-code "async function(page){return page.screenshot({path:'/tmp/AI_Tester_Evidence.png', fullPage:false})}"
+playwright-cli -s=yourcompany run-code "async function(page){return page.screenshot({path:'/tmp/AI_Tester_Evidence.png', fullPage:false})}"
 ```
 
 ---
@@ -277,7 +277,7 @@ Use Atlassian MCP `addCommentToJiraIssue` with `cloudId: "d22269b5-12fa-4277-927
 
 Automated reproduction attempt using the Machine Readable steps from the [AI Generated - Steps to Reproduce] comment.
 
-**Environment:** GrouponIQ as ContentEditor (b2b-be-qa-platform+content-editor@groupon.com)
+**Environment:** your QA platform as ContentEditor (b2b-be-qa-platform+content-editor@yourcompany.com)
 **Deal URL:** <url from goto step>
 
 **Result: REPRODUCED ✗**
@@ -294,7 +294,7 @@ Automated reproduction attempt using the Machine Readable steps from the [AI Gen
 
 Automated reproduction attempt using the Machine Readable steps from the [AI Generated - Steps to Reproduce] comment.
 
-**Environment:** GrouponIQ as ContentEditor (b2b-be-qa-platform+content-editor@groupon.com)
+**Environment:** your QA platform as ContentEditor (b2b-be-qa-platform+content-editor@yourcompany.com)
 **Deal URL:** <url from goto step>
 
 **Result: NOT REPRODUCED ✓**

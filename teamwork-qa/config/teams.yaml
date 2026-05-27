@@ -1,6 +1,6 @@
 atlassian:
   cloud_id: "d22269b5-12fa-4277-9276-734d96c6467d"
-  base_url: "https://groupondev.atlassian.net"
+  base_url: "https://yourcompany.atlassian.net"
 
 jira:
   project: "MBNXT"

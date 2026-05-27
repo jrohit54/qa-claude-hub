@@ -2,7 +2,7 @@
 
 A Claude Code plugin that gives QA flows historical, team-scope context.
 
-The plugin bundles the [`teamwork`](https://github.groupondev.com/toolshed/teamwork) CLI as a pre-built Linux x86_64 binary so installing the plugin is enough — no Python, no `uv`, no `pip` on the host. The `/teamwork` skill calls the bundled binary and returns a "historical context" block that downstream QA skills (e.g. `quality-accountability`) quote into Jira comments.
+The plugin bundles the [`teamwork`](https://github.yourcompany.com/toolshed/teamwork) CLI as a pre-built Linux x86_64 binary so installing the plugin is enough — no Python, no `uv`, no `pip` on the host. The `/teamwork` skill calls the bundled binary and returns a "historical context" block that downstream QA skills (e.g. `quality-accountability`) quote into Jira comments.
 
 This plugin is **mandatory for Alfred** (`alfred-qa` webhook listener) — the dispatcher prompt requires `/teamwork` to run first on every event so each Jira comment leads with a "Heads up from history" section before the per-trigger skill speaks.
 
@@ -23,14 +23,14 @@ This plugin is **mandatory for Alfred** (`alfred-qa` webhook listener) — the d
 
 ```bash
 # 1) Install via the QA Tribe marketplace
-/plugin marketplace add github.groupondev.com:QA/claude-hub
+/plugin marketplace add github.yourcompany.com:QA/claude-hub
 /plugin install teamwork-qa@qa-team
 
 # 2) Bring up the local Postgres
 docker compose -f "${CLAUDE_PLUGIN_ROOT}/docker-compose.yml" up -d
 
 # 3) First-time data load (run from the toolshed/teamwork checkout, not the plugin)
-cd ~/Documents/groupon/teamwork
+cd ~/Documents/projects/teamwork
 uv run teamwork init
 uv run teamwork collect all --team seo
 uv run teamwork classify --team seo

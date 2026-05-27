@@ -110,6 +110,6 @@ Use `/backlog-refinement` with PM role to validate your AC before refinement ses
 
 ## 5. Key References
 
-- [QA Tribe Structure](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82111430658)
+- [QA Tribe Structure](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82111430658)
 - [Engineer Handbook](4-engineer-handbook.md) — what engineers are expected to deliver
 - [Executive Overview](1-executive-overview.md) — big picture, metrics, thresholds

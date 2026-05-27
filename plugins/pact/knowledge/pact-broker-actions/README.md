@@ -15,7 +15,7 @@ Records a deployment of a service version to an environment in the Pact Broker. 
 | `pacticipant` | yes | | The name of the application in the Pact Broker |
 | `version` | yes | | The version being deployed (git SHA) |
 | `environment` | yes | | The target environment |
-| `pact_broker_base_url` | no | `http://pact-broker-staging.groupondev.com` | Base URL of the Pact Broker |
+| `pact_broker_base_url` | no | `http://pact-broker-staging.yourcompanydev.com` | Base URL of the Pact Broker |
 | `pact_broker_username` | yes | | Username for the Pact Broker |
 | `pact_broker_password` | yes | | Password for the Pact Broker |
 

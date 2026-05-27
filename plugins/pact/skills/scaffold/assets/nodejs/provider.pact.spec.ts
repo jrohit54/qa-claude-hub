@@ -96,7 +96,7 @@ describe('{PROVIDER_NAME} provider verification', () => {
       providerBaseUrl: `http://localhost:${PROVIDER_PORT}`,
 
       // ─── Pact Broker connection ──────────────────────────────────────────
-      pactBrokerUrl: 'http://pact-broker.groupondev.com',
+      pactBrokerUrl: 'http://pact-broker.yourcompany.com',
 
       // requireEnv() fails immediately with a clear message if the variable is not set.
       // This prevents silent auth failures where undefined is passed to the broker.

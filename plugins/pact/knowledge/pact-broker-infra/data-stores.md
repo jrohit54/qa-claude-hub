@@ -15,11 +15,11 @@ The Pact Broker uses a single PostgreSQL database as its primary and only data s
 
 | Property | Staging | Production |
 |----------|---------|------------|
-| Host | pact_broker-rw-na-staging-pg-db.gds.stable.gcp.groupondev.com | pact_broker-rw-na-prod-pg-db.gds.stable.gcp.groupondev.com |
+| Host | pact_broker-rw-na-staging-pg-db.gds.stable.gcp.yourcompanydev.com | pact_broker-rw-na-prod-pg-db.gds.stable.gcp.yourcompanydev.com |
 | Database name | pact_broker_stg | pact_broker_prd |
 | Username | pact_broker_stg_dba | (in secrets submodule) |
 | Port | 5432 (standard) | 5432 (standard) |
-| Provider | GDS (Groupon Data Services) on GCP | GDS on GCP |
+| Provider | GDS (YourCompany Data Services) on GCP | GDS on GCP |
 
 ### Data Stored
 

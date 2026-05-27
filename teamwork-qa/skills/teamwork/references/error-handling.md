@@ -35,7 +35,7 @@ The contract is:
 If a human user runs `/teamwork status` and sees a failure, suggest the following in order:
 
 1. `docker compose -f "${CLAUDE_PLUGIN_ROOT}/docker-compose.yml" up -d` — bring Postgres up.
-2. `cd ~/Documents/groupon/teamwork && uv run teamwork init` — create schema.
+2. `cd ~/Documents/projects/teamwork && uv run teamwork init` — create schema.
 3. `uv run teamwork collect all --team seo && uv run teamwork classify --team seo` — populate.
 4. Re-run `/teamwork status`.
 

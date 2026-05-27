@@ -2,7 +2,7 @@
 
 Autonomous QA agent that fetches TestRail test cases (natural language steps), executes them on a real iOS device via SauceLabs + WebDriverIO, and reports results back to TestRail - with a two-tier playbook system that replays passing flows deterministically at near-zero cost.
 
-> **Not a portable plugin.** This skill only works inside the [`next-pwa-app`](https://github.groupondev.com/Mobile-Next/next-pwa-app) repository, where the agent code lives at `apps/test/mobile-expo-e2e/ai-agent/`. It is listed here as a showcase of an agentic QA workflow, not as a marketplace-installable plugin.
+> **Not a portable plugin.** This skill only works inside the [`next-pwa-app`](https://github.yourcompany.com/Mobile-Next/next-pwa-app) repository, where the agent code lives at `apps/test/mobile-expo-e2e/ai-agent/`. It is listed here as a showcase of an agentic QA workflow, not as a marketplace-installable plugin.
 
 ## How It Works
 
@@ -101,7 +101,7 @@ Learnings are appended to the system prompt on every run, so the AI starts with 
 
 ## Prerequisites
 
-- **Repository**: [`next-pwa-app`](https://github.groupondev.com/Mobile-Next/next-pwa-app) checked out locally
+- **Repository**: [`next-pwa-app`](https://github.yourcompany.com/Mobile-Next/next-pwa-app) checked out locally
 - **Runtime**: Node.js 22.14.0 (see `.nvmrc`) + Bun (see `.bun-version`)
 - **Dependencies**: `bun install` in `apps/test/mobile-expo-e2e/`
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Upload the generated Pact Health Report to Groupon IQ via the MCP server API.
+Upload the generated Pact Health Report to YourCompany IQ via the MCP server API.
 
 Why Python instead of the Claude MCP tool directly:
   The MCP upload_report tool requires passing the full HTML as a string parameter,
@@ -13,7 +13,7 @@ Usage:
 
 Requires:
     pip install requests
-    claude mcp get groupon-iq-reports  # to verify the server is configured
+    claude mcp get qa-platform-reports  # to verify the server is configured
 """
 import argparse
 import json
@@ -24,15 +24,15 @@ from pathlib import Path
 
 import requests
 
-MCP_URL = "https://api.enc.groupon.com/groupon-iq-mcp/mcp"
+MCP_URL = "https://api.yourcompany.com/qa-platform-mcp/mcp"
 DEFAULT_HTML = Path("/tmp/pact-health-report/output/pact_health_report.html")
 
 
 def get_api_key() -> str:
-    """Read g-api-key from `claude mcp get groupon-iq-reports` output."""
+    """Read g-api-key from `claude mcp get qa-platform-reports` output."""
     try:
         result = subprocess.run(
-            ["claude", "mcp", "get", "groupon-iq-reports"],
+            ["claude", "mcp", "get", "qa-platform-reports"],
             capture_output=True, text=True, timeout=10
         )
         for line in result.stdout.splitlines():
@@ -41,7 +41,7 @@ def get_api_key() -> str:
     except Exception:
         pass
     raise RuntimeError(
-        "Could not find g-api-key. Run: claude mcp get groupon-iq-reports"
+        "Could not find g-api-key. Run: claude mcp get qa-platform-reports"
     )
 
 
@@ -97,7 +97,7 @@ def register_run(html_path: Path, uuid: str) -> None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Upload Pact Health Report to Groupon IQ")
+    parser = argparse.ArgumentParser(description="Upload Pact Health Report to YourCompany IQ")
     parser.add_argument("--html", type=Path, default=DEFAULT_HTML)
     parser.add_argument("--date", default=date.today().isoformat())
     args = parser.parse_args()
@@ -115,7 +115,7 @@ def main():
     url = result["url"]
     uuid = result["id"]
 
-    print(f"\n📊 Groupon IQ: {url}")
+    print(f"\n📊 YourCompany IQ: {url}")
     register_run(args.html, uuid)
     print(f"   Run registered in ~/.pact-health-report/history.json")
 

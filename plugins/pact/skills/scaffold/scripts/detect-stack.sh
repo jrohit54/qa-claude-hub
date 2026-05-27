@@ -37,8 +37,8 @@ if [[ -f "pom.xml" ]]; then
 
     # Try to infer base package from existing source files.
     # Handles both single-module (src/main/java) and multi-module ({module}/src/main/java) layouts.
-    # Prefers com.groupon packages; falls back to any package if not found.
-    JAVA_SOURCE_FILE=$(find . -path "*/src/main/java/com/groupon/*.java" -not -path "*/target/*" 2>/dev/null \
+    # Prefers com.yourcompany packages; falls back to any package if not found.
+    JAVA_SOURCE_FILE=$(find . -path "*/src/main/java/com/yourcompany/*.java" -not -path "*/target/*" 2>/dev/null \
         | head -1 || true)
     if [[ -z "$JAVA_SOURCE_FILE" ]]; then
         JAVA_SOURCE_FILE=$(find . -path "*/src/main/java/*.java" -not -path "*/target/*" \

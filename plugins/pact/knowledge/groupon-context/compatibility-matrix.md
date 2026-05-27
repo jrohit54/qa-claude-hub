@@ -46,4 +46,4 @@ Used by /pact:assess, @pact-specialist, and /pact:health-report.
 
 - **Max Nirvana step**: the highest step achievable given only the library version. Infrastructure, CI, and team discipline may further limit what is achievable.
 - **Blocking constraint**: the specific technical reason why higher steps are not achievable.
-- Nirvana steps 1–8: see `knowledge/groupon-context/nirvana-flow.md` for the full step definitions.
+- Nirvana steps 1–8: see `knowledge/yourcompany-context/nirvana-flow.md` for the full step definitions.

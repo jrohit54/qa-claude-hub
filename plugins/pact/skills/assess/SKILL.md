@@ -69,7 +69,7 @@ Read the compatibility matrix:
 
 ```bash
 # Find the matrix file (plugin cache path varies by version)
-MATRIX=$(ls ~/.claude/plugins/cache/*/pact/*/knowledge/groupon-context/compatibility-matrix.md 2>/dev/null | sort -V | tail -1)
+MATRIX=$(ls ~/.claude/plugins/cache/*/pact/*/knowledge/yourcompany-context/compatibility-matrix.md 2>/dev/null | sort -V | tail -1)
 if [[ -z "$MATRIX" ]]; then
   echo "ERROR: pact plugin not found in cache. Install with: claude plugin install pact@qa-team" >&2
   exit 1
@@ -147,7 +147,7 @@ Generated: <YYYY-MM-DD> by /pact:assess
 <list of steps not yet implemented that are achievable on this stack>
 
 ## Notes
-<any Groupon-specific context: known pitfalls, migration blockers, team notes>
+<any YourCompany-specific context: known pitfalls, migration blockers, team notes>
 ```
 
 ---

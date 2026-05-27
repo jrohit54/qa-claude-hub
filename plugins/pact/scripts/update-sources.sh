@@ -3,7 +3,7 @@
 #
 # Refreshes embedded knowledge sources:
 #   - pact-broker-actions   (gh api fetch from QA/pact-broker-actions)
-#   - groupon-context       (copy from GROUPON_CONTEXT_SRC if set; skipped otherwise)
+#   - yourcompany-context       (copy from COMPANY_CONTEXT_SRC if set; skipped otherwise)
 #   - pact-broker-upstream  (sparse clone of pact-foundation/pact_broker at pinned tag)
 #
 # Does NOT update pact-broker-infra — that requires /repo2docs on the deployment repo.
@@ -13,12 +13,12 @@
 #   bash scripts/update-sources.sh
 #
 # Optional environment variables:
-#   GROUPON_CONTEXT_SRC  Path to a directory containing the groupon-context markdown files
+#   COMPANY_CONTEXT_SRC  Path to a directory containing the yourcompany-context markdown files
 #                        (architecture.md, pitfalls.md, webhooks.md, ci.md, confluence-refs.md).
-#                        If not set, the groupon-context step is skipped.
+#                        If not set, the yourcompany-context step is skipped.
 #
 # Requirements:
-#   - gh CLI authenticated to github.groupondev.com
+#   - gh CLI authenticated to github.yourcompany.com
 #   - git
 
 set -euo pipefail
@@ -28,32 +28,32 @@ PACT_BROKER_TAG="v2.117.1"
 
 echo "==> [1/3] Updating pact-broker-actions from QA/pact-broker-actions..."
 mkdir -p "$PLUGIN_DIR/knowledge/pact-broker-actions/record-deployment"
-GH_HOST=github.groupondev.com gh api \
+GH_HOST=github.yourcompany.com gh api \
   repos/QA/pact-broker-actions/contents/README.md \
   --jq '.content' | base64 -d \
   > "$PLUGIN_DIR/knowledge/pact-broker-actions/README.md"
 
-GH_HOST=github.groupondev.com gh api \
+GH_HOST=github.yourcompany.com gh api \
   repos/QA/pact-broker-actions/contents/record-deployment/action.yml \
   --jq '.content' | base64 -d \
   > "$PLUGIN_DIR/knowledge/pact-broker-actions/record-deployment/action.yml"
 echo "    updated README.md and record-deployment/action.yml"
 
-echo "==> [2/3] Updating groupon-context..."
-if [ -n "${GROUPON_CONTEXT_SRC:-}" ]; then
-  mkdir -p "$PLUGIN_DIR/knowledge/groupon-context"
+echo "==> [2/3] Updating yourcompany-context..."
+if [ -n "${COMPANY_CONTEXT_SRC:-}" ]; then
+  mkdir -p "$PLUGIN_DIR/knowledge/yourcompany-context"
   for f in architecture.md pitfalls.md webhooks.md ci.md confluence-refs.md; do
-    if [ -f "$GROUPON_CONTEXT_SRC/$f" ]; then
-      cp "$GROUPON_CONTEXT_SRC/$f" "$PLUGIN_DIR/knowledge/groupon-context/$f"
+    if [ -f "$COMPANY_CONTEXT_SRC/$f" ]; then
+      cp "$COMPANY_CONTEXT_SRC/$f" "$PLUGIN_DIR/knowledge/yourcompany-context/$f"
       echo "    copied $f"
     else
-      echo "    WARNING: $f not found in $GROUPON_CONTEXT_SRC — skipping"
+      echo "    WARNING: $f not found in $COMPANY_CONTEXT_SRC — skipping"
     fi
   done
 else
-  echo "    GROUPON_CONTEXT_SRC not set — skipping groupon-context update"
-  echo "    To update: GROUPON_CONTEXT_SRC=/path/to/contract-testing-docs bash scripts/update-sources.sh"
-  echo "    Or edit knowledge/groupon-context/ files directly and submit a PR."
+  echo "    COMPANY_CONTEXT_SRC not set — skipping yourcompany-context update"
+  echo "    To update: COMPANY_CONTEXT_SRC=/path/to/contract-testing-docs bash scripts/update-sources.sh"
+  echo "    Or edit knowledge/yourcompany-context/ files directly and submit a PR."
 fi
 
 echo "==> [3/3] Updating pact-broker-upstream (sparse clone $PACT_BROKER_TAG)..."

@@ -44,7 +44,7 @@ This returns explicit upstream/downstream service relationships.
 
 ### 3. Read architecture.md
 
-`knowledge/groupon-context/architecture.md` contains the current Groupon integration map:
+`knowledge/yourcompany-context/architecture.md` contains the current YourCompany integration map:
 
 ```
 GAPI (consumer) → TPIS (provider)
@@ -82,7 +82,7 @@ If neither grpn nor code is accessible:
 
 ---
 
-## Common Patterns at Groupon
+## Common Patterns at your company
 
 | Pattern | Likely consumer | Likely provider |
 |---------|----------------|----------------|
@@ -103,7 +103,7 @@ Some services call and are called. In this case:
 3. B is consumer for the B→A pact; A is provider for the B→A pact
 4. Generate separate milestone plans for each direction — they can run in parallel
 
-Bidirectional integrations are uncommon at Groupon but not impossible. Check architecture.md
+Bidirectional integrations are uncommon at your company but not impossible. Check architecture.md
 first before assuming bidirectionality.
 
 ---

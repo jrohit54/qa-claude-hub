@@ -4,7 +4,7 @@ Rewrite TestRail test cases so they are unambiguously executable by both human t
 
 ## Prerequisites
 
-- **TestRail API credentials** in `~/groupon/gp-testrail-creds`:
+- **TestRail API credentials** in `~/yourcompany/gp-testrail-creds`:
   ```dotenv
   TESTRAIL_URL=<your testrail host, no protocol — e.g. ecetest.testrail.io>
   TESTRAIL_EMAIL=<your email>
@@ -12,10 +12,10 @@ Rewrite TestRail test cases so they are unambiguously executable by both human t
   ```
   Restrict file permissions so only your user can read the secrets:
   ```bash
-  chmod 600 ~/groupon/gp-testrail-creds
+  chmod 600 ~/yourcompany/gp-testrail-creds
   ```
   Don't have credentials? Reach out to the **B2C QA Platform** team.
-- **Codebase checkout** at `~/groupon/next-pwa-app/libs/mobile` (the skill greps it for UI labels and component scope on every run).
+- **Codebase checkout** at `~/yourcompany/next-pwa-app/libs/mobile` (the skill greps it for UI labels and component scope on every run).
 - **ffmpeg** installed locally only if you plan to provide a video recording (`sudo apt-get install -y ffmpeg`).
 
 ## Installation
@@ -23,7 +23,7 @@ Rewrite TestRail test cases so they are unambiguously executable by both human t
 First, add the QA Tribe marketplace (one-time):
 
 ```bash
-/plugin marketplace add git@github.groupondev.com:QA/claude-hub.git
+/plugin marketplace add git@github.yourcompany.com:QA/claude-hub.git
 ```
 
 Then install the plugin:

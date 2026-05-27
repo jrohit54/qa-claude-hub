@@ -22,18 +22,18 @@ Given a Jira ticket key (e.g. `ENC-2913`, `DL-123`, `MCE-456`), extract the Mark
 | Issue types | `Bug`, `Task` |
 | Comment tag | `[AI Generated - Steps to Reproduce]` |
 | Marker.io API base | `https://api.marker.io` |
-| LiteLLM base URL | `https://litellm-api.groupondev.com` |
+| LiteLLM base URL | `https://litellm-api.yourcompanydev.com` |
 | LiteLLM model | `claude-sonnet-4-6` |
 
 **Required env vars** (in `.env` or shell):
 ```
 MARKER_SESSION=<markersess cookie value — see below for how to obtain>
-LITELLM_API_KEY=<LiteLLM API key for https://litellm-api.groupondev.com>
+LITELLM_API_KEY=<LiteLLM API key for https://litellm-api.yourcompanydev.com>
 ATLASSIAN_EMAIL=your@email.com
 ATLASSIAN_API_TOKEN=<Atlassian API token>
 ```
 
-**Secrets:** Ask Bogdan Spuze for the passwords/API keys needed above.
+**Secrets:** Ask your QA platform lead for the passwords/API keys needed above.
 
 Jira access via Atlassian MCP (no extra env vars needed).
 
@@ -44,7 +44,7 @@ Jira access via Atlassian MCP (no extra env vars needed).
 Before doing anything else, check that `MARKER_SESSION` and `LITELLM_API_KEY` are available:
 
 ```bash
-for f in ~/.env ~/work/repos/groupon-monorepo/scripts/markerio-triage/.env; do
+for f in ~/.env ~/work/repos/yourcompany-monorepo/scripts/markerio-triage/.env; do
   [ -f "$f" ] && source "$f" 2>/dev/null
 done
 [ -n "$MARKER_SESSION" ] && echo "MARKER_SESSION: set" || echo "MARKER_SESSION: missing"
@@ -63,7 +63,7 @@ Store answers in env vars. Do not proceed until both are provided.
 The `markersess` cookie is valid for ~1 year. When Marker.io calls start returning 401/403, refresh it:
 
 ```bash
-cd ~/work/repos/groupon-monorepo/scripts/markerio-triage
+cd ~/work/repos/yourcompany-monorepo/scripts/markerio-triage
 # Requires MARKER_EMAIL and MARKER_PASSWORD in .env
 tsx src/index.ts extractCookie
 # Copy the printed MARKER_SESSION=... value into .env
@@ -302,7 +302,7 @@ issue_title = "REPLACE_WITH_ISSUE_TITLE"
 issue_description = "REPLACE_WITH_ISSUE_DESCRIPTION"
 
 client = OpenAI(
-    base_url="https://litellm-api.groupondev.com",
+    base_url="https://litellm-api.yourcompanydev.com",
     api_key=os.environ['LITELLM_API_KEY']
 )
 
@@ -406,7 +406,7 @@ addCommentToJiraIssue:
 |---|---|
 | 401/403 from Marker.io API | Session expired — run `tsx src/index.ts extractCookie` and update `MARKER_SESSION` |
 | `MARKER_SESSION` not set | Source `.env` or export it from the markerio-triage `.env` file |
-| `LITELLM_API_KEY` not set | Ask Bogdan Spuze or source the project `.env` |
+| `LITELLM_API_KEY` not set | Ask your QA platform lead or source the project `.env` |
 | session.json is `[]` | Post "manual review required" comment and skip — do not try to generate steps |
 | `hasSessionReplay: true` but no events | Project-level flag, not issue-level — always check actual event count |
 | All clicks show "unknown" selector | rrweb mutations not processed — add `src == 0` handler to update node_index |

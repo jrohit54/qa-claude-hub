@@ -131,11 +131,11 @@ CMD ["sh", "-c", "python /app/scripts/fetch_secrets.py && uvicorn main:app --hos
 # Only non-secret config in docker-compose — secrets come from Secret Manager
 environment:
   - GCP_PROJECT_ID=${GCP_PROJECT_ID}
-  - JIRA_BASE_URL=https://groupondev.atlassian.net
-  - JIRA_EMAIL=rohjain@groupon.com
+  - JIRA_BASE_URL=https://yourcompany.atlassian.net
+  - JIRA_EMAIL=rohjain@yourcompany.com
   - JIRA_PROJECT_KEY=GBR
   - JIRA_ISSUE_TYPE=Bug
-  - REPO_URL=https://github.groupondev.com/sox-inscope/metro-draft-service
+  - REPO_URL=https://github.yourcompany.com/sox-inscope/metro-draft-service
   - SPACE_ID=spaces/AAAA1_WDuMU
   - CHROMADB_HOST=chromadb
   - CHROMADB_PORT=8000
@@ -175,12 +175,12 @@ cd b2b-bot
 cat > .env.example << 'EOF'
 ANTHROPIC_API_KEY=your_anthropic_api_key
 GOOGLE_SERVICE_ACCOUNT_JSON=/app/service_account.json
-JIRA_BASE_URL=https://groupondev.atlassian.net
-JIRA_EMAIL=your_email@groupon.com
+JIRA_BASE_URL=https://yourcompany.atlassian.net
+JIRA_EMAIL=your_email@yourcompany.com
 JIRA_API_TOKEN=your_jira_api_token
 JIRA_PROJECT_KEY=GBR
 JIRA_ISSUE_TYPE=Bug
-REPO_URL=https://github.groupondev.com/sox-inscope/metro-draft-service
+REPO_URL=https://github.yourcompany.com/sox-inscope/metro-draft-service
 SPACE_ID=spaces/AAAA1_WDuMU
 CHROMADB_HOST=chromadb
 CHROMADB_PORT=8000
@@ -318,14 +318,14 @@ client = TestClient(app)
 
 def test_create_ticket_success():
     payload = {
-        "sender_email": "user@groupon.com",
+        "sender_email": "user@yourcompany.com",
         "message_text": "deal 123 not cartable",
         "summary": "Deal 123 not cartable",
         "severity": "P2",
         "component": "metro-draft-service",
         "steps_to_reproduce": ["Go to deal 123", "Try to add to cart"],
         "account": "Merchant ABC",
-        "user": "user@groupon.com",
+        "user": "user@yourcompany.com",
         "deal_id": "123",
         "description": "Deal 123 is not cartable after deploy"
     }
@@ -343,7 +343,7 @@ def test_create_ticket_success():
 
 def test_create_ticket_jira_failure():
     payload = {
-        "sender_email": "user@groupon.com",
+        "sender_email": "user@yourcompany.com",
         "message_text": "deal 123 not cartable",
         "summary": "Deal 123 not cartable",
         "severity": "P2",
@@ -829,10 +829,10 @@ def test_analyze_returns_answer():
         client = TestClient(app)
         response = client.post("/analyze", json={
             "message": "why is deal 123 not cartable?",
-            "sender_email": "user@groupon.com",
+            "sender_email": "user@yourcompany.com",
             "thread_id": "spaces/X/threads/t1",
             "space_id": "spaces/X",
-            "thread_context": [{"sender": "user@groupon.com", "text": "deal 123 broken", "created_at": "2024-01-01T10:00:00Z"}]
+            "thread_context": [{"sender": "user@yourcompany.com", "text": "deal 123 broken", "created_at": "2024-01-01T10:00:00Z"}]
         })
 
     assert response.status_code == 200
@@ -928,7 +928,7 @@ def get_claude_client():
     return _claude
 
 
-SYSTEM_PROMPT = """You are a B2B support bot for Groupon's merchant platform. You help engineers investigate issues, answer technical queries, and create Jira tickets.
+SYSTEM_PROMPT = """You are a B2B support bot for Your company's merchant platform. You help engineers investigate issues, answer technical queries, and create Jira tickets.
 
 You MUST respond with valid JSON only — no prose, no markdown, no explanation outside the JSON structure.
 
@@ -1088,7 +1088,7 @@ VALID_EVENT = {
     "message": {
         "name": "spaces/X/messages/1",
         "text": "@b2b_bot why is deal 123 not cartable?",
-        "sender": {"email": "user@groupon.com", "displayName": "User"},
+        "sender": {"email": "user@yourcompany.com", "displayName": "User"},
         "createTime": "2024-01-01T10:00:00Z",
         "thread": {"name": "spaces/X/threads/t1"},
         "space": {"name": "spaces/X"},
@@ -1357,7 +1357,7 @@ curl -X POST http://localhost:8081/analyze \
   -H "Content-Type: application/json" \
   -d '{
     "message": "why is deal 123 not cartable?",
-    "sender_email": "test@groupon.com",
+    "sender_email": "test@yourcompany.com",
     "thread_id": "spaces/test/threads/t1",
     "space_id": "spaces/test",
     "thread_context": []

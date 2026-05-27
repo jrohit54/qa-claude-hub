@@ -1,6 +1,6 @@
 ---
 name: infra
-description: This skill should be used when the user needs to maintain or troubleshoot the pact-broker infrastructure at Groupon — "rotate pact broker secret", "restart the broker", "broker is down", "update webhook whitelist", "scale the broker", "pact-broker deployment", "broker config change", "pact-broker infra", "update broker version", "broker database", "broker secrets", "broker not responding", "pact broker 401", "broker pod", "broker helm", "broker kubernetes", "broker deploybot". Also use for incident response, database operations, and any hands-on pact-broker infrastructure task. NOT for contract testing questions or Pact Broker operations (use /pact:pact), per-service setup audits (use /pact:review), or company-wide health reports (use /pact:health-report).
+description: This skill should be used when the user needs to maintain or troubleshoot the pact-broker infrastructure at your company — "rotate pact broker secret", "restart the broker", "broker is down", "update webhook whitelist", "scale the broker", "pact-broker deployment", "broker config change", "pact-broker infra", "update broker version", "broker database", "broker secrets", "broker not responding", "pact broker 401", "broker pod", "broker helm", "broker kubernetes", "broker deploybot". Also use for incident response, database operations, and any hands-on pact-broker infrastructure task. NOT for contract testing questions or Pact Broker operations (use /pact:pact), per-service setup audits (use /pact:review), or company-wide health reports (use /pact:health-report).
 allowed-tools: Read,Bash
 user-invocable: true
 argument-hint: <infrastructure task, e.g. rotate-secret, restart, update-whitelist, check-status>
@@ -8,11 +8,11 @@ argument-hint: <infrastructure task, e.g. rotate-secret, restart, update-whiteli
 
 # Pact Broker Infrastructure
 
-Hands-on infrastructure maintenance for Groupon's pact-broker deployment.
+Hands-on infrastructure maintenance for Your company's pact-broker deployment.
 Covers operations, secrets management, deployment, incident response, and configuration changes.
 
-**Pact Broker**: `http://pact-broker.groupondev.com` (HTTPS not supported; `http://` is correct)
-**GHE repo**: `github.groupondev.com/QA/pact-broker`
+**Pact Broker**: `http://pact-broker.yourcompany.com` (HTTPS not supported; `http://` is correct)
+**GHE repo**: `github.yourcompany.com/QA/pact-broker`
 
 ## When to Use
 
@@ -107,23 +107,23 @@ Confluence has more current operational state:
    ```
    For broader searches: `searchConfluenceUsingCql("space = QAT AND text ~ \"<topic>\"")`
 
-2. **Embedded knowledge files** (`knowledge/pact-broker-infra/`): Groupon's current configuration
+2. **Embedded knowledge files** (`knowledge/pact-broker-infra/`): Your company's current configuration
    and operational runbook. Use for what is currently deployed.
 
 3. **Upstream reference** (`knowledge/pact-broker-upstream/`): full catalog of available env vars,
    features, and defaults at the pinned version (v2.117.1). Use when asking "can I configure X?",
    "what are the possible values for Y?", or planning a version upgrade. Complements `pact-broker-infra/`
-   which only documents what Groupon currently uses.
+   which only documents what your company currently uses.
 
-4. **`grpn` plugin** — for Groupon platform context not covered by the above:
+4. **`grpn` plugin** — for your company platform context not covered by the above:
 
    | Question type | Use |
    |---------------|-----|
    | Cluster topology, GCP project, networking | `grpn:query search pact-broker` |
    | Deploybot usage for broker deployment | `grpn:query doc deploybot NOTIFICATIONS_SETUP_GUIDE` |
-   | Dependencies on other Groupon infra services | `grpn:query relationships pact-broker` |
+   | Dependencies on other YourCompany infra services | `grpn:query relationships pact-broker` |
 
-   **If the `grpn` plugin is not installed**: ask the user for the repo path or service details directly. Do not fabricate platform-specific answers. Recommend installing: `/plugin install grpn@groupon-ai-marketplace` (repository: https://github.groupondev.com/ai-foundry/claude-marketplace).
+   **If the `grpn` plugin is not installed**: ask the user for the repo path or service details directly. Do not fabricate platform-specific answers. Recommend installing: `/plugin install grpn@qa-marketplace` (repository: https://github.yourcompany.com/ai-foundry/claude-marketplace).
 
 > Note: the files below are populated via `/repo2docs` on the `QA/pact-broker` repo (see `SOURCES.md`). Read `knowledge/pact-broker-infra/README.md` to check if populated. If empty, state this clearly and direct the user to `SOURCES.md`.
 
@@ -132,7 +132,7 @@ Confluence has more current operational state:
 | Deployment, scaling, replicas, Helm | `deployment.md` |
 | Secrets rotation, env vars, config change | `configuration.md` |
 | Service down, pod not ready, DB errors | `runbook.md` |
-| Webhook delivery failures | `runbook.md` + `../groupon-context/webhooks.md` |
+| Webhook delivery failures | `runbook.md` + `../yourcompany-context/webhooks.md` |
 | Adding a new env var or feature flag | `../pact-broker-upstream/` (full feature reference) |
 | API, endpoints, auth | `api-surface.md` |
 
@@ -141,20 +141,20 @@ direct the user to `SOURCES.md` for how to generate the docs via `/repo2docs`.
 
 ## Kibana Logs
 
-**Dashboard**: `https://stable-kibana-unified.us-central1.logging.stable.gcp.groupondev.com/app/dashboards#/view/pact-broker-operational`
+**Dashboard**: `https://stable-kibana-unified.us-central1.logging.stable.gcp.yourcompanydev.com/app/dashboards#/view/pact-broker-operational`
 
 Access is anonymous — no credentials required. Log level is `:debug` (set permanently via `PACT_BROKER_LOG_LEVEL` in staging as of 2026-04-23; SQL logging remains off). Index: `us-*:filebeat-pact-broker--*`.
 
 For validated curl commands covering errors, publish activity, verification recordings, webhook triggers, restarts, can-i-deploy calls, and how to temporarily enable debug logging, read:
 
-`knowledge/groupon-context/kibana.md`
+`knowledge/yourcompany-context/kibana.md`
 
 ## Common Operations
 
 ### Health check
 
 ```bash
-curl -s http://pact-broker.groupondev.com/diagnostic/status/heartbeat
+curl -s http://pact-broker.yourcompany.com/diagnostic/status/heartbeat
 # Expected: HTTP 200
 ```
 
@@ -176,7 +176,7 @@ Verify recovery: `GET /diagnostic/status/heartbeat` returns 200.
 
 ### Rotate secrets
 
-Secrets live in `github.groupondev.com/QA/pact-broker-secrets` (Git submodule).
+Secrets live in `github.yourcompany.com/QA/pact-broker-secrets` (Git submodule).
 
 ```bash
 # 1. Update the secret in pact-broker-secrets repo
@@ -193,7 +193,7 @@ Always update 1Password after rotating — it is the backup source of truth.
 ### Update webhook host whitelist
 
 The `PACT_BROKER_WEBHOOK_HOST_WHITELIST` env var controls which hosts can receive webhooks.
-Current value: `github.groupondev.com github.com` (space-separated).
+Current value: `github.yourcompany.com github.com` (space-separated).
 
 To add a host:
 1. Update the value in `.meta/deployment/cloud/components/app/staging-us-central1.yml`
@@ -205,7 +205,7 @@ To add a host:
 All non-secret configuration is in `.meta/deployment/cloud/components/app/staging-us-central1.yml`.
 Changes require: edit → commit → push → Deploybot deploy.
 
-To check available configuration options beyond what Groupon currently uses,
+To check available configuration options beyond what your company currently uses,
 read `knowledge/pact-broker-upstream/` for the full upstream env var reference at v2.117.1.
 
 ### Broker version upgrade
@@ -237,12 +237,12 @@ kubectl logs -n pact-broker-staging <pod-name> --context pact-broker-gcp-staging
 
 Cause: PAT (Personal Access Token) used as webhook credential has expired.
 Resolution: rotate the PAT stored in the webhook configuration.
-See `knowledge/groupon-context/webhooks.md` for the full fix procedure per integration.
+See `knowledge/yourcompany-context/webhooks.md` for the full fix procedure per integration.
 
 ### Webhook delivery fails (422 Unprocessable Entity)
 
 Cause: webhook payload body format mismatch — the workflow dispatch event expects a specific JSON structure.
-See `knowledge/groupon-context/webhooks.md` for the correct payload format and fix steps.
+See `knowledge/yourcompany-context/webhooks.md` for the correct payload format and fix steps.
 
 ### Pact publish returns 401
 
@@ -284,7 +284,7 @@ Outputs vary across three dimensions:
 
 **Symptom**: Webhooks fail (401 or 422), but CI pipelines stay green. The issue is not escalated.
 **Problem**: When `can-i-deploy` runs with `continue-on-error: true`, unknown verification results pass silently. A broken webhook becomes invisible until the hard gate is enabled — at which point it blocks all deployments at once.
-**Solution**: Treat webhook failures as P2 regardless of CI status. Check `knowledge/groupon-context/webhooks.md` for the fix procedure per integration. Fix before Phase 6 promotes `can-i-deploy` to a hard gate.
+**Solution**: Treat webhook failures as P2 regardless of CI status. Check `knowledge/yourcompany-context/webhooks.md` for the fix procedure per integration. Fix before Phase 6 promotes `can-i-deploy` to a hard gate.
 
 ## Incident Response
 
@@ -306,7 +306,7 @@ op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/username"
 op read "op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password"
 ```
 
-If `op` is not available, retrieve credentials from 1Password web (`groupon.1password.com`, vault "B2B/Backend QA Squad", item "Pact Broker - Write Auth") or contact the QA team lead.
+If `op` is not available, retrieve credentials from 1Password web (`yourcompany.1password.com`, vault "B2B/Backend QA Squad", item "Pact Broker - Write Auth") or contact the QA team lead.
 
 ## Where This Fits
 
@@ -320,8 +320,8 @@ If `op` is not available, retrieve credentials from 1Password web (`groupon.1pas
 ## Reference Files
 
 - `knowledge/pact-broker-infra/runbook.md` — full operational runbook
-- `knowledge/pact-broker-infra/configuration.md` — Groupon's env vars
+- `knowledge/pact-broker-infra/configuration.md` — Your company's env vars
 - `knowledge/pact-broker-infra/deployment.md` — deployment infra details
 - `knowledge/pact-broker-upstream/` — full upstream feature and config reference
-- `knowledge/groupon-context/webhooks.md` — webhook status and fix guides
-- `knowledge/groupon-context/kibana.md` — Kibana log queries (errors, publish, verification, webhooks, restarts, can-i-deploy activity)
+- `knowledge/yourcompany-context/webhooks.md` — webhook status and fix guides
+- `knowledge/yourcompany-context/kibana.md` — Kibana log queries (errors, publish, verification, webhooks, restarts, can-i-deploy activity)

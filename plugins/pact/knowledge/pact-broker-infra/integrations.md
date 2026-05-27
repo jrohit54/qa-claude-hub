@@ -12,17 +12,17 @@ type: integrations
 | System | Protocol | Port | Criticality | Purpose |
 |--------|----------|------|-------------|---------|
 | PostgreSQL (GDS/GCP) | TCP | 5432 | Critical | Primary data store. Service cannot start without a healthy database connection. |
-| GitHub Enterprise (github.groupondev.com) | HTTPS | 443 | Non-critical | Outbound webhook target. Triggers provider verification pipelines on pact change events. |
+| GitHub Enterprise (github.yourcompany.com) | HTTPS | 443 | Non-critical | Outbound webhook target. Triggers provider verification pipelines on pact change events. |
 | GitHub.com | HTTPS | 443 | Non-critical | Outbound webhook target (public repos, if configured). |
 | Deploybot | HTTPS | 443 | Critical for deployment | Orchestrates Kubernetes deployments. Manages approval gates and deployment lifecycle. |
 
-## Internal Groupon Infrastructure
+## Internal YourCompany Infrastructure
 
 | System | Role | Notes |
 |--------|------|-------|
-| Jenkins | CI pipeline execution | Triggers Docker image build via `java-pipeline-dsl@latest-2` shared library. Pushes image to `docker-conveyor.groupondev.com`. |
-| Docker Registry (docker-conveyor.groupondev.com) | Container image storage | Stores built images. Kubernetes nodes pull from this registry at deploy time. |
-| Artifactory (artifactory.groupondev.com) | Helm chart repository | Hosts `cmf-generic-api` chart used by the deploy script. |
+| Jenkins | CI pipeline execution | Triggers Docker image build via `java-pipeline-dsl@latest-2` shared library. Pushes image to `docker-conveyor.yourcompanydev.com`. |
+| Docker Registry (docker-conveyor.yourcompanydev.com) | Container image storage | Stores built images. Kubernetes nodes pull from this registry at deploy time. |
+| Artifactory (artifactory.yourcompanydev.com) | Helm chart repository | Hosts `cmf-generic-api` chart used by the deploy script. |
 | Kubernetes (GKE, gcp-stable-us-central1) | Container orchestration | Runs staging and production workloads. Krane applies manifests rendered by Helm. |
 
 ## Upstream Callers (Consumers of this Service)

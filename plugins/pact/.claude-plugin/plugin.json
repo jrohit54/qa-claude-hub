@@ -1,14 +1,14 @@
 {
   "name": "pact",
-  "description": "Contract testing assistant for Groupon: scaffold new tests (zero to Nirvana), plan integrations (roles, tickets, milestones), audit existing setups, company-wide health report, pact-broker operations, and infrastructure maintenance",
+  "description": "Contract testing assistant for your company: scaffold new tests (zero to Nirvana), plan integrations (roles, tickets, milestones), audit existing setups, company-wide health report, pact-broker operations, and infrastructure maintenance",
   "version": "2.3.3",
   "author": { "name": "QA Tribe" },
-  "keywords": ["pact", "contract-testing", "pact-nirvana", "can-i-deploy", "qa", "groupon"],
-  "repository": "https://github.groupondev.com/QA/claude-hub/tree/main/plugins/pact",
+  "keywords": ["pact", "contract-testing", "pact-nirvana", "can-i-deploy", "qa", "yourcompany"],
+  "repository": "https://github.yourcompany.com/QA/claude-hub/tree/main/plugins/pact",
   "recommendations": [
     {
-      "plugin": "grpn@groupon-ai-marketplace",
-      "marketplace": "https://github.groupondev.com/ai-foundry/claude-marketplace.git",
+      "plugin": "grpn@qa-marketplace",
+      "marketplace": "https://github.yourcompany.com/ai-foundry/claude-marketplace.git",
       "reason": "Required for automatic service discovery in /pact:plan and /pact:scaffold: team ownership, repo path, tech stack, and deployment method. Without it, these skills request manual input instead of resolving platform details automatically."
     }
   ]

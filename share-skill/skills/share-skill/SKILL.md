@@ -151,5 +151,5 @@ git push -u origin feat/share-skill-<skill-name>
 
 Try `gh pr create`. If unavailable, provide the URL:
 ```
-https://github.groupondev.com/QA/claude-hub/pull/new/feat/share-skill-<skill-name>
+https://github.yourcompany.com/QA/claude-hub/pull/new/feat/share-skill-<skill-name>
 ```

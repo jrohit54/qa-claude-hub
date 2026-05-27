@@ -145,6 +145,6 @@ Not sure where to start? Answer the question that matches your situation.
 
 ## Need something not listed?
 
-For Groupon engineering questions beyond contract testing (service architecture, Confluence docs, API contracts, Jira), use the `grpn` or `grpn-eng` plugins.
+For YourCompany engineering questions beyond contract testing (service architecture, Confluence docs, API contracts, Jira), use the `grpn` or `grpn-eng` plugins.
 
 For anything unclear, describe what you're trying to accomplish and the skill will route from context.

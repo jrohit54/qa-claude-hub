@@ -24,10 +24,10 @@ Scan this table first. Match your error pattern, apply the fix. Full explanation
 | Consumer pact expects 201 but provider returns 200 | Developer assumed REST convention; Rails defaults to 200 | Fix pact to match actual status code; never change production endpoint | Ruby | 2026-04-24 |
 | `--tag-with-git-branch` present but `mainBranch: true` selector fails | Legacy tag flag does not set `--branch` | Add explicit `--branch` alongside `--tag` | All | 2026-04-24 |
 | Short SHA from Deploybot not found in broker | Broker stores 40-char SHA; `record-deployment` gets 7-char | Resolve with `git rev-parse <short_sha>` before passing | All | 2026-04 |
-| `PACT_BROKER_BASE_URL` missing `http://` causes all CLI requests to fail | Protocol prefix required | Always use `http://pact-broker.groupondev.com` | All | 2026-03 |
+| `PACT_BROKER_BASE_URL` missing `http://` causes all CLI requests to fail | Protocol prefix required | Always use `http://pact-broker.yourcompany.com` | All | 2026-03 |
 | `require 'pact/tasks'` causes failures in unrelated RSpec suites | Loads `pact-mock_service` globally at require time | Move require inside `namespace :pact` block or guard with `defined?(Rake)` | Ruby | 2026-04-24 |
 | `deploy.kube_cluster` causes environment collisions in broker | `kube_cluster` is not unique per deploy target | Use `deploy.config_key` (e.g., `staging-us-central1`) | All | 2026-04 |
-| GHE webhook URL uses `api.github.groupondev.com` — rejected by broker whitelist | GHE API base differs from github.com | Use `github.groupondev.com/api/v3/` format | All | 2026-04-25 |
+| GHE webhook URL uses `api.github.yourcompany.com` — rejected by broker whitelist | GHE API base differs from github.com | Use `github.yourcompany.com/api/v3/` format | All | 2026-04-25 |
 
 ---
 
@@ -35,7 +35,7 @@ Scan this table first. Match your error pattern, apply the fix. Full explanation
 
 ### Pact Broker is publicly readable — credentials only required for writes
 
-`pact-broker.groupondev.com` allows unauthenticated read access. VPN is required for connectivity, but no username/password is needed to:
+`pact-broker.yourcompany.com` allows unauthenticated read access. VPN is required for connectivity, but no username/password is needed to:
 - Fetch pacts (consumer pact files)
 - Read verification results
 - Query the broker API (pacticipants, pacts, can-i-deploy)
@@ -99,9 +99,9 @@ if (isNotBlank(System.getenv("PACT_BROKER_PASSWORD"))) {
 
 ### `PACT_BROKER_BASE_URL` must include the `http://` protocol prefix
 
-Use the full URL: `http://pact-broker.groupondev.com` (or the alias `http://pact-broker.groupondev.com`)
+Use the full URL: `http://pact-broker.yourcompany.com` (or the alias `http://pact-broker.yourcompany.com`)
 
-Omitting the protocol prefix causes the Pact CLI to fail all requests. All official Pact Broker docs and Groupon CI examples use the full URL with protocol.
+Omitting the protocol prefix causes the Pact CLI to fail all requests. All official Pact Broker docs and YourCompany CI examples use the full URL with protocol.
 
 ---
 
@@ -326,7 +326,7 @@ non-blocking. Deploybot does not see it as a failure.
 
 When Phase 6 promotes it to a hard gate, there is no documented procedure for bypassing it
 in an emergency. This was raised by @zblut in PR review (QAT-421):
-https://github.groupondev.com/sox-inscope/api-lazlo-sox/pull/2571#discussion_r1753795
+https://github.yourcompany.com/sox-inscope/api-lazlo-sox/pull/2571#discussion_r1753795
 
 Options agreed so far:
 1. Re-add `continue-on-error: true` via a short-lived PR and revert after the emergency deploy.
@@ -374,7 +374,7 @@ GitHub Enterprise (GHE) actions can call actions from any org within the same GH
 without any allowlisting. Allowlisting is only required for GitHub Cloud (SaaS, github.com).
 
 `QA/pact-broker-actions` calling actions in `sox-inscope` repos works out of the box on
-`github.groupondev.com`. (CICD-5133 — ASN allowlist entry was created but is not needed
+`github.yourcompany.com`. (CICD-5133 — ASN allowlist entry was created but is not needed
 for GHE-to-GHE; only required if crossing to/from github.com.)
 
 ---
@@ -416,23 +416,23 @@ triggers; both were from `_mhkYvACOI6JaGQEc_xZtQ` targeting gha-playground.
 
 ---
 
-### GHE API URL must use `github.groupondev.com/api/v3/`, not `api.github.groupondev.com/`
+### GHE API URL must use `github.yourcompany.com/api/v3/`, not `api.github.yourcompany.com/`
 
-**Symptom:** Webhook creation fails with `{"errors": {"request.url": ["host must be in the whitelist \"github.groupondev.com\", \"github.com\""]}}`.
+**Symptom:** Webhook creation fails with `{"errors": {"request.url": ["host must be in the whitelist \"github.yourcompany.com\", \"github.com\""]}}`.
 
-**Why it happens:** The Pact Broker has a URL whitelist for webhook targets. The GHE API is accessible at `github.groupondev.com/api/v3/` but developers familiar with GitHub.com expect the API base to be `api.github.groupondev.com` (analogous to `api.github.com`). The `api.github.groupondev.com` subdomain is not in the broker's whitelist.
+**Why it happens:** The Pact Broker has a URL whitelist for webhook targets. The GHE API is accessible at `github.yourcompany.com/api/v3/` but developers familiar with GitHub.com expect the API base to be `api.github.yourcompany.com` (analogous to `api.github.com`). The `api.github.yourcompany.com` subdomain is not in the broker's whitelist.
 
 **Correct URL format for GHE webhook targets:**
 ```
-https://github.groupondev.com/api/v3/repos/{org}/{repo}/actions/workflows/{workflow-file}/dispatches
+https://github.yourcompany.com/api/v3/repos/{org}/{repo}/actions/workflows/{workflow-file}/dispatches
 ```
 
 **Incorrect (rejected by broker):**
 ```
-https://api.github.groupondev.com/repos/{org}/{repo}/actions/workflows/{workflow-file}/dispatches
+https://api.github.yourcompany.com/repos/{org}/{repo}/actions/workflows/{workflow-file}/dispatches
 ```
 
-All existing working webhooks (Ha8UTK7, XqmqAfAR, _xum9HvmH, DjSyI) use the `github.groupondev.com/api/v3/` format. Check any existing webhook via `GET /webhooks/{uuid}` to confirm the pattern before creating new ones.
+All existing working webhooks (Ha8UTK7, XqmqAfAR, _xum9HvmH, DjSyI) use the `github.yourcompany.com/api/v3/` format. Check any existing webhook via `GET /webhooks/{uuid}` to confirm the pattern before creating new ones.
 
 **Observed:** 2026-04-25 when creating the GAPI→orders webhook (QAT-525).
 

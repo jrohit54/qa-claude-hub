@@ -13,7 +13,7 @@ All environment variables are injected at deploy time via Helm values. Non-secre
 
 | Variable | Required | Staging Value | Production Value | Purpose |
 |----------|----------|--------------|-----------------|---------|
-| `PACT_BROKER_DATABASE_HOST` | Yes | `pact_broker-rw-na-staging-pg-db.gds.stable.gcp.groupondev.com` | `pact_broker-rw-na-prod-pg-db.gds.stable.gcp.groupondev.com` | PostgreSQL host |
+| `PACT_BROKER_DATABASE_HOST` | Yes | `pact_broker-rw-na-staging-pg-db.gds.stable.gcp.yourcompanydev.com` | `pact_broker-rw-na-prod-pg-db.gds.stable.gcp.yourcompanydev.com` | PostgreSQL host |
 | `PACT_BROKER_DATABASE_NAME` | Yes | `pact_broker_stg` | `pact_broker_prd` | Database name |
 | `PACT_BROKER_DATABASE_USERNAME` | Yes | `pact_broker_stg_dba` | (secrets submodule) | Database user |
 | `PACT_BROKER_DATABASE_PASSWORD` | Yes | (secrets submodule) | (secrets submodule) | Database password |
@@ -23,7 +23,7 @@ All environment variables are injected at deploy time via Helm values. Non-secre
 | `PACT_BROKER_ALLOW_PUBLIC_READ` | No | `true` | `true` | Permits unauthenticated GET requests |
 | `PACT_BROKER_BASIC_AUTH_USERNAME` | No | `admin_pact_broker` | `admin_pact_broker` | Username for write operations |
 | `PACT_BROKER_BASIC_AUTH_PASSWORD` | No | (secrets submodule) | (secrets submodule) | Password for write operations |
-| `PACT_BROKER_WEBHOOK_HOST_WHITELIST` | No | `github.groupondev.com github.com` | `github.groupondev.com github.com` | Space-separated list of allowed webhook target hosts |
+| `PACT_BROKER_WEBHOOK_HOST_WHITELIST` | No | `github.yourcompany.com github.com` | `github.yourcompany.com github.com` | Space-separated list of allowed webhook target hosts |
 
 ## Configuration Files
 
@@ -42,7 +42,7 @@ Secrets (database passwords, Basic Auth password) are stored in the `QA/pact-bro
 
 ```bash
 helm3 template cmf-generic-api \
-  --repo http://artifactory.groupondev.com/artifactory/helm-generic/ \
+  --repo http://artifactory.yourcompanydev.com/artifactory/helm-generic/ \
   --version '3.95.1' \
   -f .meta/deployment/cloud/secrets/cloud/<env>.yml \
   -f .meta/deployment/cloud/components/app/<env>.yml \
@@ -69,7 +69,7 @@ Logs are collected from the container filesystem by the cluster's log aggregatio
 
 Debug level is safe at current adoption levels (low event volume, ~100-200 events/day). SQL logging remains silent by default even in debug mode. If the volume grows significantly, consider reverting staging to `info`.
 
-**`PACT_BROKER_HTTP_DEBUG_LOGGING_ENABLED`** (not set): logs full HTTP request/response including `Authorization` headers — PATs and Basic Auth credentials appear in plaintext in Kibana. Enable only temporarily for incident investigation (see `knowledge/groupon-context/kibana.md` for procedure).
+**`PACT_BROKER_HTTP_DEBUG_LOGGING_ENABLED`** (not set): logs full HTTP request/response including `Authorization` headers — PATs and Basic Auth credentials appear in plaintext in Kibana. Enable only temporarily for incident investigation (see `knowledge/yourcompany-context/kibana.md` for procedure).
 
 ## Feature Flags
 

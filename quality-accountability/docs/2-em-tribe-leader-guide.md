@@ -8,7 +8,7 @@ This guide provides the tools, checklists, and frameworks EMs and Tribe Leaders 
 
 The Quality Accountability Model defines 6 main stages from the development process. For each stage, the tables below specify what to verify, when to escalate, and who owns what.
 
-**Squads without Embedded QA:** Engineers handle the Embedded QA responsibilities listed below. The correspondent QA Platform Team remains the point of contact for consultation, enablement, and Test Strategy alignment. See [QA Tribe Structure](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82111430658/QA+Tribe+Structure).
+**Squads without Embedded QA:** Engineers handle the Embedded QA responsibilities listed below. The correspondent QA Platform Team remains the point of contact for consultation, enablement, and Test Strategy alignment. See [QA Tribe Structure](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82111430658/QA+Tribe+Structure).
 
 ### Stage 1 — Backlog Refinement & Sprint Planning
 
@@ -79,7 +79,7 @@ The Quality Accountability Model defines 6 main stages from the development proc
 
 **Skill**: `/production-monitoring` — post-deploy analysis: correlates production issues with recent changes, identifies coverage gaps by Agile Testing Quadrant, generates regression tests. Platform-adaptive: works with Grafana, Sentry, ELK, Datadog, or any monitoring tool the team uses.
 
-**Dashboards**: The [E2E Monitoring Dashboards](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82399985869/) provide at-a-glance suite health. The Business Dashboard shows pass/fail per suite; the Technical Dashboard surfaces flaky tests, repeat offenders, and skipped test trends — useful for spotting quality drift between sprints.
+**Dashboards**: The [E2E Monitoring Dashboards](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82399985869/) provide at-a-glance suite health. The Business Dashboard shows pass/fail per suite; the Technical Dashboard surfaces flaky tests, repeat offenders, and skipped test trends — useful for spotting quality drift between sprints.
 
 **EM action**: Ensure on-call rotation includes monitoring review responsibility. Check weekly that monitoring alerts are being actioned, not ignored.
 
@@ -298,16 +298,16 @@ How to introduce the Quality Accountability Framework skills to your squad and d
 | Skills not installed in the repo | Coordinate with QA Platform Team for plugin installation |
 | Low engagement after 2 weeks | Discuss in retro. Identify specific friction points and address them. |
 
-### Groupon IQ / AIDG: Marker.io Bug Triage
+### YourCompany IQ / AIDG: Marker.io Bug Triage
 
-For squads working on **Groupon IQ** and **AIDG** internal tools, the `enc-markerio-triage` plugin automates the triage of bugs reported through Marker.io. Internal users submit issues via Marker.io with session recordings, but the volume and lack of structured information can overwhelm the team.
+For squads working on **your QA platform** and **AIDG** internal tools, the `enc-markerio-triage` plugin automates the triage of bugs reported through Marker.io. Internal users submit issues via Marker.io with session recordings, but the volume and lack of structured information can overwhelm the team.
 
 The plugin provides three skills:
 - `/triage-encore-markerio-open-bugs` — batch triage all open ENC bugs with Marker.io links
 - `/generate-markerio-steps-to-reproduce` — extract session replay and generate steps to reproduce (human + Playwright format)
-- `/validate-jira-issue-comment-and-tag` — replay steps on GrouponIQ, post results with screenshot, label as `AI_Confirmed` or `AI_NotReproduced`
+- `/validate-jira-issue-comment-and-tag` — replay steps on your QA platform, post results with screenshot, label as `AI_Confirmed` or `AI_NotReproduced`
 
-**EM action:** Ensure your engineers run `/triage-encore-markerio-open-bugs` regularly (e.g., weekly) to prevent backlog accumulation. Contact Bogdan Spuze for credentials and setup. See the [`enc-markerio-triage` README](https://github.groupondev.com/QA/claude-hub/tree/main/enc-markerio-triage).
+**EM action:** Ensure your engineers run `/triage-encore-markerio-open-bugs` regularly (e.g., weekly) to prevent backlog accumulation. Contact your QA platform lead for credentials and setup. See the [`enc-markerio-triage` README](https://github.yourcompany.com/QA/claude-hub/tree/main/enc-markerio-triage).
 
 ### Measuring Success
 

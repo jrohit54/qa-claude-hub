@@ -28,7 +28,7 @@
 
 - **Title**: `<type>(<ticket-id>): <what this achieves>` — outcome, not action. Apply the "So What?" test.
 - **Description must answer: why should this be merged?** Not a list of what was done.
-- **Start with the ticket link**: `**Ticket:** [QAT-351](https://groupondev.atlassian.net/browse/QAT-351)` — first line of the description, before any section. No ticket? Omit entirely.
+- **Start with the ticket link**: `**Ticket:** [QAT-351](https://yourcompany.atlassian.net/browse/QAT-351)` — first line of the description, before any section. No ticket? Omit entirely.
 - **4 sections**: (1) Why merge this (1–3 sentences on the goal/gain); (2) What changed (2–4 bullets, high-level only); (3) How to test (specific runnable steps, not "manual testing"); (4) Notes for reviewer (optional).
 - Keep it to one screen. If it doesn't fit and repeats the diff, cut it.
 - **Before submitting, self-review against the checklist** (ticket ID, outcome title, why-merge, runnable test steps). Fix 1–2 failures silently. If 3+ fail or the motivation is unclear, ask the user: *"What problem does this PR solve and what's the expected outcome?"* — do not guess at motivation.

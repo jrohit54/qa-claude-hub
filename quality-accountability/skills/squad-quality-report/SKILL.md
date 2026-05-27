@@ -23,7 +23,7 @@ Run each command and confirm the output:
 | Check | Command | Expected |
 |---|---|---|
 | `gh` CLI authenticated to github.com | `gh auth status` | "Logged in to github.com" |
-| GHE access (on VPN) | `gh api graphql --hostname github.groupondev.com -f query='{ viewer { login } }'` | `{"data":{"viewer":{"login":"<your-login>"}}}` |
+| GHE access (on VPN) | `gh api graphql --hostname github.yourcompany.com -f query='{ viewer { login } }'` | `{"data":{"viewer":{"login":"<your-login>"}}}` |
 | Python deps | `pip3 install -r scripts/requirements.txt` | "already satisfied" or fresh install OK |
 | Roster filled in | `cat data/roster.yaml` | Quarter label, dates, `auto_today` flag, scope (tribes/squads/engineers), Jira project keys |
 | Org structure linked | `ls -l data/org_structure.json` | Shows symlink target |
@@ -298,12 +298,12 @@ Likely accurate — these engineers had no `Blocked → Resolved` status transit
 
 ### "GHE access fails"
 
-You're either off-VPN or `gh` isn't authenticated against `github.groupondev.com`. Steps:
+You're either off-VPN or `gh` isn't authenticated against `github.yourcompany.com`. Steps:
 
 1. Confirm VPN is connected.
-2. Run `gh auth status` — both `github.com` and `github.groupondev.com` should show "Logged in".
-3. If GHE is missing or the token expired: `gh auth login --hostname github.groupondev.com` (web browser flow). Token scopes needed: `repo`, `read:org`.
-4. Re-test: `gh api graphql --hostname github.groupondev.com -f query='{ viewer { login } }'`
+2. Run `gh auth status` — both `github.com` and `github.yourcompany.com` should show "Logged in".
+3. If GHE is missing or the token expired: `gh auth login --hostname github.yourcompany.com` (web browser flow). Token scopes needed: `repo`, `read:org`.
+4. Re-test: `gh api graphql --hostname github.yourcompany.com -f query='{ viewer { login } }'`
 
 ### "Pipeline fails — engineer's Echelon cache missing"
 

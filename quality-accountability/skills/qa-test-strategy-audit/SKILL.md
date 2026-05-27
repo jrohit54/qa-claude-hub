@@ -84,7 +84,7 @@ cd skills/qa-test-strategy-audit/scripts
 
 # Single repo
 python3 audit_repo.py --repo Mobile-Next/next-pwa-app \
-  --github-base-url https://github.groupondev.com \
+  --github-base-url https://github.yourcompany.com \
   --output output/audit_next-pwa-app.json
 
 # Generate HTML report from one or more JSON files
@@ -94,7 +94,7 @@ python3 generate_audit_report.py output/audit_*.json \
 
 ### Prerequisites
 - GitHub CLI (`gh`) authenticated for github.com
-- For GHE repos: `gh auth login --hostname github.groupondev.com` (requires VPN)
+- For GHE repos: `gh auth login --hostname github.yourcompany.com` (requires VPN)
 
 ---
 

@@ -16,7 +16,7 @@ This skill produces a structured changelog for a mobile release by querying Jira
 
 **Prerequisites:**
 - The mobile team's branch cut cleanup must be complete - all relevant MBNXT tickets must have their `fixVersion` set in Jira.
-- GitHub Enterprise CLI (`gh`) must be authenticated with `github.groupondev.com`.
+- GitHub Enterprise CLI (`gh`) must be authenticated with `github.yourcompany.com`.
 
 **Announce at start:** "I'm using mobile-release-changelog to generate the changelog for `[CURRENT_BRANCH]`."
 
@@ -40,7 +40,7 @@ Use the Atlassian MCP tool:
 
 ```
 Tool: mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql
-cloudId: groupondev.atlassian.net
+cloudId: yourcompany.atlassian.net
 jql: project = MBNXT AND fixVersion = "{CURRENT_BRANCH}"
 fields: ["summary", "issuetype", "status", "labels", "components"]
 maxResults: 100
@@ -73,7 +73,7 @@ For each ticket that passed the status filter, search GitHub Enterprise for asso
 For each ticket key (e.g. MBNXT-31474), search for PRs in this repo:
 
 ```
-Bash: GH_HOST=github.groupondev.com gh api 'search/issues?q=MBNXT-31474+repo:Mobile-Next/next-pwa-app+is:pr' --jq '.items[] | {number: .number, title: .title}'
+Bash: GH_HOST=github.yourcompany.com gh api 'search/issues?q=MBNXT-31474+repo:Mobile-Next/next-pwa-app+is:pr' --jq '.items[] | {number: .number, title: .title}'
 ```
 
 A ticket may have multiple PRs (feature + follow-up fix). Collect all PR numbers.
@@ -85,7 +85,7 @@ A ticket may have multiple PRs (feature + follow-up fix). Collect all PR numbers
 For each PR found:
 
 ```
-Bash: GH_HOST=github.groupondev.com gh pr view {number} --json files --jq '.files[].path'
+Bash: GH_HOST=github.yourcompany.com gh pr view {number} --json files --jq '.files[].path'
 ```
 
 Collect the union of all file paths across all PRs for the ticket.
@@ -101,7 +101,7 @@ Classify each file path as **clear** or **ambiguous** using the Directory-to-Are
 To fetch a diff when needed:
 
 ```
-Bash: GH_HOST=github.groupondev.com gh pr diff {number}
+Bash: GH_HOST=github.yourcompany.com gh pr diff {number}
 ```
 
 When reading diffs for ambiguous files in a mixed PR, focus only on the hunks for the ambiguous file paths - skip the clear ones.
@@ -133,8 +133,8 @@ These directories map directly to a single area without reading the diff:
 | `libs/mobile/landing-pages/` | Search / Explore |
 | `libs/mobile/wishlist/` | Search / Explore |
 | `libs/mobile/recent-deals/` | Search / Explore |
-| `libs/mobile/my-groupons/` | My Groupons |
-| `libs/mobile/axs/` | My Groupons |
+| `libs/mobile/my-yourcompanys/` | My YourCompanys |
+| `libs/mobile/axs/` | My YourCompanys |
 | `libs/mobile/gifts/` | Gifts |
 | `libs/mobile/gift-card/` | Gifts |
 | `libs/mobile/travel/` | Travel Deal Page |
@@ -193,7 +193,7 @@ For files under `apps/mobile-expo/src/`, use subdirectory to classify:
 | `cart/` | Cart + Checkout (read diff to distinguish) |
 | `detail/` | Ambiguous - could be any deal type (read diff) |
 | `gifts/` | Gifts |
-| `redeem/` | My Groupons |
+| `redeem/` | My YourCompanys |
 | `booking*/` | Travel Deal Page |
 | `locationSearch/` | User's Location |
 | `onboarding/` | Sign Up |
@@ -225,7 +225,7 @@ For tickets with `code_areas` from Step 3, use those areas directly. For `unveri
 | Label pattern | Area |
 |---------------|------|
 | `MBNXT_App_Checkout` | Checkout |
-| `MBNXT_App_Postpurchase` | My Groupons |
+| `MBNXT_App_Postpurchase` | My YourCompanys |
 | `MBNXT_APP_Location` | User's Location |
 | `MBNXT_App_Other` | General |
 | `gifting` | Gifts |
@@ -246,7 +246,7 @@ For tickets with `code_areas` from Step 3, use those areas directly. For `unveri
 
 **Summary-based Mapping Rules:**
 - **Auth tickets**: Distinguish Sign Up (registration, account creation) vs Login (authentication, session, SSO, social login). If ambiguous, default to Login.
-- **GRP keywords**: "GRP", "Groupon Reward Points", "rewards" -> GRPs area.
+- **GRP keywords**: "GRP", "YourCompany Reward Points", "rewards" -> GRPs area.
 - **Notifications**: Must explicitly mention "push notification", "notification center", or "alerts". "user" alone is not a signal.
 - **Platform prefixes**: `[Android]`, `[iOS]`, `[Mobile]` are platform tags - look past them to the actual description.
 - **`[ TESTED ]` prefix**: Ignore this marker when interpreting the summary.
@@ -296,22 +296,22 @@ Extract version from branch name by stripping the `mbnxt-app-release-` prefix.
 
 | Area | Status | TestRail |
 |------|--------|----------|
-| Sign Up | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39707) |
-| Login | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39708) |
-| Search / Explore | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39709) |
-| Local Deal Page | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39767) |
-| Travel Deal Page | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39768) |
-| Goods Deal Page | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39769) |
-| Other Deal Types | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39770) |
-| Cart | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39712) |
-| Checkout | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39713) |
-| My Groupons | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39714) |
+| Sign Up | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39707) |
+| Login | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39708) |
+| Search / Explore | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39709) |
+| Local Deal Page | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39767) |
+| Travel Deal Page | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39768) |
+| Goods Deal Page | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39769) |
+| Other Deal Types | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39770) |
+| Cart | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39712) |
+| Checkout | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39713) |
+| My YourCompanys | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39714) |
 | Gifts | ✅ Changed / ⛔ Not Changed | *(no dedicated section - test under Search / Explore and Deals)* |
-| GRPs | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39777) |
-| Notifications | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39780) |
-| Deeplinks | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39781) |
-| User's Location | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/39879) |
-| General (install/upgrade) | ✅ Changed / ⛔ Not Changed | [->](https://groupondev.testrail.io/index.php?/sections/view/40136) |
+| GRPs | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39777) |
+| Notifications | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39780) |
+| Deeplinks | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39781) |
+| User's Location | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/39879) |
+| General (install/upgrade) | ✅ Changed / ⛔ Not Changed | [->](https://yourcompanydev.testrail.io/index.php?/sections/view/40136) |
 
 > Fill each row with exactly one status. ⛔ Not Changed = safe to skip or reduce.
 
@@ -323,7 +323,7 @@ Extract version from branch name by stripping the `mbnxt-app-release-` prefix.
 
 | Area | Ticket | Type | What Changed | Jira |
 |------|--------|------|--------------|------|
-| {Area} | MBNXT-XXXXX | {type} | {one-line from ticket summary, cleaned up by LLM} | [->](https://groupondev.atlassian.net/browse/MBNXT-XXXXX) |
+| {Area} | MBNXT-XXXXX | {type} | {one-line from ticket summary, cleaned up by LLM} | [->](https://yourcompany.atlassian.net/browse/MBNXT-XXXXX) |
 
 ---
 
@@ -334,19 +334,19 @@ Extract version from branch name by stripping the `mbnxt-app-release-` prefix.
 
 | Ticket | Jira Said | Code Says | Notes | Jira |
 |--------|-----------|-----------|-------|------|
-| MBNXT-XXXXX | {area from Jira metadata} | {area(s) from code analysis} | {brief explanation - which libs/dirs were touched} | [->](https://groupondev.atlassian.net/browse/MBNXT-XXXXX) |
+| MBNXT-XXXXX | {area from Jira metadata} | {area(s) from code analysis} | {brief explanation - which libs/dirs were touched} | [->](https://yourcompany.atlassian.net/browse/MBNXT-XXXXX) |
 ```
 
 ---
 
 ## Jira Link Format
 
-`https://groupondev.atlassian.net/browse/MBNXT-XXXXX`
+`https://yourcompany.atlassian.net/browse/MBNXT-XXXXX`
 
 ## TestRail Suite Reference
 
 Suite: **MBNXT Regression** (suite 3585, project 46)
-Base URL: `https://groupondev.testrail.io/index.php?/sections/view/SECTION_ID`
+Base URL: `https://yourcompanydev.testrail.io/index.php?/sections/view/SECTION_ID`
 
 | Section | ID |
 |---------|-----|
@@ -360,7 +360,7 @@ Base URL: `https://groupondev.testrail.io/index.php?/sections/view/SECTION_ID`
 | Other Deal Types | 39770 |
 | Cart | 39712 |
 | Checkout | 39713 |
-| My Groupons | 39714 |
+| My YourCompanys | 39714 |
 | GRPs | 39777 |
 | Notifications | 39780 |
 | Deeplinks | 39781 |

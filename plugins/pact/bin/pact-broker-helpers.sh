@@ -17,14 +17,14 @@ _broker_creds() {
   PACT_BROKER_PASSWORD=$(op read 'op://vgqmyqubm2vck2s44uqi5xadny/Pact Broker - Write Auth/password' 2>/dev/null)
   if [[ -z "$PACT_BROKER_USERNAME" || -z "$PACT_BROKER_PASSWORD" ]]; then
     echo "ERROR: Could not read Pact Broker credentials from 1Password." >&2
-    echo "  Ensure 1Password CLI is unlocked: op signin --account groupon.1password.com" >&2
+    echo "  Ensure 1Password CLI is unlocked: op signin --account yourcompany.1password.com" >&2
     unset PACT_BROKER_USERNAME PACT_BROKER_PASSWORD
     return 1
   fi
 }
 
 _broker_url() {
-  echo "${PACT_BROKER_BASE_URL:-http://pact-broker.groupondev.com}"
+  echo "${PACT_BROKER_BASE_URL:-http://pact-broker.yourcompany.com}"
 }
 
 _broker_cleanup() {
@@ -39,7 +39,7 @@ broker_list_pacticipants() {
     -e PACT_BROKER_BASE_URL="$(_broker_url)" \
     -e PACT_BROKER_USERNAME \
     -e PACT_BROKER_PASSWORD \
-    docker.groupondev.com/pactfoundation/pact-cli \
+    docker.yourcompany.com/pactfoundation/pact-cli \
     pact-broker list-latest-pact-versions
   rc=$?
   _broker_cleanup
@@ -57,7 +57,7 @@ broker_matrix() {
     -e PACT_BROKER_BASE_URL="$(_broker_url)" \
     -e PACT_BROKER_USERNAME \
     -e PACT_BROKER_PASSWORD \
-    docker.groupondev.com/pactfoundation/pact-cli \
+    docker.yourcompany.com/pactfoundation/pact-cli \
     pact-broker can-i-deploy \
       --pacticipant "$pacticipant" \
       --latest
@@ -79,7 +79,7 @@ broker_can_i_deploy() {
     -e PACT_BROKER_BASE_URL="$(_broker_url)" \
     -e PACT_BROKER_USERNAME \
     -e PACT_BROKER_PASSWORD \
-    docker.groupondev.com/pactfoundation/pact-cli \
+    docker.yourcompany.com/pactfoundation/pact-cli \
     pact-broker can-i-deploy \
       --pacticipant "$pacticipant" \
       --version "$version" \
@@ -104,7 +104,7 @@ broker_list_webhooks() {
     -e PACT_BROKER_BASE_URL="$(_broker_url)" \
     -e PACT_BROKER_USERNAME \
     -e PACT_BROKER_PASSWORD \
-    docker.groupondev.com/pactfoundation/pact-cli \
+    docker.yourcompany.com/pactfoundation/pact-cli \
     "${cmd[@]}"
   rc=$?
   _broker_cleanup
@@ -119,7 +119,7 @@ broker_list_environments() {
     -e PACT_BROKER_BASE_URL="$(_broker_url)" \
     -e PACT_BROKER_USERNAME \
     -e PACT_BROKER_PASSWORD \
-    docker.groupondev.com/pactfoundation/pact-cli \
+    docker.yourcompany.com/pactfoundation/pact-cli \
     pact-broker list-environments
   rc=$?
   _broker_cleanup

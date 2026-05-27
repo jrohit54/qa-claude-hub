@@ -1,5 +1,5 @@
 ---
-title: Node.js / TypeScript Pact Setup Guide — Groupon Reference
+title: Node.js / TypeScript Pact Setup Guide — YourCompany Reference
 ---
 
 # Node.js / TypeScript Setup Guide: @pact-foundation/pact

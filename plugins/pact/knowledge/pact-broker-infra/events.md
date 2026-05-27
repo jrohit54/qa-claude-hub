@@ -26,7 +26,7 @@ The Pact Broker sends HTTP POST webhooks to external systems when specific contr
 Only the following hosts may receive webhooks (enforced by `PACT_BROKER_WEBHOOK_HOST_WHITELIST`):
 
 ```
-github.groupondev.com
+github.yourcompany.com
 github.com
 ```
 

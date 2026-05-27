@@ -113,15 +113,15 @@ for pact 1.x providers (like orders) that use `consumer_version_tags` instead of
 - On failure: posts a warning to GitHub step summary (does not block merge)
 
 **Env vars:**
-- `PACT_BROKER_BASE_URL: http://pact-broker.groupondev.com/`
+- `PACT_BROKER_BASE_URL: http://pact-broker.yourcompany.com/`
 
 **Pact test files:**
-- `service-clients/inventory-client/src/contractTest/java/com/groupon/api/lazlo/client/inventory/contract/`
+- `service-clients/inventory-client/src/contractTest/java/com/yourcompany/api/lazlo/client/inventory/contract/`
   - `InventoryProductsConsumerPactTest.java`, `InventoryReservationsConsumerPactTest.java`
   - `InventoryUnitsConsumerPactTest.java`, `InventoryUnitUpdateConsumerPactTest.java`
   - `ThirdPartyInventoryProductsConsumerPactTest.java`, `ThirdPartyInventoryReservationsConsumerPactTest.java`
   - `ThirdPartyInventoryUnitsConsumerPactTest.java`, `ThirdPartyInventoryUnitUpdateConsumerPactTest.java`
-- `service-clients/orders-client/src/contractTest/java/com/groupon/api/lazlo/client/orders/contract/`
+- `service-clients/orders-client/src/contractTest/java/com/yourcompany/api/lazlo/client/orders/contract/`
   - `OrdersConsumerPactTest.java` (QAT-516) — 5 interactions: createOrder (POST), listOrders (GET /tps), updateOrder gift, listGifts, completeHostedPayment
 
 **Pacticipant name:** `gapi-api-lazlo`
@@ -219,7 +219,7 @@ final String defaultSelectors = "[{\"mainBranch\":true},{\"matchingBranch\":true
 ```
 
 **Provider test files:**
-- `tpis/src/test/java/com/groupon/spaceman/tpis/contracts/`
+- `tpis/src/test/java/com/yourcompany/spaceman/tpis/contracts/`
   - `GapiReservationProviderPactIT.java` — verifies pacts from `gapi-api-lazlo`
   - `BrsProviderPactIT.java` — verifies pacts from `breakage-reduction-service`
   - `PactVerificationConfig.java` — shared runtime configuration
@@ -278,7 +278,7 @@ on:
 env:
   PROVIDER_NAME: voucher-inventory-service
   PROVIDER_VERSION: ${{ inputs.provider_version || github.sha }}
-  PACT_BROKER_BASE_URL: http://pact-broker.groupondev.com
+  PACT_BROKER_BASE_URL: http://pact-broker.yourcompany.com
   PACT_PROVIDER_VERSION_BRANCH: ${{ github.head_ref || github.ref_name }}  # NEW
   PACT_URL: ${{ inputs.pact_url }}                                          # NEW
 ```
@@ -350,7 +350,7 @@ No inputs defined.
 **Env vars:**
 ```yaml
 env:
-  PACT_BROKER_BASE_URL: http://pact-broker.groupondev.com/
+  PACT_BROKER_BASE_URL: http://pact-broker.yourcompany.com/
 ```
 
 **Steps:**
@@ -376,7 +376,7 @@ on:
 **Env vars:**
 ```yaml
 env:
-  PACT_BROKER_BASE_URL: http://pact-broker.groupondev.com/
+  PACT_BROKER_BASE_URL: http://pact-broker.yourcompany.com/
   PACTICIPANT: breakage-reduction-service
 ```
 
@@ -439,7 +439,7 @@ on:
 6. `docker-compose down --volumes`
 
 **Why Docker Compose and not native Ruby setup:**
-orders uses Ruby 2.4.6, which is unavailable via standard GHA setup-ruby action. The existing Dockerfile base image (`docker-dev.groupondev.com/sox-inscope/orders:onbuild-ruby-2.4.6`) already has the correct Ruby version and bundled gems.
+orders uses Ruby 2.4.6, which is unavailable via standard GHA setup-ruby action. The existing Dockerfile base image (`docker-dev.yourcompanydev.com/sox-inscope/orders:onbuild-ruby-2.4.6`) already has the correct Ruby version and bundled gems.
 
 **Why `continue-on-error: true`:**
 pact 1.x has no `enable_pending` support (requires pact 2.x, which requires Ruby >= 2.5). `continue-on-error: true` is the closest substitute: CI does not fail, but the verification result (FAIL) is still published to the broker.
@@ -509,9 +509,9 @@ Note: GAPI and TPIS use Deploybot (Jenkins-based deploy triggers `workflow_dispa
 Use this checklist when adding `record-deployment` to a new service.
 
 **Pre-conditions (verify before starting):**
-- [ ] `pact-broker-actions` repository is accessible: `github.groupondev.com/QA/pact-broker-actions`
+- [ ] `pact-broker-actions` repository is accessible: `github.yourcompany.com/QA/pact-broker-actions`
 - [ ] Service is registered as a pacticipant in the broker (has published at least one pact)
-- [ ] Target environment name is registered in the broker (e.g., `staging-us-central1`, `production-eu-west-1`) — verify with `curl -s http://pact-broker.groupondev.com/environments | jq`
+- [ ] Target environment name is registered in the broker (e.g., `staging-us-central1`, `production-eu-west-1`) — verify with `curl -s http://pact-broker.yourcompany.com/environments | jq`
 - [ ] Pact Broker write credentials are available as GHA secrets (`PACT_BROKER_USERNAME`, `PACT_BROKER_PASSWORD`)
 
 **Trigger pattern — choose based on deployment method:**
@@ -536,7 +536,7 @@ on:
 
 jobs:
   record-deployment:
-    runs-on: groupon-runner-sets-s   # NOT ubuntu-latest — use Groupon runner label
+    runs-on: ubuntu-latest   # NOT ubuntu-latest — use YourCompany runner label
     steps:
       - uses: actions/checkout@v4
         with:
@@ -550,7 +550,7 @@ jobs:
           pacticipant: <service-pact-name>
           version: ${{ env.FULL_SHA }}
           environment: ${{ github.event.inputs.environment }}
-          broker_base_url: http://pact-broker.groupondev.com
+          broker_base_url: http://pact-broker.yourcompany.com
           broker_username: ${{ secrets.PACT_BROKER_USERNAME }}
           broker_password: ${{ secrets.PACT_BROKER_PASSWORD }}
 ```
@@ -558,12 +558,12 @@ jobs:
 **Critical parameters:**
 - `environment`: use `deploy.config_key` from Deploybot payload (e.g., `staging-us-central1`), NOT `deploy.kube_cluster` — `kube_cluster` is not unique per deploy target and causes environment collisions
 - `version`: must be the full 40-character git SHA. If Deploybot sends a short SHA (7 chars), resolve it with `git rev-parse <short_sha>` (requires `fetch-depth: 0`)
-- Runner label: use `groupon-runner-sets-s` (Groupon-managed runner set), not `ubuntu-latest` (not available in Groupon GHE for this workflow type)
+- Runner label: use `ubuntu-latest` (YourCompany-managed runner set), not `ubuntu-latest` (not available in YourCompany GHE for this workflow type)
 
 **Verification after wiring:**
 ```bash
 # Check that deployment appears in broker
-curl -s http://pact-broker.groupondev.com/environments | jq '.[]'
+curl -s http://pact-broker.yourcompany.com/environments | jq '.[]'
 # Then trigger can-i-deploy to confirm deployedOrReleased selector has data:
 pact-broker can-i-deploy --pacticipant <name> --version <sha> --to-environment <env>
 ```

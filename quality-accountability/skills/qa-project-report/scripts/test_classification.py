@@ -48,12 +48,12 @@ class TestContractRegex(unittest.TestCase):
     def test_true_positives(self):
         """Files that ARE contract tests."""
         should_match = [
-            "src/contractTest/java/com/groupon/OrdersPactIT.java",
+            "src/contractTest/java/com/yourcompany/OrdersPactIT.java",
             "pact/consumer.pact.test.ts",
             "services/orders/contract_tests/provider_test.rb",
-            "src/test/java/com/groupon/OrdersPactVerification.java",
+            "src/test/java/com/yourcompany/OrdersPactVerification.java",
             "libs/pact/consumer.test.ts",
-            "src/test/java/com/groupon/PactConsumer.java",
+            "src/test/java/com/yourcompany/PactConsumer.java",
         ]
         for f in should_match:
             with self.subTest(f=f):
@@ -190,8 +190,8 @@ class TestUnitClassification(unittest.TestCase):
 
     def test_java(self):
         files = [
-            "src/test/java/com/groupon/OrdersTest.java",
-            "src/test/java/com/groupon/PaymentTests.java",
+            "src/test/java/com/yourcompany/OrdersTest.java",
+            "src/test/java/com/yourcompany/PaymentTests.java",
         ]
         for f in files:
             with self.subTest(f=f):
@@ -222,7 +222,7 @@ class TestNonTestFiles(unittest.TestCase):
     def test_source_files(self):
         files = [
             "src/components/Button.tsx",
-            "src/main/java/com/groupon/Orders.java",
+            "src/main/java/com/yourcompany/Orders.java",
             "app/models/order.rb",
             "README.md",
             "package.json",

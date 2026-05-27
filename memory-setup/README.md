@@ -7,7 +7,7 @@ An interactive Claude Code skill that guides you through setting up a memory str
 First, add the QA Tribe marketplace (one-time):
 
 ```bash
-/plugin marketplace add git@github.groupondev.com:QA/claude-skills.git
+/plugin marketplace add git@github.yourcompany.com:QA/claude-skills.git
 ```
 
 Then install the plugin:

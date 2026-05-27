@@ -11,7 +11,7 @@ Required for full functionality. Read-only analysis works without all three — 
 | Requirement | Setup |
 |---|---|
 | **Atlassian MCP** | Configure Jira + Confluence access in your Claude Code MCP settings. The Atlassian CLI does not connect properly to Confluence, so the MCP is required. |
-| **GitHub CLI or GitHub MCP** | Either install and authenticate the GitHub CLI (`gh auth login`) or configure the GitHub MCP server. Either works. Must be configured for GitHub Enterprise (`github.groupondev.com`). |
+| **GitHub CLI or GitHub MCP** | Either install and authenticate the GitHub CLI (`gh auth login`) or configure the GitHub MCP server. Either works. Must be configured for GitHub Enterprise (`github.yourcompany.com`). |
 | **Agent Teams** | Required for parallel analysis. See [Agent Teams setup](https://code.claude.com/docs/en/agent-teams). |
 | **Python 3.9+** | Required for `qa-project-report` and `qa-test-strategy-audit` scripts. |
 | **VPN access** | Required to reach GHE and internal services. |
@@ -185,6 +185,6 @@ quality-accountability/
 ## References
 
 - [Executive Overview](docs/1-executive-overview.md) — Quality Accountability Model, metrics, rollout plan
-- [B2C Test Strategy](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/81790369802/B2C+Test+Strategy)
-- [B2B Test Strategy](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82262163535/B2B+Test+Strategy)
-- [QA Tribe Confluence Space](https://groupondev.atlassian.net/wiki/spaces/QAT/)
+- [B2C Test Strategy](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/81790369802/B2C+Test+Strategy)
+- [B2B Test Strategy](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82262163535/B2B+Test+Strategy)
+- [QA Tribe Confluence Space](https://yourcompany.atlassian.net/wiki/spaces/QAT/)

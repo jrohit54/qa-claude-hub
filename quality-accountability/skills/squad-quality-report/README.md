@@ -104,11 +104,11 @@ Each member you scope in must have non-empty `role`, `seniority` (where applicab
 ```bash
 # Make sure you're on VPN, then:
 gh auth status                                                       # both hosts should be logged in
-gh api graphql --hostname github.groupondev.com \
+gh api graphql --hostname github.yourcompany.com \
   -f query='{ viewer { login } }'                                    # smoke-test GHE access
 ```
 
-If GHE auth is missing: `gh auth login --hostname github.groupondev.com` (web browser flow). VPN access is required for any GHE call.
+If GHE auth is missing: `gh auth login --hostname github.yourcompany.com` (web browser flow). VPN access is required for any GHE call.
 
 ### 5. Run the pipeline
 

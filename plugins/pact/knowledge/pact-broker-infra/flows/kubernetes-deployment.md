@@ -23,7 +23,7 @@ A code or configuration change is merged to the main branch, triggering a Jenkin
 |------|-------|--------|---------|
 | 1 | Developer | Push to main | Merges a PR into the main branch of `QA/pact-broker`. |
 | 2 | Jenkins | Trigger pipeline | `java-pipeline-dsl@latest-2` shared library runs `dockerBuildPipeline`. |
-| 3 | Jenkins | Build Docker image | Builds from `Dockerfile` (based on `alpine:latest` as a thin wrapper; the actual pact-broker image is referenced in `appVersion`). Pushes to `docker-conveyor.groupondev.com/pact-foundation/pact-broker:<tag>`. |
+| 3 | Jenkins | Build Docker image | Builds from `Dockerfile` (based on `alpine:latest` as a thin wrapper; the actual pact-broker image is referenced in `appVersion`). Pushes to `docker-conveyor.yourcompanydev.com/pact-foundation/pact-broker:<tag>`. |
 | 4 | Jenkins | Signal Deploybot | Notifies Deploybot that a new image is ready for `staging-us-central1`. |
 | 5 | Deploybot | Start deployment | Sends Slack notification (`start` event). Spins up the deploy runner container (`deploy_kubernetes:v2.8.5-3.13.2-3.0.1-1.29.0`). |
 | 6 | Deploybot runner | Checkout repo | Clones the repository including the secrets submodule. |

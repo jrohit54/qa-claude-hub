@@ -90,7 +90,7 @@ class TestRenderSmoke(unittest.TestCase):
             "squads": [{
                 "name": "B2B / BE QA Platform",
                 "engineer_count": 2,
-                "engineer_slugs": ["c-tsouza", "bspuze-groupon"],
+                "engineer_slugs": ["c-tsouza", "bspuze-yourcompany"],
                 "squad_prs_merged": 9,
                 "squad_tickets_completed": 30,
                 "squad_avg_cycle_time_hrs": 30,
@@ -122,7 +122,7 @@ class TestRenderSmoke(unittest.TestCase):
                     "allocation_notes": [],
                 },
                 {
-                    "slug": "bspuze-groupon", "name": "Bogdan Spuze",
+                    "slug": "bspuze-yourcompany", "name": "Bogdan Spuze",
                     "squad": "B2B / BE QA Platform", "tribe": "QA Tribe",
                     "role": "engineering-manager", "seniority": None,
                     "chip": "Engineering Manager", "metric_set": "em",

@@ -1,6 +1,6 @@
 {
   "name": "enc-markerio-triage",
-  "description": "Automated ENC bug triage: generates steps to reproduce from Marker.io session replays and validates them on GrouponIQ",
+  "description": "Automated ENC bug triage: generates steps to reproduce from Marker.io session replays and validates them on your QA platform",
   "version": "1.1.0",
   "author": { "name": "QA Tribe" }
 }

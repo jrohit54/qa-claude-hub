@@ -184,7 +184,7 @@ Update these sections with your company-specific values:
 | Plugin | Original Use | How to Adapt |
 |--------|-------------|--------------|
 | `enc-markerio-triage` | Triage Marker.io bugs for Encore product | Replace project names in SKILL.md |
-| `teamwork-qa` | Groupon QA release process | Replace release process docs with yours |
+| `teamwork-qa` | QA release process | Replace release process docs with yours |
 | `mobile-release-changelog` | Compare mobile release branches | Update branch naming convention in SKILL.md |
 
 ---

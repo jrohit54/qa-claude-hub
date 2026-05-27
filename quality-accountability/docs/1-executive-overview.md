@@ -2,13 +2,13 @@
 
 ## Quality Vision
 
-Groupon engineering ships features and automated tests together as a single deliverable — never as separate follow-ups. AI removes the friction from quality activities and helps driving quality accountability. Product Managers own acceptance criteria, and QA role evolves from test execution to quality strategy. Our goal is Quality-first Engineering, heavily supported by AI across all stages from the development process.
+YourCompany engineering ships features and automated tests together as a single deliverable — never as separate follow-ups. AI removes the friction from quality activities and helps driving quality accountability. Product Managers own acceptance criteria, and QA role evolves from test execution to quality strategy. Our goal is Quality-first Engineering, heavily supported by AI across all stages from the development process.
 
 ---
 
 ## Quality Accountability Model
 
-Six main stages define who owns what across the development lifecycle. Each role has explicit responsibilities at every stage. For details on QA Tribe structure (QA Platform teams, Embedded QAs, enablement model), see [QA Tribe Structure](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82111430658/QA+Tribe+Structure).
+Six main stages define who owns what across the development lifecycle. Each role has explicit responsibilities at every stage. For details on QA Tribe structure (QA Platform teams, Embedded QAs, enablement model), see [QA Tribe Structure](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82111430658/QA+Tribe+Structure).
 
 **Note:** Many squads do not have Embedded QAs. In those cases, Engineers handle the Embedded QA responsibilities listed below, and the correspondent QA Platform Team remains the point of contact for consultation, enablement, and Test Strategy alignment.
 
@@ -38,9 +38,9 @@ Each accountability stage maps to a Claude Code skill that automates or assists 
 | Cross-cutting | `qa-test-strategy-audit` | Repository test level inventory and distribution | Test level inventory, distribution chart (Base/Middle/Top) vs industry benchmarks |
 | Cross-cutting | `qa-project-report` | Per-engineer PR quality metrics | Engineer scorecard: test inclusion %, CI compliance %, PR description quality (LLM-scored) |
 | Cross-cutting | `squad-quality-report` | Role-aware per-engineer + per-squad insights dashboard | HTML report with Echelon metrics, QAF signals, 4-quarter trends, work history, and data-quality audit |
-| Groupon IQ / AIDG | [`enc-markerio-triage`](https://github.groupondev.com/QA/claude-hub/tree/main/enc-markerio-triage) | AI-assisted triage of Marker.io bug reports | Auto-generated steps to reproduce + automated validation on GrouponIQ |
+| YourCompany IQ / AIDG | [`enc-markerio-triage`](https://github.yourcompany.com/QA/claude-hub/tree/main/enc-markerio-triage) | AI-assisted triage of Marker.io bug reports | Auto-generated steps to reproduce + automated validation on your QA platform |
 
-These skills and the Quality Accountability Framework are available in the [QA/claude-hub](github.groupondev.com/QA/claude-hub) repository — a broader QA Tribe Marketplace of 20+ Claude Code plugins for testing, contract testing, release management, time logging, and more. Browse all: [github.groupondev.com/QA/claude-hub](https://github.groupondev.com/QA/claude-hub)
+These skills and the Quality Accountability Framework are available in the [QA/claude-hub](github.yourcompany.com/QA/claude-hub) repository — a broader QA Tribe Marketplace of 20+ Claude Code plugins for testing, contract testing, release management, time logging, and more. Browse all: [github.yourcompany.com/QA/claude-hub](https://github.yourcompany.com/QA/claude-hub)
 
 ---
 

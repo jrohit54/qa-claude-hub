@@ -19,9 +19,9 @@ providers:
     language: java
     framework: dropwizard
     error_enums:
-      - path: tpis/src/main/java/com/groupon/spaceman/tpis/models/ErrorCode.java
+      - path: tpis/src/main/java/com/yourcompany/spaceman/tpis/models/ErrorCode.java
         description: TPIS error code enum — canonical list of all error codes the API returns
-      - path: tpis/src/main/java/com/groupon/spaceman/tpis/exception/TpisException.java
+      - path: tpis/src/main/java/com/yourcompany/spaceman/tpis/exception/TpisException.java
         description: Exception class wrapping ErrorCode; check for error code mappings
     notes: >
       TPIS uses Dropwizard JAX-RS. Error codes returned in JSON responses come from

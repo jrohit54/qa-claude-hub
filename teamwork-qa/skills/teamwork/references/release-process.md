@@ -1,7 +1,7 @@
 # Releasing a new teamwork-qa binary
 
 The plugin ships a pre-built Linux x86_64 binary at `bin/teamwork-linux-x86_64`. The Python source lives
-in `git@github.groupondev.com:toolshed/teamwork.git` — that's the canonical repo. The plugin only ships
+in `git@github.yourcompany.com:toolshed/teamwork.git` — that's the canonical repo. The plugin only ships
 compiled artifacts.
 
 ## When to rebuild
@@ -17,7 +17,7 @@ compiled artifacts.
 The build happens in the **`toolshed/teamwork` checkout**, not in `claude-hub`.
 
 ```bash
-cd ~/Documents/groupon/teamwork
+cd ~/Documents/projects/teamwork
 git switch main && git pull --rebase
 uv sync --dev                     # ensure pyinstaller is installed (dev group)
 uv run pyinstaller \
@@ -38,7 +38,7 @@ If `--help` prints inside that container, the binary is genuinely self-contained
 ## Drop into the plugin
 
 ```bash
-cd ~/Documents/groupon/claude-hub
+cd ~/Documents/projects/claude-hub
 git switch main && git pull --rebase
 git switch -c chore/teamwork-qa-binary-refresh
 
@@ -68,7 +68,7 @@ git add teamwork-qa/bin/teamwork-linux-x86_64 \
         teamwork-qa/.claude-plugin/plugin.json \
         teamwork-qa/skills/teamwork/references/release-process.md
 git commit -m "chore(teamwork-qa): refresh binary to teamwork@${TW_SHA}"
-# Open the PR via the /groupon-pr skill.
+# Open the PR via the /company-pr skill.
 ```
 
 ## Build provenance log

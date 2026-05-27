@@ -4,7 +4,7 @@ Stage 2: Scan GitHub repos for Pact file patterns.
 Identifies services with contract tests not registered in the Pact Broker.
 
 Usage:
-    GH_HOST=github.groupondev.com python3 scan_github.py \
+    GH_HOST=github.yourcompany.com python3 scan_github.py \
         --repos sox-inscope/tpis,sox-inscope/other-service \
         --broker-data broker_data.json \
         --output github_gaps.json
@@ -20,7 +20,7 @@ from config import PACT_FILE_RE, GITHUB_CACHE_FILE
 REPO_MAPPINGS_DEFAULT = Path(__file__).parent.parent / "data" / "repo_mappings.json"
 
 
-def list_repo_files(org_repo: str, github_host: str = "github.groupondev.com") -> list:
+def list_repo_files(org_repo: str, github_host: str = "github.yourcompany.com") -> list:
     """Return flat list of file paths in a repo using gh CLI."""
     result = subprocess.run(
         ["gh", "api", f"repos/{org_repo}/git/trees/HEAD?recursive=1",
@@ -67,7 +67,7 @@ def main():
     parser.add_argument("--broker-data", default="broker_data.json")
     parser.add_argument("--mappings", default=str(REPO_MAPPINGS_DEFAULT))
     parser.add_argument("--output", default=None)
-    parser.add_argument("--github-host", default="github.groupondev.com")
+    parser.add_argument("--github-host", default="github.yourcompany.com")
     parser.add_argument("--no-cache", action="store_true")
     args = parser.parse_args()
 

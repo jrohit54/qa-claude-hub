@@ -34,8 +34,8 @@ Before using `/tempo`, make sure the following are set up:
 |---|---|
 | **Atlassian MCP** (Jira + Confluence) | Run `/mcp` and confirm `atlassian` is connected |
 | **Google Calendar MCP** | Run `/mcp` and confirm `google-calendar` is connected |
-| **`gh` CLI** authenticated to GHE | Run `GH_HOST=github.groupondev.com gh auth status` |
-| **Git repos** under `~/git/groupon/` | Adjust the path in Step 1 of the skill if yours differ |
+| **`gh` CLI** authenticated to GHE | Run `GH_HOST=github.yourcompany.com gh auth status` |
+| **Git repos** under `~/git/yourcompany/` | Adjust the path in Step 1 of the skill if yours differ |
 
 ---
 
@@ -44,7 +44,7 @@ Before using `/tempo`, make sure the following are set up:
 Add the QA Tribe marketplace (one-time, if not already added):
 
 ```bash
-/plugin marketplace add git@github.groupondev.com:QA/claude-hub.git
+/plugin marketplace add git@github.yourcompany.com:QA/claude-hub.git
 ```
 
 Install the plugin:
@@ -106,9 +106,9 @@ After confirmation:
 ## Adapting for Your Setup
 
 The skill assumes:
-- Repos live under `~/git/groupon/`
+- Repos live under `~/git/yourcompany/`
 - Timezone is UTC-3 (Brasília)
-- GitHub Enterprise host is `github.groupondev.com`
+- GitHub Enterprise host is `github.yourcompany.com`
 
 If your setup differs, update the values in Steps 1, 2, and 3 of `skills/tempo/SKILL.md`.
 

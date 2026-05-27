@@ -1,13 +1,13 @@
 ---
 name: create-gbr-ticket
-description: Use when asked to create a GBR ticket, file a B2B bug report, or raise an issue via the Groupon internal service desk portal for merchant-facing tools (Merchant Center, AIDG, Deal Estate, Salesforce, DCT, etc.)
+description: Use when asked to create a GBR ticket, file a B2B bug report, or raise an issue via the YourCompany internal service desk portal for merchant-facing tools (Merchant Center, AIDG, Deal Estate, Salesforce, DCT, etc.)
 ---
 
 # Create GBR Ticket
 
 ## Overview
 
-Files a B2B bug report or suggestion via the Groupon internal Jira Service Desk (GBR portal). Gathers required fields, previews the ticket, and creates it via the API.
+Files a B2B bug report or suggestion via the YourCompany internal Jira Service Desk (GBR portal). Gathers required fields, previews the ticket, and creates it via the API.
 
 **Invocation:** `/create-gbr-ticket`
 
@@ -20,11 +20,11 @@ Files a B2B bug report or suggestion via the Groupon internal Jira Service Desk 
 | Service Desk ID | `1517` |
 | Portal group | `1716` (B2B Issues) |
 | Request Type | `2532` (B2B All in One Bug Reporting) |
-| Jira base URL | `https://groupondev.atlassian.net` |
+| Jira base URL | `https://yourcompany.atlassian.net` |
 
 **Required env vars:**
 ```bash
-JIRA_EMAIL=<your-groupon-email>
+JIRA_EMAIL=<your-yourcompany-email>
 JIRA_API_TOKEN=<your-jira-api-token>
 ```
 
@@ -74,7 +74,7 @@ Use context from the current conversation if already available (Slack thread, pr
 | AIDG | `27291` |
 | MIA | `27292` |
 | RBAC | `25564` |
-| AOG - Ads of Groupon | `25565` |
+| AOG - Ads of YourCompany | `25565` |
 | Gazebo - Deal Wizard | `25566` |
 | DE - Deal Estate | `25567` |
 | Salesforce | `25568` |
@@ -151,7 +151,7 @@ Do not proceed without confirmation.
 ## Step 5 — Create the Ticket
 
 ```bash
-curl -s -X POST "https://groupondev.atlassian.net/rest/servicedeskapi/request" \
+curl -s -X POST "https://yourcompany.atlassian.net/rest/servicedeskapi/request" \
   -H "Authorization: Basic $(echo -n "$JIRA_EMAIL:$JIRA_API_TOKEN" | base64)" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
@@ -202,7 +202,7 @@ curl -s -X POST "https://groupondev.atlassian.net/rest/servicedeskapi/request" \
 
 On success, extract `issueKey` from the response and confirm:
 
-> "GBR ticket **[GBR-XXXX](https://groupondev.atlassian.net/browse/GBR-XXXX)** created."
+> "GBR ticket **[GBR-XXXX](https://yourcompany.atlassian.net/browse/GBR-XXXX)** created."
 
 If the API returns an error, show the raw error body and ask the user how to proceed.
 

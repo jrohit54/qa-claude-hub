@@ -25,7 +25,7 @@ tech_stack:
 | Field | Value |
 |-------|-------|
 | Name | Pact Broker |
-| Repo | git@github.groupondev.com:QA/pact-broker.git |
+| Repo | git@github.yourcompany.com:QA/pact-broker.git |
 | Domain | Quality Assurance |
 | Team | QA Tribe |
 | Status | Active |
@@ -33,11 +33,11 @@ tech_stack:
 
 ## Purpose
 
-This repository contains the infrastructure configuration to deploy and manage the [pact-foundation/pact-broker](https://github.com/pact-foundation/pact-broker) service at Groupon. It does not contain application source code.
+This repository contains the infrastructure configuration to deploy and manage the [pact-foundation/pact-broker](https://github.com/pact-foundation/pact-broker) service at your company. It does not contain application source code.
 
 The Pact Broker provides:
 
-- Centralized storage for consumer-driven contracts (pacts) across all Groupon services.
+- Centralized storage for consumer-driven contracts (pacts) across all YourCompany services.
 - Version tracking for consumers and providers.
 - Verification result recording, allowing providers to confirm compatibility.
 - The `can-i-deploy` gate: CI/CD pipelines query this endpoint before promoting a build to ensure no contract regressions exist.
@@ -64,8 +64,8 @@ The Pact Broker provides:
 | Deployment orchestrator | Deploybot |
 | Helm chart | cmf-generic-api v3.95.1 |
 | Kubernetes deployment tool | Krane |
-| Helm repository | http://artifactory.groupondev.com/artifactory/helm-generic/ |
-| Container registry | docker-conveyor.groupondev.com |
+| Helm repository | http://artifactory.yourcompanydev.com/artifactory/helm-generic/ |
+| Container registry | docker-conveyor.yourcompanydev.com |
 
 ## Repository Type
 

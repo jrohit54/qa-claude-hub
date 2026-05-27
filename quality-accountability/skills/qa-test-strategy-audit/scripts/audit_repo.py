@@ -7,8 +7,8 @@ analyze story files for visual regression (Happo) and component tests (play func
 parse CI workflows, and produce structured JSON for report generation.
 
 Usage:
-    python3 audit_repo.py --repo Mobile-Next/next-pwa-app --github-base-url https://github.groupondev.com
-    python3 audit_repo.py --repo groupon/groupon-monorepo
+    python3 audit_repo.py --repo Mobile-Next/next-pwa-app --github-base-url https://github.yourcompany.com
+    python3 audit_repo.py --repo your-org/monorepo
 """
 
 import argparse
@@ -302,7 +302,7 @@ EXPECTED_LEVELS = {
 
 # ─── GitHub API Helpers ───────────────────────────────────────────────────────
 
-GHE_HOSTNAME = "github.groupondev.com"
+GHE_HOSTNAME = "github.yourcompany.com"
 
 
 def _gh_api(endpoint, is_ghe, jq_filter=None, timeout=90):
@@ -623,7 +623,7 @@ def run_audit(repo, is_ghe):
     result = {
         "repo": repo,
         "is_ghe": is_ghe,
-        "github_base_url": "https://github.groupondev.com" if is_ghe else "https://github.com",
+        "github_base_url": "https://github.yourcompany.com" if is_ghe else "https://github.com",
         "error": None,
         "project_type": "unknown",
         "all_files_count": 0,
@@ -836,7 +836,7 @@ def main():
     parser.add_argument("--output", default=None, help="Output JSON file")
     args = parser.parse_args()
 
-    is_ghe = bool(args.github_base_url and "github.groupondev.com" in args.github_base_url)
+    is_ghe = bool(args.github_base_url and "github.yourcompany.com" in args.github_base_url)
 
     audit = run_audit(args.repo, is_ghe)
 

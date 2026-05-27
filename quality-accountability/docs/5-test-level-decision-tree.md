@@ -1,6 +1,6 @@
 # Test Level Decision Tree
 
-A guide for Groupon engineers to select the right test level for every change. Always prefer the **lowest appropriate test level** — don't default to E2E when a unit or API test suffices.
+A guide for your company engineers to select the right test level for every change. Always prefer the **lowest appropriate test level** — don't default to E2E when a unit or API test suffices.
 
 ---
 
@@ -135,7 +135,7 @@ Not every change requires new tests. Use this table to determine if tests are ne
 
 The test levels above (unit, integration, component, API, E2E, contract) fall within **Q1** (technology-facing, guide development) and **Q2** (business-facing, guide development) of the [Agile Testing Quadrants](https://lisacrispin.com/2011/11/08/using-the-agile-testing-quadrants/) model. These are the tests engineers write as part of every ticket.
 
-Q3 and Q4 cover additional quality dimensions that complement the test pyramid. For details on our test strategy and how quadrants are defined, see [B2C Test Strategy](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/81790369802/B2C+Test+Strategy) and [B2B Test Strategy](https://groupondev.atlassian.net/wiki/spaces/QAT/pages/82262163535/B2B+Test+Strategy).
+Q3 and Q4 cover additional quality dimensions that complement the test pyramid. For details on our test strategy and how quadrants are defined, see [B2C Test Strategy](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/81790369802/B2C+Test+Strategy) and [B2B Test Strategy](https://yourcompany.atlassian.net/wiki/spaces/QAT/pages/82262163535/B2B+Test+Strategy).
 
 ### Q3 — Exploratory Testing
 
@@ -167,13 +167,13 @@ Ensure pages and components meet [WCAG](https://www.w3.org/WAI/standards-guideli
 
 Measure [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) (LCP, FID/INP, CLS) during development using the [Grafana k6 browser module](https://grafana.com/docs/k6/latest/using-k6-browser/).
 
-**Reference implementation:** The MBNXT app (`Mobile-Next/next-pwa-app`) has a [k6 Core Web Vitals workflow](https://github.groupondev.com/Mobile-Next/next-pwa-app/blob/main/apps/test/k6-cwv-test/README.md) that runs via GitHub Actions on PRs or manually. Use this as the template for other projects.
+**Reference implementation:** The MBNXT app (`Mobile-Next/next-pwa-app`) has a [k6 Core Web Vitals workflow](https://github.yourcompany.com/Mobile-Next/next-pwa-app/blob/main/apps/test/k6-cwv-test/README.md) that runs via GitHub Actions on PRs or manually. Use this as the template for other projects.
 
 ### Load Tests
 
 Measure how pages and backend APIs behave under expected and peak traffic using [Grafana k6](https://grafana.com/docs/k6/latest/).
 
-**Reference implementation:** The [load-test repository](https://github.groupondev.com/Mobile-Next/load-test) contains k6 scripts that test pages and basic flows at 4-5x regular traffic. These are typically run before peak seasons in coordination with MBNXT Platform and Cloud teams.
+**Reference implementation:** The [load-test repository](https://github.yourcompany.com/Mobile-Next/load-test) contains k6 scripts that test pages and basic flows at 4-5x regular traffic. These are typically run before peak seasons in coordination with MBNXT Platform and Cloud teams.
 
 ---
 

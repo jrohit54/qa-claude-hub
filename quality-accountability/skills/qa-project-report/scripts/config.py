@@ -7,7 +7,7 @@ import re
 
 # ─── Repository & Date Range ────────────────────────────────
 # Single repo (legacy) or comma-separated list of repos
-DEFAULT_REPOS = "groupon/groupon-monorepo"
+DEFAULT_REPOS = "your-org/monorepo"
 DEFAULT_START = "2025-12-18"
 DEFAULT_END = "2026-03-18"
 
@@ -16,11 +16,11 @@ REPO = DEFAULT_REPOS
 
 # ─── GitHub Instance ────────────────────────────────────────
 # Default GHE base URL for most repos
-GITHUB_BASE_URL = "https://github.groupondev.com"
+GITHUB_BASE_URL = "https://github.yourcompany.com"
 
 # Repos hosted on public GitHub (exception to GHE default)
 PUBLIC_GITHUB_REPOS = {
-    "groupon/groupon-monorepo",
+    "your-org/monorepo",
 }
 
 def get_github_url(repo: str) -> str:

@@ -41,7 +41,7 @@ every test run.
 Requirements:
 - `--branch` flag set (not just `--tag-with-git-branch`, which is legacy)
 - Version pinned to full git SHA (`--consumer-app-version=$(git rev-parse HEAD)`)
-- `PACT_BROKER_BASE_URL=http://pact-broker.groupondev.com`
+- `PACT_BROKER_BASE_URL=http://pact-broker.yourcompany.com`
 - Credentials from repository secrets (`PACT_BROKER_USERNAME`, `PACT_BROKER_PASSWORD`)
 - Fork PR setting enabled in repo settings (Actions > Fork pull request workflows > send secrets)
 
@@ -91,7 +91,7 @@ States to implement (from the generated pact file):
 - `"<state description>"` — what the handler must set up in the DB or mock layer
 
 How to find the states: download the pact from the broker:
-`GET http://pact-broker.groupondev.com/pacts/provider/<provider>/consumer/<consumer>/latest`
+`GET http://pact-broker.yourcompany.com/pacts/provider/<provider>/consumer/<consumer>/latest`
 
 Acceptance criteria:
 - Every state referenced in the consumer pact has a handler
@@ -152,7 +152,7 @@ full CI for every consumer publish is wasteful and slow.
 
 For the full webhook API reference and payload variable substitution syntax, read
 `knowledge/pact-broker-upstream/api/WEBHOOKS.md`. For current status of existing webhooks
-and the correct PAT scope, read `knowledge/groupon-context/webhooks.md`.
+and the correct PAT scope, read `knowledge/yourcompany-context/webhooks.md`.
 
 > Owner: QA tribe (always — requires Pact Broker write access and PAT management).
 
@@ -246,7 +246,7 @@ Prerequisites (all must be true before this ticket can be worked):
 - [ ] `record-deployment` wired for both `<consumer>` and `<provider>`
 - [ ] `deployedOrReleased` selector configured on `<provider>`
 - [ ] Break-glass procedure documented and team-aligned (ref: QAT-481)
-- [ ] All existing broken webhooks resolved (ref: `knowledge/groupon-context/webhooks.md`)
+- [ ] All existing broken webhooks resolved (ref: `knowledge/yourcompany-context/webhooks.md`)
 
 Acceptance criteria:
 - `continue-on-error` removed from `can-i-deploy` step

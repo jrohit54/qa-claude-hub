@@ -5,7 +5,7 @@ To refresh, see `SOURCES.md` for the full update workflow.
 
 ## Contents
 
-- `configuration.md` — Groupon's deployment env vars (Helm values, secrets)
+- `configuration.md` — Your company's deployment env vars (Helm values, secrets)
 - `runbook.md` — health checks, operations, troubleshooting, incident response
 - `api-surface.md` — REST endpoints, auth, HAL protocol
 - `deployment.md` — GCP/Kubernetes, Helm, Jenkins, Deploybot
