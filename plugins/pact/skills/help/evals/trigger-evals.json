@@ -1,0 +1,12 @@
+[
+  {"query": "I'm not sure which pact skill to use for my task", "should_trigger": true},
+  {"query": "which skill should I use to add contract tests to my service", "should_trigger": true},
+  {"query": "what's the difference between pact:review and pact:scaffold", "should_trigger": true},
+  {"query": "where do I start with the pact plugin", "should_trigger": true},
+  {"query": "help me find the right pact skill for planning a new integration", "should_trigger": true},
+  {"query": "how do I publish a pact to the broker", "should_trigger": false},
+  {"query": "audit my service's pact configuration", "should_trigger": false},
+  {"query": "generate contract test boilerplate for my ruby service", "should_trigger": false},
+  {"query": "the pact broker is returning 401", "should_trigger": false},
+  {"query": "show me the company-wide pact health report", "should_trigger": false}
+]

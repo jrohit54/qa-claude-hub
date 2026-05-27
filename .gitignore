@@ -1,0 +1,38 @@
+# Credentials & secrets — NEVER commit these
+.env
+credentials.json
+*.pem
+*.key
+
+# Personal member configs
+personal/
+
+# Claude local overrides
+.claude/settings.local.json
+.superpowers/
+
+# Build artefacts & caches
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+
+# CodeGraph binary index
+.codegraph/codegraph.db
+
+# Playwright session logs
+.playwright-cli/
+
+# Data exports
+chat_export.*
+
+# macOS
+.DS_Store
+
+# Worktrees
+.worktrees/
+
+# Logs
+*.log
+activity-log.md

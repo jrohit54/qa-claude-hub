@@ -1,0 +1,67 @@
+{
+  "repos": {
+    "sox-inscope/tpis": {
+      "tribe": "SOX Inscope",
+      "team": "TPIS Team",
+      "gh_org": "sox-inscope",
+      "broker_name": "third-party-inventory-service",
+      "ci_badges": [
+        {
+          "type": "on-deploy",
+          "label": "On-Deployment Actions",
+          "image_url": "https://github.groupondev.com/sox-inscope/tpis/actions/workflows/on_deploy.yml/badge.svg",
+          "link_url": "https://github.groupondev.com/sox-inscope/tpis/actions/workflows/on_deploy.yml"
+        },
+        {
+          "type": "provider-test",
+          "label": "CI",
+          "image_url": "https://github.groupondev.com/sox-inscope/tpis/actions/workflows/ci.yml/badge.svg",
+          "link_url": "https://github.groupondev.com/sox-inscope/tpis/actions/workflows/ci.yml"
+        }
+      ]
+    },
+    "sox-inscope/voucher-inventory-service": {
+      "tribe": "SOX Inscope",
+      "team": "Vouchers",
+      "gh_org": "sox-inscope",
+      "broker_name": "voucher-inventory-service",
+      "ci_badges": [
+        {
+          "type": "on-deploy",
+          "label": "On-Deployment Actions",
+          "image_url": "https://github.groupondev.com/sox-inscope/voucher-inventory-service/actions/workflows/on_deploy.yml/badge.svg",
+          "link_url": "https://github.groupondev.com/sox-inscope/voucher-inventory-service/actions/workflows/on_deploy.yml"
+        },
+        {
+          "type": "consumer-test",
+          "label": "CI",
+          "image_url": "https://github.groupondev.com/sox-inscope/voucher-inventory-service/actions/workflows/ci.yml/badge.svg",
+          "link_url": "https://github.groupondev.com/sox-inscope/voucher-inventory-service/actions/workflows/ci.yml"
+        }
+      ]
+    },
+    "qa/pact-broker": {
+      "tribe": "QA Tribe",
+      "team": "QA Platform",
+      "gh_org": "qa"
+    },
+    "sox-inscope/api-lazlo-sox": {
+      "tribe": "SOX Inscope",
+      "team": "GAPI",
+      "gh_org": "sox-inscope",
+      "broker_name": "gapi-api-lazlo"
+    },
+    "redemption/breakage-reduction-service": {
+      "tribe": "Redemption",
+      "team": "Breakage",
+      "gh_org": "redemption",
+      "broker_name": "breakage-reduction-service"
+    }
+  },
+  "portal_slugs": {
+    "breakage-reduction-service": "vex",
+    "voucher-inventory-service": "voucher-inventory",
+    "third-party-inventory-service": "third-party-inventory",
+    "gapi-api-lazlo": "api-lazlo"
+  }
+}

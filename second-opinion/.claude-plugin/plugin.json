@@ -1,0 +1,6 @@
+{
+  "name": "second-opinion",
+  "description": "Use when about to commit to a non-trivial approach, write a plan, make an architectural decision, or perform an irreversible action. Dispatches a critique subagent on a different model to surface blind spots, risks, and simpler alternatives before proceeding.",
+  "version": "1.0.0",
+  "author": { "name": "QA Tribe" }
+}

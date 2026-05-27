@@ -1,0 +1,125 @@
+{#
+  Engineer detail card — sectioned-report layout.
+
+  Expects in the render context:
+    e           — one engineer dict from insights.json
+    sections    — list of (section_title, [metric_keys]) — from profiles.SECTIONS[e.metric_set]
+    labels      — dict of metric_key → display label — profiles.METRIC_LABELS
+    format_value(key, value)        — macro-like filter; defined in the main template
+    sparkline_svg(values)           — macro from the main template
+
+  The QAF and Content sections are hidden when:
+    - the engineer is an EM and prs_merged for the current period is 0
+#}
+
+{% set is_em = e.role == 'engineering-manager' %}
+{% set has_current_prs = (e.current_metrics.prs_merged or 0) > 0 %}
+{% set suppress_qaf_for_em = is_em and not has_current_prs %}
+
+<article class="engineer-card" data-slug="{{ e.slug }}" data-role="{{ e.role }}" data-squad="{{ e.squad }}">
+  <header class="engineer-header">
+    <h3 class="engineer-name">{{ e.name }}</h3>
+    <span class="profile-chip">{{ e.chip }}</span>
+    <div class="engineer-sub">{{ e.squad }} · {{ e.tribe }} · {{ meta.since }} → {{ meta.until }}</div>
+  </header>
+
+  {% for section_title, metric_keys in sections %}
+    {# Skip QAF + Content sections for EMs with zero current-period PRs #}
+    {% set is_qaf_section = section_title == 'QAF quality signals' %}
+    {% set is_content_section = section_title == 'Content breakdown' %}
+    {% if not (suppress_qaf_for_em and (is_qaf_section or is_content_section)) %}
+      <section class="metric-section">
+        <h4 class="section-title">
+          {{ section_title }}
+          {% if is_content_section %}
+            <button class="info-icon" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')">ⓘ</button>
+            <div class="explainer-tooltip" role="dialog">
+              {% include "_content_classification_explainer.html.j2" %}
+            </div>
+          {% endif %}
+        </h4>
+        {% for mk in metric_keys %}
+          {% if mk == 'content_class_counts' %}
+            <div class="content-class-breakdown">
+              {% for cls in ['substantive', 'moderate', 'rollout', 'tooling', 'trivial'] %}
+                <div class="content-class-row">
+                  <span class="name">{{ cls|capitalize }}</span>
+                  <span class="value">{{ e.content_class_counts.get(cls, 0) }}</span>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="metric-row">
+              <span class="name">{{ labels.get(mk, mk) }}</span>
+              <span class="value">{{ format_value(mk, lookup_metric(e, mk)) }}</span>
+              {% set trend_values = e.trend.get(mk, []) %}
+              {% set arrow = e.trend_arrow.get(mk) %}
+              {% if trend_values and arrow %}
+                <span class="spark">{{ sparkline_svg(trend_values)|safe }}</span>
+                <span class="arrow arrow-{{ arrow }}">{{ arrow }}</span>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </section>
+    {% endif %}
+  {% endfor %}
+
+  <section class="work-history">
+    <details>
+      <summary>▸ Work history ({{ e.work_history.prs|length }} PRs · {{ e.work_history.tickets|length }} tickets)</summary>
+      <div class="work-history-body">
+        {% if e.work_history.prs %}
+          {# Sort open PRs first, then merged. Stable within each group so the
+             original order from the cache is preserved. #}
+          {% set open_prs = e.work_history.prs | selectattr('state', 'equalto', 'open') | list %}
+          {% set merged_prs = e.work_history.prs | rejectattr('state', 'equalto', 'open') | list %}
+          {% set ordered_prs = open_prs + merged_prs %}
+          <table class="wh-table">
+            <caption>Pull requests</caption>
+            <thead><tr><th>State</th><th>PR</th><th>Repo</th><th>Title</th><th>Class</th><th>Date</th></tr></thead>
+            <tbody>
+              {% for pr in ordered_prs %}
+                {% set st = pr.state or 'merged' %}
+                <tr>
+                  <td><span class="pr-state pr-state-{{ st }}">{{ st }}</span></td>
+                  <td><a href="{{ pr.url }}" target="_blank" rel="noopener">{{ pr.url.split('/')[-1] }}</a></td>
+                  <td>{{ pr.repo }}</td>
+                  <td>{{ pr.title }}</td>
+                  <td><span class="pill pill-{{ pr.content_class or 'unclassified' }}">{{ pr.content_class or '—' }}</span></td>
+                  <td>{{ pr.merged_at or '—' }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+        {% if e.work_history.tickets %}
+          <table class="wh-table">
+            <caption>Jira tickets</caption>
+            <thead><tr><th>Key</th><th>Type</th><th>Summary</th><th>Status</th><th>Done</th></tr></thead>
+            <tbody>
+              {% for t in e.work_history.tickets %}
+                <tr>
+                  <td>{{ t.key }}</td>
+                  <td>{{ t.type }}</td>
+                  <td>{{ t.summary }}</td>
+                  <td>{{ t.status }}</td>
+                  <td>{{ t.done_date }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+      </div>
+    </details>
+  </section>
+
+  {% if e.allocation_notes %}
+    <aside class="allocation-notes">
+      <h4>Allocation notes</h4>
+      <ul>
+        {% for note in e.allocation_notes %}<li>{{ note }}</li>{% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+</article>

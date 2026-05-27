@@ -1,0 +1,16 @@
+# QA Project Report — Configuration
+# Secrets (LITELLM_API_KEY, LITELLM_BASE_URL) must be set as environment variables or CI secrets.
+# Never commit real secret values to this file.
+
+litellm:
+  # Base URL for the LiteLLM proxy. Override with LITELLM_BASE_URL env var in CI.
+  base_url: "https://litellm-api.groupondev.com"
+  cf_access_client_id: "14f33133761a57e2f6c0ea5f7766168a.access"
+  model: "claude-opus-4-6"
+  max_tokens: 8000
+  # PRs scored per LLM call. Raise if truncation occurs, lower if rate-limited.
+  batch_size: 50
+
+# ── Local development only ────────────────────────────────────────────────────
+# Set GHE_TOKEN and GH_COM_TOKEN as environment variables.
+# Never commit token values to this file.

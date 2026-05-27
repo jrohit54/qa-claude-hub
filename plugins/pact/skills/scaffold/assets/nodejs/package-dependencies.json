@@ -1,0 +1,34 @@
+{
+  "_instructions": [
+    "Merge the sections below into your package.json.",
+    "Run: npm install  (or yarn add --dev / pnpm add --save-dev)",
+    "Check for the latest version at: https://www.npmjs.com/package/@pact-foundation/pact",
+    "Do NOT pin to a patch version — minor updates add matcher improvements and broker compatibility fixes."
+  ],
+
+  "devDependencies": {
+    "@pact-foundation/pact": "^13.1.0"
+  },
+
+  "_jest_notes": [
+    "Pact tests typically take 5-15 seconds each (mock server startup + shutdown).",
+    "Set testTimeout to at least 30 000 ms or individual tests will time out.",
+    "If using ts-jest, ensure @types/jest is installed and tsconfig includes 'jest' in types.",
+    "Run pact tests in band (--runInBand) to avoid port conflicts between test workers."
+  ],
+
+  "scripts": {
+    "test:pact:consumer": "jest --testPathPattern=pact.spec --runInBand",
+    "test:pact:provider": "jest --testPathPattern=pact.provider.spec --runInBand"
+  },
+
+  "jest": {
+    "testTimeout": 30000
+  },
+
+  "_typescript_notes": [
+    "If using TypeScript with ts-jest, also install: npm install --save-dev ts-jest @types/jest",
+    "Add to jest config: { preset: 'ts-jest' }",
+    "Ensure your tsconfig.json includes 'esModuleInterop: true' for path imports."
+  ]
+}

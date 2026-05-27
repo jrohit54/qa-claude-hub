@@ -1,0 +1,32 @@
+flowchart TD
+    Start(["What did you change?"]) --> Logic{"Purely logic /<br>data transformation?"}
+    Logic -->|Yes| Unit(["Unit test"])
+    Logic -->|No| Component{"React component?"}
+    Component -->|Yes| CompType{"What changed?"}
+    CompType -->|Behavior/logic| UnitRTL(["Unit test<br>(React Testing Library)"])
+    CompType -->|Visual appearance| Story(["Storybook story<br>+ Happo visual regression"])
+    CompType -->|Both| Both(["Unit test +<br>Storybook + Happo"])
+    Component -->|No| API{"API endpoint?"}
+    API -->|Yes| APITest(["API test"])
+    APITest --> Contract{"Contract with<br>another service?"}
+    Contract -->|Cross-repo| Pact(["Contract test (Pact)"])
+    Contract -->|Same monorepo| Schema(["Schema validation"])
+    Contract -->|No| Done1(["Done"])
+    API -->|No| Critical{"Critical user journey?<br>(checkout, payment, auth)"}
+    Critical -->|Yes| E2E(["E2E test (Playwright)"])
+    Critical -->|No| Mobile{"Mobile screen?"}
+    Mobile -->|Yes| MobileTest(["Detox or<br>Appium + WDIO"])
+    Mobile -->|No| QA(["Evaluate with<br>QA Platform"])
+
+    style Start fill:#90EE90,stroke:#333,color:#000
+    style Unit fill:#dbeafe,stroke:#1e40af,color:#000
+    style UnitRTL fill:#dbeafe,stroke:#1e40af,color:#000
+    style Story fill:#fce7f3,stroke:#9d174d,color:#000
+    style Both fill:#fce7f3,stroke:#9d174d,color:#000
+    style APITest fill:#fef3c7,stroke:#92400e,color:#000
+    style Pact fill:#fee2e2,stroke:#991b1b,color:#000
+    style Schema fill:#d1fae5,stroke:#065f46,color:#000
+    style E2E fill:#ede9fe,stroke:#5b21b6,color:#000
+    style MobileTest fill:#ccfbf1,stroke:#134e4a,color:#000
+    style QA fill:#f3f4f6,stroke:#6b7280,color:#000
+    style Done1 fill:#90EE90,stroke:#333,color:#000

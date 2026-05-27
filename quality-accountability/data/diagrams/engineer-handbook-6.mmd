@@ -1,0 +1,14 @@
+flowchart TD
+    Start(["CI is red"]) --> YourTest{"Failure in<br>your tests?"}
+    YourTest -->|Yes| Fix(["Fix it before<br>requesting review"])
+    YourTest -->|No| Flaky{"Known flaky test?"}
+    Flaky -->|Yes| QA(["Check with QA Platform<br>— do not skip/disable"])
+    Flaky -->|No| Infra{"Infrastructure issue?"}
+    Infra -->|Yes| Report(["Report in CI channel<br>— retry pipeline"])
+    Infra -->|No| Investigate(["Run /ci-ownership<br>for root cause analysis"])
+
+    style Start fill:#FF6B6B,stroke:#333,color:#000
+    style Fix fill:#FF6B6B,stroke:#333,color:#000
+    style QA fill:#FFD700,stroke:#333,color:#000
+    style Report fill:#87CEEB,stroke:#333,color:#000
+    style Investigate fill:#fef3c7,stroke:#92400e,color:#000

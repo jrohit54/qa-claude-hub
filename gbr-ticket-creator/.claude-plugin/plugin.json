@@ -1,0 +1,6 @@
+{
+  "name": "gbr-ticket-creator",
+  "description": "Create GBR (B2B bug reporting) tickets in Jira Service Desk from issue context",
+  "version": "1.0.0",
+  "author": { "name": "Rohit Jain" }
+}

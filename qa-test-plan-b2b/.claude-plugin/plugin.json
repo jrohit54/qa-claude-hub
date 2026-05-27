@@ -1,0 +1,6 @@
+{
+  "name": "qa-test-plan-b2b",
+  "description": "Generate comprehensive B2B test plans with risk assessment, test level mapping, and automation strategy — pulls context from Jira, Confluence, and Asana",
+  "version": "1.0.0",
+  "author": { "name": "QA Tribe" }
+}

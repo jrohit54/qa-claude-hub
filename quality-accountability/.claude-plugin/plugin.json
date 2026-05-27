@@ -1,0 +1,6 @@
+{
+  "name": "quality-accountability",
+  "description": "AI-assisted engineering quality accountability across the full SDLC — backlog refinement, PR standards, CI ownership, release readiness, production monitoring, incident management, plus cross-cutting test strategy audits and per-engineer quality reports. Includes role-specific documentation for leadership, EMs, PMs, and engineers.",
+  "version": "2.3.0",
+  "author": { "name": "QA Tribe" }
+}

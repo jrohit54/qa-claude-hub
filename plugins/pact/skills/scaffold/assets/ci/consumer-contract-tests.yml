@@ -1,0 +1,187 @@
+# Contract tests — Consumer side
+# ─────────────────────────────────────────────────────────────────────────────
+# Reusable workflow for consumer contract testing.
+# Called from ci.yml on push and pull_request.
+# Also triggered by can-i-deploy checks before deployment.
+#
+# WHAT THIS DOES (in order):
+#   1. Runs consumer pact tests → generates pact files
+#   2. Publishes pact files to the Pact Broker
+#   3. Runs can-i-deploy to confirm the provider has verified the contract
+#      (blocking — deployment is prevented if the gate fails)
+#
+# USAGE — add to your ci.yml:
+# ─────────────────────────────────────────────────────────────────────────────
+# jobs:
+#   contract_tests:
+#     uses: ./.github/workflows/contract_tests.yml
+#     secrets: inherit
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# REQUIRED REPOSITORY SECRETS (Settings > Secrets > Actions)
+# ─────────────────────────────────────────────────────────────────────────────
+# PACT_BROKER_USERNAME   Write credential — get from 1Password (B2B/Backend QA Squad vault)
+# PACT_BROKER_PASSWORD   Write credential — same vault
+#
+# REQUIRED REPOSITORY SETTING (for fork PRs)
+# ─────────────────────────────────────────────────────────────────────────────
+# Settings > Actions > General > Fork pull request workflows:
+#   Enable "Send secrets and variables to workflows from fork pull requests"
+#   Without this, fork PRs fail with: "Invalid pact authentication specified"
+# ─────────────────────────────────────────────────────────────────────────────
+# RUNNER AND IMAGE NOTES
+# ─────────────────────────────────────────────────────────────────────────────
+# Groupon self-hosted runners are required — 'ubuntu-latest' will NOT work.
+# Available labels: groupon-runner-sets-s, groupon-runner-sets-l, groupon-runner-sets-xl,
+#                   groupon-runner-sets-xl-dind (has Docker-in-Docker support)
+#
+# Do NOT use actions/setup-java, actions/setup-node, or ruby/setup-ruby.
+# Those are public GitHub Actions and are unavailable on self-hosted runners.
+# Use a Groupon internal Docker image from docker.groupondev.com instead.
+#
+# If you get unexpected runner or Docker image errors, run:
+#   /pact:pact → then ask "how do I find the correct runner and Docker image for my service?"
+# The grpn plugin has deployment documentation per service that can surface the right values.
+# ─────────────────────────────────────────────────────────────────────────────
+
+name: Contract Tests (Consumer)
+
+on:
+  workflow_call:
+    inputs:
+      sha:
+        description: 'Consumer commit SHA to publish as the pact version. Defaults to the commit that triggered ci.yml.'
+        type: string
+        required: false
+        default: ${{ github.sha }}
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 'Consumer commit SHA to publish as the pact version. Defaults to the HEAD of the ref used to dispatch this run.'
+        type: string
+        required: false
+        default: ''
+
+env:
+  PACT_BROKER_BASE_URL: http://pact-broker.groupondev.com
+  PACT_BROKER_USERNAME: ${{ secrets.PACT_BROKER_USERNAME }}
+  PACT_BROKER_PASSWORD: ${{ secrets.PACT_BROKER_PASSWORD }}
+  SERVICE_NAME: "{SERVICE_NAME}"                  # TODO: replace with your service name as registered in the Pact Broker
+
+jobs:
+  run_tests:
+    name: Run consumer pact tests
+    runs-on: groupon-runner-sets-s
+    # TODO: uncomment the 'container:' block for your stack.
+    # Use a Groupon internal image from docker.groupondev.com.
+    # The container gives you the language runtime; project dependencies still
+    # need to be installed in the steps below (e.g. 'mvn test' compiles on demand,
+    # 'npm ci' installs node_modules).
+    #
+    # Java/Maven (Java 21 with Maven, Groupon Artifactory settings pre-configured):
+    # container:
+    #   image: docker.groupondev.com/jtier/dev-java21-maven:3
+    #
+    # Node.js (verify the exact image tag used by your team):
+    # container:
+    #   image: docker.groupondev.com/node:20
+    #
+    # Ruby (check with the QA team or your existing workflows for the right image):
+    # container:
+    #   image: docker.groupondev.com/ruby:3.3
+    #
+    # Alternatively, if your service needs databases or other sidecar containers
+    # (like TPIS and VIS), use Docker Compose instead:
+    #   runs-on: groupon-runner-sets-xl-dind
+    #   steps:
+    #     - run: docker compose run --rm contract-tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history required so git rev-parse returns a full SHA
+
+      # TODO: add your test run step here.
+      #
+      # Java/Maven:
+      #   - name: Run pact consumer tests
+      #     run: mvn test -Dtest='*PactTest*' -pl {MODULE}
+      #
+      # Ruby:
+      #   - name: Install dependencies
+      #     run: bundle install
+      #
+      #   - name: Run pact consumer tests
+      #     run: bundle exec rspec spec/pact/
+      #
+      # Node.js / TypeScript:
+      #   - name: Install dependencies
+      #     run: npm ci
+      #
+      #   - name: Run pact consumer tests
+      #     run: npm run test:pact:consumer
+
+      # Upload generated pact files as an artifact so the publish job can access them.
+      # Adjust the path to match where your tests write pact files:
+      #   Java/Maven: target/pacts/
+      #   Ruby:       spec/pacts/
+      #   Node.js:    pacts/
+      - name: Upload pact files
+        uses: actions/upload-artifact@v4
+        with:
+          name: pact-files
+          path: |
+            target/pacts/
+            spec/pacts/
+            pacts/
+          if-no-files-found: error
+
+  publish:
+    name: Publish pacts to broker
+    needs: run_tests
+    runs-on: groupon-runner-sets-s
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download pact files
+        uses: actions/download-artifact@v4
+        with:
+          name: pact-files
+          path: pacts/
+
+      - name: Publish pacts
+        run: |
+          docker run --rm \
+            -v "$(pwd)/pacts:/pacts" \
+            -e PACT_BROKER_BASE_URL \
+            -e PACT_BROKER_USERNAME \
+            -e PACT_BROKER_PASSWORD \
+            docker.groupondev.com/pactfoundation/pact-cli \
+            pact-broker publish /pacts \
+              --consumer-app-version="${{ inputs.sha || github.sha }}" \
+              --branch="${{ github.ref_name }}"
+
+  can_i_deploy:
+    name: Can I deploy?
+    needs: publish
+    runs-on: groupon-runner-sets-s
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Can I deploy to staging?
+        # BLOCKING: no continue-on-error here.
+        # Deployment is prevented if the provider has not verified this consumer version.
+        # If this fails, the provider needs to run their contract tests first.
+        run: |
+          docker run --rm \
+            -e PACT_BROKER_BASE_URL \
+            -e PACT_BROKER_USERNAME \
+            -e PACT_BROKER_PASSWORD \
+            docker.groupondev.com/pactfoundation/pact-cli \
+            pact-broker can-i-deploy \
+              --pacticipant="${SERVICE_NAME}" \
+              --version="${{ inputs.sha || github.sha }}" \
+              --to-environment=staging-us-central1 \
+              --retry-while-unknown=30 \
+              --retry-interval=10

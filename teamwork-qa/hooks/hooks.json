@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "TW=\"${CLAUDE_PLUGIN_ROOT}/bin/teamwork-linux-x86_64\"; if [ ! -x \"$TW\" ]; then echo 'teamwork: binary missing or not executable — /teamwork will return no historical context'; elif \"$TW\" status >/dev/null 2>&1; then echo 'teamwork: DB reachable'; else echo 'teamwork: DB unreachable — /teamwork will return no historical context'; fi",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "query": "add pact consumer tests to my new Rails service",
+    "should_trigger": true
+  },
+  {
+    "query": "generate pact provider verification boilerplate for my Spring Boot service",
+    "should_trigger": true
+  },
+  {
+    "query": "scaffold contract testing for a Node.js consumer that calls the deals API",
+    "should_trigger": true
+  },
+  {
+    "query": "I need to onboard my service to contract testing, where do I start",
+    "should_trigger": true
+  },
+  {
+    "query": "create pact test files for my TypeScript consumer",
+    "should_trigger": true
+  },
+  {
+    "query": "how do I write a pact test for my Ruby service",
+    "should_trigger": true
+  },
+  {
+    "query": "audit my existing pact configuration for gaps",
+    "should_trigger": false
+  },
+  {
+    "query": "can my service deploy to production today",
+    "should_trigger": false
+  },
+  {
+    "query": "check if my pact gem version supports consumerVersionSelectors",
+    "should_trigger": false
+  },
+  {
+    "query": "publish pacts to the broker from CI",
+    "should_trigger": false
+  },
+  {
+    "query": "plan the contract testing tickets for my team",
+    "should_trigger": false
+  }
+]

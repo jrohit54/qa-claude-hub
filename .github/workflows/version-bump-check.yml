@@ -1,0 +1,48 @@
+# Plugin Version Bump Check
+#
+# Purpose: detect when a PR modifies plugin skill files without bumping the version
+# in plugin.json. Without a version bump, `claude plugin update` silently skips
+# the change — teammates never receive it.
+#
+# Behavior:
+#   - Posts a warning comment on the PR listing unbumped plugins, with a
+#     copy-paste Claude prompt to resolve it in seconds
+#   - Edits the comment to resolved (✅) once all affected plugins are bumped
+#   - Removes the comment when no plugin files are touched
+#   - Always exits 0 — advisory only, never blocks merge
+name: Plugin Version Bump Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  version-bump-check:
+    name: Check plugin version bumps
+    runs-on: groupon-runner-sets-s
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1  # we only need HEAD; changed files and base versions come from GitHub API
+
+      - name: Run unit tests (plugin-version-bump-check)
+        run: python3 scripts/test_plugin_version_bump_check.py
+
+      - name: Run version bump check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+          # GITHUB_API_URL, GITHUB_SERVER_URL, GITHUB_REPOSITORY
+          # are set automatically by GitHub Actions — no need to declare them.
+        run: python3 scripts/plugin-version-bump-check.py

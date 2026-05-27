@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      # Bind to loopback so the local-dev DB isn't exposed on the LAN.
+      - "127.0.0.1:${TEAMWORK_PG_PORT:-5434}:5432"
+    environment:
+      POSTGRES_DB: teamwork
+      POSTGRES_USER: teamwork
+      POSTGRES_PASSWORD: teamwork
+    volumes:
+      - teamwork-data:/var/lib/postgresql/data
+
+volumes:
+  teamwork-data:

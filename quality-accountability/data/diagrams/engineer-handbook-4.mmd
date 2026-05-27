@@ -1,0 +1,12 @@
+flowchart TD
+    Start(["Critical user journey"]) --> Core{"Checkout, payment,<br>or auth?"}
+    Core -->|Yes| E2E(["E2E test (Playwright)<br>— mandatory"])
+    Core -->|No| APILevel{"Can it be validated<br>at API level?"}
+    APILevel -->|Yes| API(["Prefer API test<br>— skip E2E"])
+    APILevel -->|No| FullStack(["Spans full stack /<br>user-facing flow"])
+    FullStack --> E2EAdd(["Add E2E test<br>(Playwright)"])
+
+    style Start fill:#ede9fe,stroke:#5b21b6,color:#000
+    style E2E fill:#ede9fe,stroke:#5b21b6,color:#000
+    style E2EAdd fill:#ede9fe,stroke:#5b21b6,color:#000
+    style API fill:#fef3c7,stroke:#92400e,color:#000

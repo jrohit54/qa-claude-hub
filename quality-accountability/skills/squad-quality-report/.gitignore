@@ -1,0 +1,18 @@
+# Generated artifacts
+output/
+.cache/
+*.pyc
+__pycache__/
+
+# Local-only (never commit)
+.local/
+
+# Internal planning + design docs (project-local, not for QA/claude-hub)
+docs/plans/
+docs/specs/
+
+# Intermediate data per-engineer
+scripts/.cache/
+scripts/output/
+
+.superpowers/

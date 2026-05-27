@@ -1,0 +1,12 @@
+[
+  {"query": "generate the company-wide pact health report", "should_trigger": true},
+  {"query": "what's the contract testing health across all services at Groupon", "should_trigger": true},
+  {"query": "show me the pact nirvana scores for all participants", "should_trigger": true},
+  {"query": "which services are blocked from deploying due to pact", "should_trigger": true},
+  {"query": "pact network status across all teams", "should_trigger": true},
+  {"query": "audit GAPI's individual pact configuration", "should_trigger": false},
+  {"query": "can TPIS deploy to staging today", "should_trigger": false},
+  {"query": "scaffold pact tests for my new service", "should_trigger": false},
+  {"query": "the pact broker is down, how do I restart it", "should_trigger": false},
+  {"query": "plan pact integration tickets for my team", "should_trigger": false}
+]

@@ -1,0 +1,3140 @@
+{
+  "generated_from": "echelon",
+  "generated_at": "2026-03-25",
+  "tribes": [
+    {
+      "name": "AI Tribe",
+      "teams": [
+        {
+          "name": "Automations & AI",
+          "members": [
+            {
+              "name": "Aniket Sen",
+              "email": "asen@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "asen",
+                "github": ""
+              }
+            },
+            {
+              "name": "Juraj Javorsky",
+              "email": "c_jjavorsky@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-jjavorsky",
+                "github": ""
+              }
+            },
+            {
+              "name": "Matthieu de Villele",
+              "email": "c_mdevillele@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-mdevillele",
+                "github": ""
+              }
+            },
+            {
+              "name": "Milosz Gniewek",
+              "email": "c_mgniewek@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-mgniewek",
+                "github": "cmgniewek-groupon"
+              }
+            },
+            {
+              "name": "Nazarii Sobchuk",
+              "email": "c_nsobchuk@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "",
+                "github": ""
+              }
+            },
+            {
+              "name": "Piotr Brzost",
+              "email": "pbrzost@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "pbrzost",
+                "github": ""
+              }
+            },
+            {
+              "name": "Sabin Selea",
+              "email": "c_sselea@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-sselea",
+                "github": ""
+              }
+            },
+            {
+              "name": "Zev Blut",
+              "email": "zblut@groupon.com",
+              "role": "",
+              "jira_user_id": "",
+              "github_usernames": {
+                "github": "zblutgroupon"
+              }
+            },
+            {
+              "name": "Slava Gatin",
+              "email": "",
+              "role": "",
+              "jira_user_id": "",
+              "github_usernames": {
+                "github": "cvgatin"
+              }
+            },
+            {
+              "name": "Alvaro Mata",
+              "email": "",
+              "role": "Principal Engineer",
+              "github_usernames": {
+                "ghe": "",
+                "github": "amatagroupon"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Python Services",
+          "members": [
+            {
+              "name": "Aleksandr Kartavchenko",
+              "email": "c_akartavchenko@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-akartavchenko",
+                "github": "akartavchenko"
+              }
+            },
+            {
+              "name": "Mahmoud Ghonem",
+              "email": "c_mghonem@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-mghonem",
+                "github": "cmahmoudghonem"
+              }
+            },
+            {
+              "name": "Palvinder Kaur Bhatia",
+              "email": "pbhatia@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "pbhatia",
+                "github": ""
+              }
+            },
+            {
+              "name": "Seth Rivers",
+              "email": "srivers@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "srivers",
+                "github": "srivers-groupon"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Leadership",
+          "members": [
+            {
+              "name": "Viktor Bezdek",
+              "email": "",
+              "role": "VP of AI",
+              "github_usernames": {
+                "ghe": "",
+                "github": "viktorbezdek"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B2B Experience Tribe",
+      "teams": [
+        {
+          "name": "AIDG / Typescript Services / DCT",
+          "members": [
+            {
+              "name": "Akshit Kumar",
+              "email": "akskumar@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "akskumar",
+                "github": "AkshitKumarGroupon"
+              }
+            },
+            {
+              "name": "Deepak Tiwary",
+              "email": "dtiwary@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "dtiwary",
+                "github": "dtiwary-grpn"
+              }
+            },
+            {
+              "name": "Ivan Martynau",
+              "email": "c_imartynau@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "",
+                "github": ""
+              }
+            },
+            {
+              "name": "Mayank Jain",
+              "email": "mjain@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "mjain",
+                "github": "mjain187"
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "groupon-monorepo",
+              "fullName": "encore/groupon-monorepo",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/encore/groupon-monorepo"
+            },
+            {
+              "name": "bynder-integration-service",
+              "fullName": "editorial/bynder-integration-service",
+              "language": "Java",
+              "url": "https://github.groupondev.com/editorial/bynder-integration-service"
+            },
+            {
+              "name": "contract-service",
+              "fullName": "sox-inscope/contract-service",
+              "language": "Ruby",
+              "url": "https://github.groupondev.com/sox-inscope/contract-service"
+            },
+            {
+              "name": "metro-draft-service",
+              "fullName": "sox-inscope/metro-draft-service",
+              "language": "XSLT",
+              "url": "https://github.groupondev.com/sox-inscope/metro-draft-service"
+            },
+            {
+              "name": "metro-ui",
+              "fullName": "sox-inscope/metro-ui",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/sox-inscope/metro-ui"
+            }
+          ]
+        },
+        {
+          "name": "Encore-Platform Team (TZ)",
+          "members": [
+            {
+              "name": "Tomas Zaruba",
+              "email": "c_tzaruba@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-tzaruba",
+                "github": "ctzaruba"
+              }
+            },
+            {
+              "name": "Roman Krhovjak",
+              "email": "",
+              "role": "engineer",
+              "github_usernames": {
+                "ghe": "c-rkrhovjak",
+                "github": "rkrhovjak-grpn"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GSO IT",
+          "members": [
+            {
+              "name": "Datta Maddala",
+              "email": "dmaddala@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "",
+                "github": ""
+              }
+            },
+            {
+              "name": "Rakesh Haridas",
+              "email": "rharidas@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "rharidas",
+                "github": "rharidas-groupon"
+              }
+            },
+            {
+              "name": "Ravi Kumar",
+              "email": "kumarra@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "6102c58b3900e60070a7037f",
+              "github_usernames": {
+                "ghe": "kumarra",
+                "github": "kumarra-bot"
+              }
+            },
+            {
+              "name": "Vijayamoorthy R",
+              "email": "viramamoorthy@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "viramamoorthy",
+                "github": ""
+              }
+            },
+            {
+              "name": "Ravindra Kumar",
+              "email": "ravikumar@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:29df6cba-1632-48fa-8ec0-e26154d639e2",
+              "github_usernames": {
+                "ghe": "ravikumar",
+                "github": ""
+              }
+            }
+          ]
+        },
+        {
+          "name": "GrouponIQ",
+          "members": [
+            {
+              "name": "Ajri Silhasi",
+              "email": "c_asilhasi@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-asilhasi",
+                "github": "ajrisylhasiGroupon"
+              }
+            },
+            {
+              "name": "Lukas Baliak",
+              "email": "c_lbaliak@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-lbaliak",
+                "github": "lbaliak"
+              }
+            },
+            {
+              "name": "Marek Mojzis",
+              "email": "c_mmojzis@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-mmojzis",
+                "github": "c-mmojzis-groupon"
+              }
+            },
+            {
+              "name": "Michael Pocar",
+              "email": "c_mpocar@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-mpocar",
+                "github": "mpocar-groupon"
+              }
+            },
+            {
+              "name": "Mikulas Hayek",
+              "email": "c_mhayek@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-mhayek",
+                "github": "mhayek-grpn"
+              }
+            },
+            {
+              "name": "Nick Pokhilko",
+              "email": "c_npokhilko@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "",
+                "github": "nickpokhilko"
+              }
+            },
+            {
+              "name": "Tomas Pruha",
+              "email": "c_tpruha@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "",
+                "github": "tpruha-groupon"
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "groupon-monorepo",
+              "fullName": "encore/groupon-monorepo",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/encore/groupon-monorepo"
+            }
+          ]
+        },
+        {
+          "name": "Merchant Center",
+          "members": [
+            {
+              "name": "Bhawani Pratap Singh",
+              "email": "bpratapsingh@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "bpratapsingh",
+                "github": ""
+              }
+            },
+            {
+              "name": "Cristiano Dias Santos Seabra",
+              "email": "c_cdiassantosseabra@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-cdiassantosseabra",
+                "github": ""
+              }
+            },
+            {
+              "name": "Deepak Brahmania",
+              "email": "dbrahmania@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "dbrahmania",
+                "github": ""
+              }
+            },
+            {
+              "name": "Harsh Agarwal",
+              "email": "haagarwal@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "haagarwal",
+                "github": "haagarwal-grpn"
+              }
+            },
+            {
+              "name": "Luis Nuno Cavadas Serralheiro",
+              "email": "c_lcavadasserralheir@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-lcavadasserralheir",
+                "github": "lcavadas-grpn"
+              }
+            },
+            {
+              "name": "Sanath Salil Raghavan",
+              "email": "ssalil@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "ssalil",
+                "github": "gssalil"
+              }
+            },
+            {
+              "name": "Tomas Petrik",
+              "email": "c_tpetrik@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-tpetrik",
+                "github": ""
+              }
+            }
+          ]
+        },
+        {
+          "name": "Salesforce",
+          "members": [
+            {
+              "name": "Amit Patil",
+              "email": "amipatil@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "amipatil",
+                "github": ""
+              }
+            },
+            {
+              "name": "Ankur Goyal",
+              "email": "agoyal@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "agoyal",
+                "github": ""
+              }
+            },
+            {
+              "name": "Ashwinkrishna M",
+              "email": "akrishnam@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "akrishnam",
+                "github": "akrishnam-byte"
+              }
+            },
+            {
+              "name": "Kumar Ankit",
+              "email": "kankit@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "kankit",
+                "github": ""
+              }
+            },
+            {
+              "name": "Nirajkumar Shelke",
+              "email": "nshelke@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "nshelke",
+                "github": ""
+              }
+            },
+            {
+              "name": "Niveditha Ramegowda",
+              "email": "niver@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "niver",
+                "github": ""
+              }
+            },
+            {
+              "name": "Srilakshmi K S",
+              "email": "sriks@groupon.com",
+              "role": "lead-engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "sriks",
+                "github": ""
+              }
+            },
+            {
+              "name": "Utkarsh Pathak",
+              "email": "upathak@groupon.com",
+              "role": "lead-engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "",
+                "github": ""
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "SFDC",
+              "fullName": "sox-inscope/SFDC",
+              "language": "Apex",
+              "url": "https://github.groupondev.com/sox-inscope/SFDC"
+            }
+          ]
+        },
+        {
+          "name": "B2B Experience",
+          "members": [
+            {
+              "name": "Josef Sima",
+              "email": "jsima@groupon.com",
+              "role": "",
+              "jira_user_id": "",
+              "github_usernames": {
+                "github": "cjsima"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B2C Experience Tribe",
+      "teams": [
+        {
+          "name": "AOG",
+          "members": [
+            {
+              "name": "Agnideep Bagchi",
+              "email": "abagchi@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:ee0fa77c",
+              "github_usernames": {
+                "ghe": "abagchi",
+                "github": ""
+              }
+            },
+            {
+              "name": "Minas Arustamyan",
+              "email": "c_marustamyan@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": "712020:4ec551ba",
+              "github_usernames": {
+                "ghe": "c-marustamyan",
+                "github": ""
+              }
+            }
+          ]
+        },
+        {
+          "name": "Coupons, Vouchercloud",
+          "members": [
+            {
+              "name": "Akshay Katoch",
+              "email": "akatoch@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:ededf550",
+              "github_usernames": {
+                "ghe": "akatoch",
+                "github": ""
+              }
+            },
+            {
+              "name": "Ivar Johansson",
+              "email": "ijohansson@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "61847ae0",
+              "github_usernames": {
+                "ghe": "ijohansson",
+                "github": ""
+              }
+            },
+            {
+              "name": "Jakub Sutak",
+              "email": "c_jsutak@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:7eb3ecb9",
+              "github_usernames": {
+                "ghe": "c-jsutak",
+                "github": ""
+              }
+            },
+            {
+              "name": "Karthick Jayakumar",
+              "email": "kajayakumar@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:7471a3bd",
+              "github_usernames": {
+                "ghe": "kajayakumar",
+                "github": ""
+              }
+            },
+            {
+              "name": "Marcos Garcia",
+              "email": "marcgarcia@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "6102c72b",
+              "github_usernames": {
+                "ghe": "marcgarcia",
+                "github": ""
+              }
+            },
+            {
+              "name": "Michal Ufnal",
+              "email": "c_mufnal@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:29cd8574",
+              "github_usernames": {
+                "ghe": "c-mufnal",
+                "github": ""
+              }
+            },
+            {
+              "name": "Minas Arustamyan",
+              "email": "c_marustamyan@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": "712020:4ec551ba",
+              "github_usernames": {
+                "ghe": "c-marustamyan",
+                "github": ""
+              }
+            },
+            {
+              "name": "Richard Downes",
+              "email": "rdownes@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "557058:8a9b018e",
+              "github_usernames": {
+                "ghe": "rdownes",
+                "github": ""
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "coupons-ui",
+              "fullName": "Coupons/coupons-ui",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/Coupons/coupons-ui"
+            },
+            {
+              "name": "coupons-cachefiller",
+              "fullName": "Coupons/coupons-cachefiller",
+              "language": "C#",
+              "url": "https://github.groupondev.com/Coupons/coupons-cachefiller"
+            },
+            {
+              "name": "coupons-cc",
+              "fullName": "Coupons/coupons-cc",
+              "language": "C#",
+              "url": "https://github.groupondev.com/Coupons/coupons-cc"
+            },
+            {
+              "name": "coupons-shared",
+              "fullName": "Coupons/coupons-shared",
+              "language": "C#",
+              "url": "https://github.groupondev.com/Coupons/coupons-shared"
+            },
+            {
+              "name": "genie-extension",
+              "fullName": "Coupons/genie-extension",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/Coupons/genie-extension"
+            },
+            {
+              "name": "vouchercloud-idl",
+              "fullName": "Coupons/vouchercloud-idl",
+              "language": "C#",
+              "url": "https://github.groupondev.com/Coupons/vouchercloud-idl"
+            },
+            {
+              "name": "vouchercloud-android",
+              "fullName": "Coupons/vouchercloud-android",
+              "language": "Java",
+              "url": "https://github.groupondev.com/Coupons/vouchercloud-android"
+            },
+            {
+              "name": "vouchercloud-ios",
+              "fullName": "Coupons/vouchercloud-ios",
+              "language": "Objective-C",
+              "url": "https://github.groupondev.com/Coupons/vouchercloud-ios"
+            },
+            {
+              "name": "ad-inventory",
+              "fullName": "sox-inscope/ad-inventory",
+              "language": "Java",
+              "url": "https://github.groupondev.com/sox-inscope/ad-inventory"
+            },
+            {
+              "name": "ai-reporting",
+              "fullName": "sox-inscope/ai-reporting",
+              "language": "Java",
+              "url": "https://github.groupondev.com/sox-inscope/ai-reporting"
+            }
+          ]
+        },
+        {
+          "name": "Echelon",
+          "members": [
+            {
+              "name": "Patryk Kotarski",
+              "email": "c_pkotarski@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:767d03c1",
+              "github_usernames": {
+                "ghe": "",
+                "github": "c-pkotarski"
+              }
+            },
+            {
+              "name": "Adam Korinek",
+              "email": "akorinek@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": "63cb6afb2c6573abb08e0dd7",
+              "github_usernames": {
+                "ghe": "akorinek",
+                "github": "akorinek-grpn"
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "echelon",
+              "fullName": "Mobile-Next/echelon",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/Mobile-Next/echelon"
+            }
+          ]
+        },
+        {
+          "name": "Legacy App",
+          "members": [
+            {
+              "name": "Andrei Sofineti",
+              "email": "asofineti@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "asofineti",
+                "github": ""
+              }
+            },
+            {
+              "name": "Costel Ignat",
+              "email": "c_coignat@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-coignat",
+                "github": ""
+              }
+            },
+            {
+              "name": "Dan Albotean",
+              "email": "c_dalbotean@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-dalbotean",
+                "github": ""
+              }
+            },
+            {
+              "name": "Diana Mihai",
+              "email": "c_diamihai@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-diamihai",
+                "github": ""
+              }
+            },
+            {
+              "name": "Nicolae Mocanasu",
+              "email": "c_nmocanasu@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-nmocanasu",
+                "github": ""
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "android-consumer",
+              "fullName": "mobile/android-consumer",
+              "language": "Java",
+              "url": "https://github.groupondev.com/mobile/android-consumer"
+            },
+            {
+              "name": "ios-consumer",
+              "fullName": "mobile/ios-consumer",
+              "language": "Swift",
+              "url": "https://github.groupondev.com/mobile/ios-consumer"
+            }
+          ]
+        },
+        {
+          "name": "Mobile App",
+          "members": [
+            {
+              "name": "Jakub Holaza",
+              "email": "c_jholaza@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "63a4fbac6ad11358a0976a43",
+              "github_usernames": {
+                "ghe": "c-jholaza",
+                "github": ""
+              }
+            },
+            {
+              "name": "Josef Dolezal",
+              "email": "jdolezal@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-jdolezal",
+                "github": ""
+              }
+            },
+            {
+              "name": "Krzysztof Kowalski",
+              "email": "c_kkowalski@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-kkowalski",
+                "github": ""
+              }
+            },
+            {
+              "name": "Maksym Hlushkov",
+              "email": "mhlushkov@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:dd097ea6-106b-4259-889f-40e6e77ac71e",
+              "github_usernames": {
+                "ghe": "c-mhlushkov",
+                "github": ""
+              }
+            },
+            {
+              "name": "Martin Kraina",
+              "email": "c_makraina@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:79f0becf-4563-4d9c-8ae8-97368213b105",
+              "github_usernames": {
+                "ghe": "c-makraina",
+                "github": ""
+              }
+            },
+            {
+              "name": "Abraham Thiao",
+              "email": "c_athiao@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:f724a8dd-b98f-403a-8728-e124d7be8033",
+              "github_usernames": {
+                "ghe": "c-athiao",
+                "github": ""
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "next-pwa-app",
+              "fullName": "Mobile-Next/next-pwa-app",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/Mobile-Next/next-pwa-app"
+            }
+          ]
+        },
+        {
+          "name": "Platform",
+          "members": [
+            {
+              "name": "Lukas Vaic",
+              "email": "c_lvaic@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "63002a772e3849d137788e75",
+              "github_usernames": {
+                "ghe": "c-lvaic",
+                "github": ""
+              }
+            },
+            {
+              "name": "Mikita Hancharou",
+              "email": "c_mhancharou@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:c972cd62-2cf3-4437-b78a-4e576e82dfb5",
+              "github_usernames": {
+                "ghe": "c-mhancharou",
+                "github": ""
+              }
+            },
+            {
+              "name": "Richard Trembecky",
+              "email": "rtrembecky@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-rtrembecky",
+                "github": ""
+              }
+            },
+            {
+              "name": "Tomas Slama",
+              "email": "c_tslama@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-tslama",
+                "github": ""
+              }
+            },
+            {
+              "name": "Peter Hlavena",
+              "email": "phlavena@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": "712020:2ff0d2c4-0aeb-4aad-8663-8c11be98df1e",
+              "github_usernames": {
+                "ghe": "phlavena",
+                "github": ""
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pre-purchase & Post-purchase",
+          "members": [
+            {
+              "name": "Andre de Albuquerque",
+              "email": "c_adealbuquerque@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-adealbuquerque",
+                "github": ""
+              }
+            },
+            {
+              "name": "Jack Ford",
+              "email": "jaford@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "jaford",
+                "github": ""
+              }
+            },
+            {
+              "name": "Jakub Skorepa",
+              "email": "jskorepa@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-jskorepa",
+                "github": "jskorepa-grpn"
+              }
+            },
+            {
+              "name": "Lukas Maska",
+              "email": "c_lmaska@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-lmaska",
+                "github": ""
+              }
+            },
+            {
+              "name": "Roman Pikna",
+              "email": "c_rpikna@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-rpikna",
+                "github": ""
+              }
+            },
+            {
+              "name": "Tanmay Awasthi",
+              "email": "tawasthi@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": "6102c18afc68c10069997fbb",
+              "github_usernames": {
+                "ghe": "tawasthi",
+                "github": ""
+              }
+            }
+          ]
+        },
+        {
+          "name": "SEO/AEO",
+          "members": [
+            {
+              "name": "Ivan Garcia Maya",
+              "email": "imaya@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "5f9c81c5c9b15a0078c5c688",
+              "github_usernames": {
+                "ghe": "imaya",
+                "github": "IvanGroupon"
+              }
+            },
+            {
+              "name": "James Hill",
+              "email": "jahill@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "70121:b30ce3ee-7b25-49fe-8f1e-5db8e86fc443",
+              "github_usernames": {
+                "ghe": "jahill",
+                "github": "jahilldev"
+              }
+            },
+            {
+              "name": "Mahesh Chandak",
+              "email": "mchandak@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:6d3f5187-83dd-43d2-9bb3-e5d3283bae77",
+              "github_usernames": {
+                "ghe": "mchandak",
+                "github": ""
+              }
+            },
+            {
+              "name": "Robbie Lynch",
+              "email": "rlynch@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "rlynch",
+                "github": ""
+              }
+            },
+            {
+              "name": "Adam Korinek",
+              "email": "akorinek@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": "63cb6afb2c6573abb08e0dd7",
+              "github_usernames": {
+                "ghe": "akorinek",
+                "github": "akorinek-grpn"
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "next-pwa-app",
+              "fullName": "Mobile-Next/next-pwa-app",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/Mobile-Next/next-pwa-app"
+            }
+          ]
+        },
+        {
+          "name": "Search & Relevance",
+          "members": [
+            {
+              "name": "Andres Camera Martinez",
+              "email": "acameramartinez@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "acameramartinez",
+                "github": "Andres-Camera-Groupon"
+              }
+            },
+            {
+              "name": "Michal Hybler",
+              "email": "c_mhybler@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-mhybler",
+                "github": "mhybler"
+              }
+            },
+            {
+              "name": "Somu Kumar",
+              "email": "sokumar@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "sokumar",
+                "github": "somu-kumar-grpn"
+              }
+            },
+            {
+              "name": "Zdenek Philipp",
+              "email": "zphilipp@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:65558512-53bb-4f24-8741-dbf27fd0e303",
+              "github_usernames": {
+                "ghe": "zphilipp",
+                "github": "zphilippcz"
+              }
+            },
+            {
+              "name": "Roman Dusek",
+              "email": "rdusek@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:1c2e4770-7607-424f-9465-a9294f584f51",
+              "github_usernames": {
+                "ghe": "rdusek",
+                "github": ""
+              }
+            }
+          ]
+        },
+        {
+          "name": "Leadership",
+          "members": [
+            {
+              "name": "Tomas Rous",
+              "email": "trous@groupon.com",
+              "role": "Director, B2C Tribe",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "trous",
+                "github": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cloud Infrastructure Tribe",
+      "teams": [
+        {
+          "name": "AI Ops",
+          "members": [
+            {
+              "name": "Abhishek Kumar",
+              "email": "abhishekumar@groupon.com",
+              "role": "",
+              "jira_user_id": "6073f15b9d131b0074d5701f",
+              "github_usernames": {}
+            },
+            {
+              "name": "Gabriela Alice da Silva",
+              "email": "gdasilva@groupon.com",
+              "role": "",
+              "jira_user_id": "70121:3d3b5269-5733-4f7f-b8dc-98132bf11593",
+              "github_usernames": {}
+            },
+            {
+              "name": "Kamil Radziszewski",
+              "email": "c_kradziszewski@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:21ea90f1-1d83-448e-baa8-071951b1181b",
+              "github_usernames": {}
+            },
+            {
+              "name": "Talex Maxim",
+              "email": "c_tmaxim@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:0dfec077-6240-416d-acf1-5b37f59af95e",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "CICDO",
+          "members": [
+            {
+              "name": "Dan Serban Tarmure",
+              "email": "c_dtarmure@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:de241453-a123-4997-b80c-e81671316d00",
+              "github_usernames": {}
+            },
+            {
+              "name": "Edson Ribeiro Junior",
+              "email": "c_eribeirojunior@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:5b9b0792-f1fe-42f4-bbc2-36cc359aad19",
+              "github_usernames": {}
+            },
+            {
+              "name": "M Jayaseelan",
+              "email": "jayam@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:51d9537c-ec51-48d7-ba1f-43b784b23405",
+              "github_usernames": {}
+            },
+            {
+              "name": "Matias Picco",
+              "email": "c_mapicco@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:8264cea5-b8d2-4db2-96ea-a6da5232d24c",
+              "github_usernames": {}
+            },
+            {
+              "name": "Nicholas Simmonds",
+              "email": "c_nsimmonds@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:0b70ca01-c6fd-46d7-aa30-749544cbe807",
+              "github_usernames": {}
+            },
+            {
+              "name": "Ricardo Herrera",
+              "email": "c_rherrera@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:6767048f-ca5a-4d0f-90af-525aaa2551fc",
+              "github_usernames": {}
+            },
+            {
+              "name": "Sher Hafiz Muhammad Falak",
+              "email": "c_hsher@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:054a8ee2-ebf8-4ad9-b08a-2dd63789512a",
+              "github_usernames": {
+                "github": "c-hsher"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cloud Knights",
+          "members": [
+            {
+              "name": "Bogdan Rada",
+              "email": "c_brada@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:2e8c5a7f-0a08-4b2f-af12-5ab7471eac3c",
+              "github_usernames": {}
+            },
+            {
+              "name": "Iulia Cata",
+              "email": "c_icata@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:ee4efc39-b205-4f0c-b5bb-4dc34e975fd7",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "Cloud Team & Routing",
+          "members": [
+            {
+              "name": "Alin Grecu",
+              "email": "c_agrecu@groupon.com",
+              "role": "",
+              "jira_user_id": "6408ee694d5e4b44e234d83f",
+              "github_usernames": {}
+            },
+            {
+              "name": "Clarisse Sauvage",
+              "email": "csauvage@groupon.com",
+              "role": "",
+              "jira_user_id": "619cea01ef18ca007113e7c5",
+              "github_usernames": {}
+            },
+            {
+              "name": "Conor Farrell",
+              "email": "confarrell@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c019ae72b2006f1009c4",
+              "github_usernames": {}
+            },
+            {
+              "name": "Ishwarya Mullai Selvapandian",
+              "email": "iselvapandian@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c3ae6051c5006a9f2b12",
+              "github_usernames": {}
+            },
+            {
+              "name": "Jiri Broulik",
+              "email": "c_jbroulik@groupon.com",
+              "role": "",
+              "jira_user_id": "63eb17ff3030fa7db808ba85",
+              "github_usernames": {}
+            },
+            {
+              "name": "Sidiney Crescencio",
+              "email": "c_screscencio@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:8cf4bf5b-fe60-4509-ba98-c887a6dccf75",
+              "github_usernames": {
+                "github": "cscrescencio"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GDS",
+          "members": [
+            {
+              "name": "Bruno Miguel",
+              "email": "c_bmiguel@groupon.com",
+              "role": "",
+              "jira_user_id": "626347ca0f5cf5006980d724",
+              "github_usernames": {}
+            },
+            {
+              "name": "Chetan Yadav",
+              "email": "chyadav@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:adf98c51-23c2-4f17-94df-bb2133adf925",
+              "github_usernames": {}
+            },
+            {
+              "name": "Filippos Kalamidas",
+              "email": "fkalamidas@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c6386051c5006a9f4b93",
+              "github_usernames": {}
+            },
+            {
+              "name": "Kharthigeyan Satyamurthy",
+              "email": "khsatyamurthy@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:9571b0c5-ea3d-4a8e-a5e2-89e2bff63e0a",
+              "github_usernames": {}
+            },
+            {
+              "name": "Manimaran Subramanian",
+              "email": "msubramanian@groupon.com",
+              "role": "",
+              "jira_user_id": "5b202100467c9a09caa6f47d",
+              "github_usernames": {}
+            },
+            {
+              "name": "Mohamedmoosa J",
+              "email": "mohjamal@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:f1563099-9fac-4a25-8a5d-34a8e115576e",
+              "github_usernames": {}
+            },
+            {
+              "name": "Ruchi S Agarwal",
+              "email": "rsagarwal@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:abfbe432-1a6e-45a1-af5a-7945618a36ed",
+              "github_usernames": {}
+            },
+            {
+              "name": "Venkata Vijay Krishna Gadde",
+              "email": "vgadde@groupon.com",
+              "role": "",
+              "jira_user_id": "614d24ceaea6880072793437",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "IMOC",
+          "members": [
+            {
+              "name": "Barnali Basu",
+              "email": "bbasu@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c50e4e8d8d00693d7f76",
+              "github_usernames": {}
+            },
+            {
+              "name": "Brian Ospina",
+              "email": "c_bospina@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:0fc4f1ac-91e4-4a38-a39d-c2e6b53c892e",
+              "github_usernames": {}
+            },
+            {
+              "name": "Catherine Byrne Crowley",
+              "email": "cabyrne@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c5c1fc68c1006999b4a6",
+              "github_usernames": {}
+            },
+            {
+              "name": "Gavin Kelly",
+              "email": "gakelly@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c333627b560068ca8d24",
+              "github_usernames": {}
+            },
+            {
+              "name": "Gopi Krishna S",
+              "email": "gops@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:a5895f65-6370-4f09-848b-3b6e431e818b",
+              "github_usernames": {}
+            },
+            {
+              "name": "Liam Dunne",
+              "email": "ldunne@groupon.com",
+              "role": "",
+              "jira_user_id": "60aeb7de39ab6f00712405e6",
+              "github_usernames": {}
+            },
+            {
+              "name": "Malleswari Kolavennu",
+              "email": "mkolavennu@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:c3a84c8e-3576-4db1-a7ca-912bde3082b5",
+              "github_usernames": {}
+            },
+            {
+              "name": "Sandhya Ashokan",
+              "email": "sharish@groupon.com",
+              "role": "",
+              "jira_user_id": "5e8c2461f5bd7d0b87b3a807",
+              "github_usernames": {}
+            },
+            {
+              "name": "Vikas Bisht",
+              "email": "vibisht@groupon.com",
+              "role": "",
+              "jira_user_id": "614b79ecaea6880072671929",
+              "github_usernames": {}
+            },
+            {
+              "name": "Nathan Long",
+              "email": "nlong@groupon.com",
+              "role": "",
+              "jira_user_id": "",
+              "github_usernames": {
+                "github": "nlong-grpn"
+              }
+            }
+          ]
+        },
+        {
+          "name": "NetOps",
+          "members": [
+            {
+              "name": "Gopinath B",
+              "email": "gopb@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:62c89a80-3d88-420c-831c-80d0637bbec0",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "SRE",
+          "members": [
+            {
+              "name": "Fabian Pierre Pena Jacobo",
+              "email": "c_fpenajacobo@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:95663c31-b6d8-47ee-9a3e-f610f2a1e875",
+              "github_usernames": {}
+            },
+            {
+              "name": "Martin McCarthy",
+              "email": "mamccarthy@groupon.com",
+              "role": "",
+              "jira_user_id": "62011996f5d29a0068fa7701",
+              "github_usernames": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Core BI and Data Engineering Tribe",
+      "teams": [
+        {
+          "name": "Data Unification Squad",
+          "members": [
+            {
+              "name": "Josef Pokorny",
+              "email": "jopokorny@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:45dae446-4e99-443d-a254-a733a6e06e45",
+              "github_usernames": {}
+            },
+            {
+              "name": "Rajesh R",
+              "email": "rajesr@groupon.com",
+              "role": "",
+              "jira_user_id": "63692521c383ad84214618ea",
+              "github_usernames": {}
+            },
+            {
+              "name": "Ranjith Kantamneni",
+              "email": "rkantamneni@groupon.com",
+              "role": "",
+              "jira_user_id": "70121:dfd054c2-147f-4809-8785-690a8418fe03",
+              "github_usernames": {}
+            },
+            {
+              "name": "Saurabh Verma",
+              "email": "sauverma@groupon.com",
+              "role": "",
+              "jira_user_id": "5b3cd9846e9a0b2e46a46ce6",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "Marketing Analytics Squad",
+          "members": [
+            {
+              "name": "Katerina Pinova",
+              "email": "c_kpinova@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:38ca46e3-45c6-4ad1-8e30-50bfcd963427",
+              "github_usernames": {}
+            },
+            {
+              "name": "Michal Charvat",
+              "email": "c_mcharvat@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:1cfb7509-5bd5-46e7-a1c1-e3d93c5a720a",
+              "github_usernames": {}
+            },
+            {
+              "name": "Patricia Gogova",
+              "email": "pgogova@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:f3c98f6c-00b0-4f3f-b000-a378019e17c3",
+              "github_usernames": {}
+            },
+            {
+              "name": "Thiliban Varadarajan",
+              "email": "thv@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c1c2eb7aef0069a57dea",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "Merchant Analytics Squad",
+          "members": [
+            {
+              "name": "Alejandro Valle",
+              "email": "avalle@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:c808d041-d162-4a47-8865-bf0041865f68",
+              "github_usernames": {}
+            },
+            {
+              "name": "Aleksandra Czepierga",
+              "email": "aczepierga@groupon.com",
+              "role": "",
+              "jira_user_id": "5e7da648dde7030c4f2b8087",
+              "github_usernames": {}
+            },
+            {
+              "name": "Mohamed Zulkifl",
+              "email": "mzulkifl@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:a5fec0af-3f98-4c45-9c91-7536fab1f6a0",
+              "github_usernames": {}
+            },
+            {
+              "name": "Pavel Stepanek",
+              "email": "c_pstepanek@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:483117ce-99bc-4790-a2f9-da194adb3450",
+              "github_usernames": {}
+            },
+            {
+              "name": "Saurav Sneh",
+              "email": "sasneh@groupon.com",
+              "role": "",
+              "jira_user_id": "6225f2adc4d0fe0069552fa0",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "Product Analytics Squad",
+          "members": [
+            {
+              "name": "Daniel Herzog",
+              "email": "dherzog@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:60b684b4-a031-4f5e-b06a-9b16230ff68c",
+              "github_usernames": {}
+            },
+            {
+              "name": "Jan Nekola",
+              "email": "c_jnekola@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:bcf731d4-4dc2-4855-9a2d-8b5c0723b475",
+              "github_usernames": {}
+            },
+            {
+              "name": "Pavel Cernik",
+              "email": "pcernik@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:b07b8260-31bf-498e-a5fd-c9b9b9067dce",
+              "github_usernames": {}
+            },
+            {
+              "name": "Radomir Vychodil",
+              "email": "rvychodil@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:1e22b250-e934-4c15-a6b6-dc70b0d8617b",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "Transactional Analytics Squad",
+          "members": [
+            {
+              "name": "Matej Vidim",
+              "email": "mvidim@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:ee30b555-4fdb-4458-a93c-fa048efc97c5",
+              "github_usernames": {}
+            },
+            {
+              "name": "Miroslav Strba",
+              "email": "c_mstrba@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:492c06c6-2e06-49ef-a649-f63fbdbae817",
+              "github_usernames": {}
+            },
+            {
+              "name": "Piyus Kumar Rout",
+              "email": "pkumarrout@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:0aaf435e-d94d-476a-979c-fa3c726e375e",
+              "github_usernames": {}
+            },
+            {
+              "name": "Roopinder Kishore",
+              "email": "rkishore@groupon.com",
+              "role": "",
+              "jira_user_id": "613ab1a2bba6c7006a4d8e3f",
+              "github_usernames": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Core Operation Services Tribe",
+      "teams": [
+        {
+          "name": "Checkout (FE only)",
+          "members": [
+            {
+              "name": "Aleksei Dorofeev",
+              "email": "c_adorofeev@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:bdfd6676-4dc6-40a5-a5db-f39e65d16a52",
+              "github_usernames": {
+                "ghe": "c-adorofeev",
+                "github": ""
+              }
+            },
+            {
+              "name": "Lukas Figura",
+              "email": "c_lfigura@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-lfigura",
+                "github": ""
+              }
+            },
+            {
+              "name": "Martin Ragan",
+              "email": "c_mragan@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:9052e0df-7e31-42ff-ac72-0e686800fbd2",
+              "github_usernames": {
+                "ghe": "c-mragan",
+                "github": ""
+              }
+            },
+            {
+              "name": "Michal Truhan",
+              "email": "c_mtruhan@groupon.com",
+              "role": "engineer",
+              "jira_user_id": "712020:5f89ee36-5f63-4c03-a980-51b6071e1cc5",
+              "github_usernames": {
+                "ghe": "c-mtruhan",
+                "github": ""
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "next-pwa-app",
+              "fullName": "Mobile-Next/next-pwa-app",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/Mobile-Next/next-pwa-app"
+            },
+            {
+              "name": "api-lazlo-client",
+              "fullName": "itier-service-clients/api-lazlo-client",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/itier-service-clients/api-lazlo-client"
+            }
+          ]
+        },
+        {
+          "name": "Core Apps ",
+          "members": [
+            {
+              "name": "Abhishek Gupta",
+              "email": "abhgupta@groupon.com",
+              "role": "lead-engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "abhgupta",
+                "github": ""
+              }
+            },
+            {
+              "name": "Gopakumar Kunduveedu",
+              "email": "gkk@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "gkk",
+                "github": ""
+              }
+            },
+            {
+              "name": "Indresh Srivastava",
+              "email": "isrivastava@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "isrivastava",
+                "github": "grpn-isrivastava"
+              }
+            },
+            {
+              "name": "Mohsin Moideen T",
+              "email": "mmoideent@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "mmoideent",
+                "github": ""
+              }
+            },
+            {
+              "name": "Ragavendra Selvam S",
+              "email": "rsubramani@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "rsubramani",
+                "github": ""
+              }
+            },
+            {
+              "name": "Saud Alam",
+              "email": "ssaudalam@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "ssaudalam",
+                "github": ""
+              }
+            },
+            {
+              "name": "Sibani Prasad Dash",
+              "email": "sdash@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "sdash",
+                "github": "sdash-grpn"
+              }
+            },
+            {
+              "name": "Vicki Liu",
+              "email": "vliu@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "vliu",
+                "github": "vliu-groupon"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Orders & Payments",
+          "members": [
+            {
+              "name": "Abhishek Gupta",
+              "email": "abhgupta@groupon.com",
+              "role": "lead-engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "abhgupta",
+                "github": ""
+              }
+            },
+            {
+              "name": "Arnima Aggarwal",
+              "email": "araggarwal@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "araggarwal",
+                "github": ""
+              }
+            },
+            {
+              "name": "Arunabh Pandey",
+              "email": "arpandey@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "arpandey",
+                "github": "arpandey-groupon"
+              }
+            },
+            {
+              "name": "Dhirendrakumar Ram",
+              "email": "dram@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "dram",
+                "github": ""
+              }
+            },
+            {
+              "name": "Hitesh Kalra",
+              "email": "hkalra@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "hkalra",
+                "github": "hikalra"
+              }
+            },
+            {
+              "name": "Prarthana .",
+              "email": "prart@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "prart",
+                "github": "prart-byte"
+              }
+            },
+            {
+              "name": "Roland Abou Younes",
+              "email": "c_rabouyounes@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-rabouyounes",
+                "github": "RolandGroupon"
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "orders",
+              "fullName": "sox-inscope/orders",
+              "language": "Ruby",
+              "url": "https://github.groupondev.com/sox-inscope/orders"
+            },
+            {
+              "name": "orders-ext",
+              "fullName": "orders/orders-ext",
+              "language": "Ruby",
+              "url": "https://github.groupondev.com/orders/orders-ext"
+            },
+            {
+              "name": "billing-record-service",
+              "fullName": "Intl-Checkout/billing-record-service",
+              "language": "Java",
+              "url": "https://github.groupondev.com/Intl-Checkout/billing-record-service"
+            },
+            {
+              "name": "clo-service",
+              "fullName": "sox-inscope/clo-service",
+              "language": "Ruby",
+              "url": "https://github.groupondev.com/sox-inscope/clo-service"
+            },
+            {
+              "name": "fraud-arbiter",
+              "fullName": "fraud/fraud-arbiter",
+              "language": "Ruby",
+              "url": "https://github.groupondev.com/fraud/fraud-arbiter"
+            },
+            {
+              "name": "giftcard_service",
+              "fullName": "sox-inscope/giftcard_service",
+              "language": "Ruby",
+              "url": "https://github.groupondev.com/sox-inscope/giftcard_service"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Data Management Tribe",
+      "teams": [
+        {
+          "name": "DnD - Infrastructure",
+          "members": [
+            {
+              "name": "Anjana Janardanan M M",
+              "email": "ajanardananmm@groupon.com",
+              "role": "",
+              "jira_user_id": "622b2a4ba687c5006a636479",
+              "github_usernames": {}
+            },
+            {
+              "name": "Deepak Mahato",
+              "email": "demahato@groupon.com",
+              "role": "",
+              "jira_user_id": "6102bfe34e8d8d00693d3ce3",
+              "github_usernames": {}
+            },
+            {
+              "name": "Kishore Bandaru",
+              "email": "kbandaru@groupon.com",
+              "role": "",
+              "jira_user_id": "602579e298875800689f1223",
+              "github_usernames": {}
+            },
+            {
+              "name": "M Danish Siddiqui",
+              "email": "mdans@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:b6b29cfc-acbe-4efd-8af6-f8fde11bc7fd",
+              "github_usernames": {}
+            },
+            {
+              "name": "Shankar Golla",
+              "email": "shgolla@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:582af63b-53b9-4b16-95e1-a72403656a86",
+              "github_usernames": {}
+            },
+            {
+              "name": "Wilbrown Fernandes",
+              "email": "wifernandes@groupon.com",
+              "role": "",
+              "jira_user_id": "613ab6ce70405d00680be12b",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "DnD - Ingestion",
+          "members": [
+            {
+              "name": "Gokulvel Subramani",
+              "email": "gsubramani@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c5f475ad960069e6270b",
+              "github_usernames": {}
+            },
+            {
+              "name": "Mayank Sharma",
+              "email": "maysharma@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:778951e8-7458-41c9-93ae-9d59a813252b",
+              "github_usernames": {}
+            },
+            {
+              "name": "Pratyush Raizada",
+              "email": "praizada@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c36ce6e6f80071b697c3",
+              "github_usernames": {}
+            },
+            {
+              "name": "Sait Dogan",
+              "email": "sdogan@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c3dfeb7aef0069a59901",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "DnD - Janus",
+          "members": [
+            {
+              "name": "Aaditya Raj",
+              "email": "aaraj@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c50fec92ab0070831bb6",
+              "github_usernames": {}
+            },
+            {
+              "name": "Colin Wright",
+              "email": "cwright@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c8238ad5b60070a53071",
+              "github_usernames": {}
+            },
+            {
+              "name": "Divanshu Kapoor",
+              "email": "dkapoor@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:35d3b9e5-3397-4d96-af61-0d7c4469a30f",
+              "github_usernames": {}
+            },
+            {
+              "name": "Harshal Patil",
+              "email": "hpatil@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:d6f996f7-0e0d-484a-81c2-fc2796dd25f5",
+              "github_usernames": {}
+            },
+            {
+              "name": "Mehmet Aktas",
+              "email": "c_maktas@groupon.com",
+              "role": "",
+              "jira_user_id": "6218adea6b7e24006a7bba51",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "DnD - PRE",
+          "members": [
+            {
+              "name": "Aditya Jajpure",
+              "email": "ajajpure@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c907eb7aef0069a5d8fb",
+              "github_usernames": {}
+            },
+            {
+              "name": "Arivoli Venkatesan",
+              "email": "arvenkatesan@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:ada51de6-1802-4b68-a16f-d32807c7c2c4",
+              "github_usernames": {}
+            },
+            {
+              "name": "Gabriel Roberto Pendiuk",
+              "email": "c_gpendiuk@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:5c73a501-f23b-4583-b1d1-bde58dd4a761",
+              "github_usernames": {}
+            },
+            {
+              "name": "Jaji Venkatesh",
+              "email": "e_jvenkatesh@groupon.com",
+              "role": "",
+              "jira_user_id": "621416ac802e76007547d9bd",
+              "github_usernames": {}
+            },
+            {
+              "name": "Pratheek Muskula",
+              "email": "prmuskula@groupon.com",
+              "role": "",
+              "jira_user_id": "5fc546940dd553006fbbe0d6",
+              "github_usernames": {}
+            },
+            {
+              "name": "Pratyush Raizada",
+              "email": "praizada@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c36ce6e6f80071b697c3",
+              "github_usernames": {}
+            },
+            {
+              "name": "Shivam Pandey",
+              "email": "spandey@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:868d4fa8-4669-4776-8c36-e28303305b9d",
+              "github_usernames": {}
+            },
+            {
+              "name": "svc pre",
+              "email": "svc_pre@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c01b8ad5b60070a4c7d0",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "DnD - Tools",
+          "members": [
+            {
+              "name": "Akshay Padiyar",
+              "email": "apadiyar@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c1fefc68c100699985c2",
+              "github_usernames": {}
+            },
+            {
+              "name": "Ashwini Patil",
+              "email": "aspatil@groupon.com",
+              "role": "",
+              "jira_user_id": "610f15d36051c5006a22d660",
+              "github_usernames": {}
+            },
+            {
+              "name": "Evion Cane",
+              "email": "c_ecane@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:05b86df1-da63-4e1b-8b45-acebf1ee27c5",
+              "github_usernames": {}
+            },
+            {
+              "name": "Ihor Nosach",
+              "email": "c_inosach@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:d9cc458f-a537-482d-9c31-8405024590d4",
+              "github_usernames": {}
+            },
+            {
+              "name": "James Dempsey",
+              "email": "jdempsey@groupon.com",
+              "role": "",
+              "jira_user_id": "62464a77f40798007056e496",
+              "github_usernames": {}
+            },
+            {
+              "name": "Ravikumar Padala",
+              "email": "rpadala@groupon.com",
+              "role": "",
+              "jira_user_id": "5b20234985f7f7170d7ecb33",
+              "github_usernames": {}
+            },
+            {
+              "name": "Sinchana Shantha Kumar",
+              "email": "sikumar@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c8d375ad960069e64c7c",
+              "github_usernames": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Finance Tribe",
+      "teams": [
+        {
+          "name": "FDE",
+          "members": [
+            {
+              "name": "Greg Kabulski",
+              "email": "gkabulski@groupon.com",
+              "role": "",
+              "jira_user_id": "5b2017176116e24d2bfc8cca",
+              "github_usernames": {}
+            },
+            {
+              "name": "Manoj Gadi",
+              "email": "mgadi@groupon.com",
+              "role": "",
+              "jira_user_id": "5b20161f19a35054ca963a84",
+              "github_usernames": {}
+            },
+            {
+              "name": "Rico Hollatz",
+              "email": "rico.hollatz@groupon.com",
+              "role": "",
+              "jira_user_id": "5b2025958b08c009c48b176e",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "FED",
+          "members": [
+            {
+              "name": "Anup Junagade",
+              "email": "ajunagade@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c3e76051c5006a9f2dfb",
+              "github_usernames": {}
+            },
+            {
+              "name": "Arkadzi Salnikau",
+              "email": "c_asalnikau@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:e3137c91-2010-4b02-8fab-a8610ecc3dd7",
+              "github_usernames": {}
+            },
+            {
+              "name": "Bogdan Rada",
+              "email": "c_brada@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:2e8c5a7f-0a08-4b2f-af12-5ab7471eac3c",
+              "github_usernames": {}
+            },
+            {
+              "name": "Brian Gray",
+              "email": "bgray@groupon.com",
+              "role": "",
+              "jira_user_id": "70121:9f4aca8b-5567-4809-9876-8eff564df547",
+              "github_usernames": {}
+            },
+            {
+              "name": "Mateus Veloso Felipe",
+              "email": "c_mvelosofelipe@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:dbf77c73-43ce-4e6e-bae0-5a51442c92fc",
+              "github_usernames": {}
+            },
+            {
+              "name": "Rares Petric",
+              "email": "c_rpetric@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c458a539cb00684a71ed",
+              "github_usernames": {}
+            },
+            {
+              "name": "Salvador Di Renzo",
+              "email": "c_sdirenzo@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:6f01f38b-76a1-45d2-9fa9-8f70decb4d7c",
+              "github_usernames": {}
+            },
+            {
+              "name": "Sanny Muharem",
+              "email": "e_smuharem@groupon.com",
+              "role": "",
+              "jira_user_id": "712020:7d757a7c-abb6-4aca-be01-ba9b68592855",
+              "github_usernames": {}
+            }
+          ]
+        },
+        {
+          "name": "JLA",
+          "members": [
+            {
+              "name": "Bart Robinson",
+              "email": "barobinson@groupon.com",
+              "role": "",
+              "jira_user_id": "6102c58bec92ab0070832206",
+              "github_usernames": {}
+            },
+            {
+              "name": "Jeff Horn",
+              "email": "jehorn@groupon.com",
+              "role": "",
+              "jira_user_id": "621cf8e49c3cce006949fb87",
+              "github_usernames": {}
+            },
+            {
+              "name": "Mathew Komyanek",
+              "email": "mkomyanek@groupon.com",
+              "role": "",
+              "jira_user_id": "557058:445ba153-0d48-4263-ab7e-62e3da0e5976",
+              "github_usernames": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Marketing & Integration & Booking & Pricing Tribe",
+      "teams": [
+        {
+          "name": " Bookability - (3pip-H&W, VIS, Booking Tool,Getaway)",
+          "members": [
+            {
+              "name": "Chetanya Gupta",
+              "email": "chegupta@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "chegupta",
+                "github": "chegupta-cmyk"
+              }
+            },
+            {
+              "name": "Dagmar Trabal\u00edkov\u00e1",
+              "email": "dtrabalikova@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "dtrabalikova",
+                "github": ""
+              }
+            },
+            {
+              "name": "Deepak Joshi",
+              "email": "dejoshi@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "dejoshi",
+                "github": ""
+              }
+            },
+            {
+              "name": "Mohit Agarwal",
+              "email": "mohagarwal@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "mohagarwal",
+                "github": ""
+              }
+            },
+            {
+              "name": "Stefan Bertos",
+              "email": "sbertos@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "sbertos",
+                "github": ""
+              }
+            },
+            {
+              "name": "Tomas Marinak",
+              "email": "c_tmarinak@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-tmarinak",
+                "github": ""
+              }
+            }
+          ]
+        },
+        {
+          "name": "External Marketing - MDS, FEEDS, SEM, DISPLAY, AFFILIATE",
+          "members": [
+            {
+              "name": "Bubesh P",
+              "email": "bubp@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "bubp",
+                "github": ""
+              }
+            },
+            {
+              "name": "Jakub Krhovjak",
+              "email": "c_jkrhovjak@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-jkrhovjak",
+                "github": "cjkrhovjak-source"
+              }
+            },
+            {
+              "name": "Rajesh kumar Dubey",
+              "email": "rajdubey@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "rajdubey",
+                "github": ""
+              }
+            },
+            {
+              "name": "Sridhar Vinodarao",
+              "email": "svinodarao@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "svinodarao",
+                "github": ""
+              }
+            }
+          ]
+        },
+        {
+          "name": "Gifting Squad",
+          "members": [
+            {
+              "name": "Deepak Joshi",
+              "email": "dejoshi@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "dejoshi",
+                "github": ""
+              }
+            },
+            {
+              "name": "Dennis Otto",
+              "email": "c_dotto@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-dotto",
+                "github": ""
+              }
+            },
+            {
+              "name": "Rahul Agrawal",
+              "email": "rahagrawal@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "rahagrawal",
+                "github": ""
+              }
+            },
+            {
+              "name": "Xiaochuan Sun",
+              "email": "xsun@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "xsun",
+                "github": "xsun-grpn"
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "tpis",
+              "fullName": "sox-inscope/tpis",
+              "language": "Java",
+              "url": "https://github.groupondev.com/sox-inscope/tpis"
+            },
+            {
+              "name": "voucher-inventory-service",
+              "fullName": "sox-inscope/voucher-inventory-service",
+              "language": "Ruby",
+              "url": "https://github.groupondev.com/sox-inscope/voucher-inventory-service"
+            },
+            {
+              "name": "checkout-reloaded",
+              "fullName": "workflow/checkout-reloaded",
+              "language": "JavaScript",
+              "url": "https://github.groupondev.com/workflow/checkout-reloaded"
+            },
+            {
+              "name": "mygroupons",
+              "fullName": "redemption/mygroupons",
+              "language": "JavaScript",
+              "url": "https://github.groupondev.com/redemption/mygroupons"
+            }
+          ]
+        },
+        {
+          "name": "Integrations (3PIP, Goods)",
+          "members": [
+            {
+              "name": "Prabakaran Santhalingam",
+              "email": "psanthalingam@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "",
+                "github": "psanthalingam"
+              }
+            },
+            {
+              "name": "Radovan Smitala",
+              "email": "c_rsmitala@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-rsmitala",
+                "github": ""
+              }
+            },
+            {
+              "name": "Shubham Gupta",
+              "email": "shubgupta@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "shubgupta",
+                "github": ""
+              }
+            },
+            {
+              "name": "Sibasish Subhadarshee",
+              "email": "ssubhadarshee@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "ssubhadarshee",
+                "github": ""
+              }
+            },
+            {
+              "name": "Sparsh Duggal",
+              "email": "sduggal@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "sduggal",
+                "github": ""
+              }
+            },
+            {
+              "name": "Vaibhav Arora",
+              "email": "vaarora@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "vaarora",
+                "github": ""
+              }
+            },
+            {
+              "name": "Vishnu Satheesan",
+              "email": "vsatheesan@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "vsatheesan",
+                "github": ""
+              }
+            },
+            {
+              "name": "Yash Gagneja",
+              "email": "ygagneja@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "ygagneja",
+                "github": "yashgagneja1"
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "epods",
+              "fullName": "sox-inscope/epods",
+              "language": "Java",
+              "url": "https://github.groupondev.com/sox-inscope/epods"
+            },
+            {
+              "name": "ingestion-jtier",
+              "fullName": "sox-inscope/ingestion-jtier",
+              "language": "Java",
+              "url": "https://github.groupondev.com/sox-inscope/ingestion-jtier"
+            },
+            {
+              "name": "partner-service",
+              "fullName": "sox-inscope/partner-service",
+              "language": "Java",
+              "url": "https://github.groupondev.com/sox-inscope/partner-service"
+            },
+            {
+              "name": "bookability-dashboard",
+              "fullName": "3PIP-CBE/bookability-dashboard",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/3PIP-CBE/bookability-dashboard"
+            },
+            {
+              "name": "itier-3pip",
+              "fullName": "engage/itier-3pip",
+              "language": "JavaScript",
+              "url": "https://github.groupondev.com/engage/itier-3pip"
+            }
+          ]
+        },
+        {
+          "name": "Managed Channels",
+          "members": [
+            {
+              "name": "Ankur Ojha",
+              "email": "anojha@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "anojha",
+                "github": ""
+              }
+            },
+            {
+              "name": "Bhargav Khamar",
+              "email": "bhkhamar@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "bhkhamar",
+                "github": ""
+              }
+            },
+            {
+              "name": "Himanshu Prakash Jain",
+              "email": "hijain@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "hijain",
+                "github": ""
+              }
+            },
+            {
+              "name": "Petr Holecek",
+              "email": "c_pholecek@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "c-pholecek",
+                "github": ""
+              }
+            },
+            {
+              "name": "Prateek Srivastava",
+              "email": "psrivastava@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "psrivastava",
+                "github": ""
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "push-infrastructure",
+              "fullName": "Rocketman/push-infrastructure",
+              "language": "Java",
+              "url": "https://github.groupondev.com/Rocketman/push-infrastructure"
+            },
+            {
+              "name": "mailman",
+              "fullName": "Rocketman/mailman",
+              "language": "Java",
+              "url": "https://github.groupondev.com/Rocketman/mailman"
+            },
+            {
+              "name": "CampaignManagement",
+              "fullName": "Push/CampaignManagement",
+              "language": "CoffeeScript",
+              "url": "https://github.groupondev.com/Push/CampaignManagement"
+            },
+            {
+              "name": "arbitration-service",
+              "fullName": "Push/arbitration-service",
+              "language": "Go",
+              "url": "https://github.groupondev.com/Push/arbitration-service"
+            },
+            {
+              "name": "global_subscription_service",
+              "fullName": "subscription/global_subscription_service",
+              "language": "Java",
+              "url": "https://github.groupondev.com/subscription/global_subscription_service"
+            }
+          ]
+        },
+        {
+          "name": "Pricing & Promotion",
+          "members": [
+            {
+              "name": "Aishwary Kumar Jain",
+              "email": "aijain@groupon.com",
+              "role": "lead-engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "aijain",
+                "github": ""
+              }
+            },
+            {
+              "name": "Himanshu Prakash Jain",
+              "email": "hijain@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "hijain",
+                "github": ""
+              }
+            },
+            {
+              "name": "Ishan Gupta",
+              "email": "igupta@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "igupta",
+                "github": "igupta-ai"
+              }
+            },
+            {
+              "name": "Shreyansh Sharma",
+              "email": "shresharma@groupon.com",
+              "role": "engineer",
+              "jira_user_id": null,
+              "github_usernames": {
+                "ghe": "shresharma",
+                "github": ""
+              }
+            }
+          ],
+          "repositories": [
+            {
+              "name": "incentive-service",
+              "fullName": "sox-inscope/incentive-service",
+              "language": "Java",
+              "url": "https://github.groupondev.com/sox-inscope/incentive-service"
+            },
+            {
+              "name": "dynamic_pricing",
+              "fullName": "sox-inscope/dynamic_pricing",
+              "language": "Java",
+              "url": "https://github.groupondev.com/sox-inscope/dynamic_pricing"
+            },
+            {
+              "name": "message-service",
+              "fullName": "crm/message-service",
+              "language": "Java",
+              "url": "https://github.groupondev.com/crm/message-service"
+            },
+            {
+              "name": "badges",
+              "fullName": "deal-platform/badges",
+              "language": "Java",
+              "url": "https://github.groupondev.com/deal-platform/badges"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "teams": [
+        {
+          "name": "",
+          "members": [
+            {
+              "name": "Anupam Biswas",
+              "email": "abiswas@groupon.com",
+              "role": "",
+              "jira_user_id": "",
+              "github_usernames": {
+                "github": "abiswas-grp"
+              }
+            },
+            {
+              "name": "Petr Fiser",
+              "email": "",
+              "role": "",
+              "jira_user_id": "",
+              "github_usernames": {
+                "github": "pfiser-grpn"
+              }
+            },
+            {
+              "name": "Jan Sromek",
+              "email": "",
+              "role": "",
+              "jira_user_id": "",
+              "github_usernames": {
+                "github": "cjsromek"
+              }
+            },
+            {
+              "name": "Martin Halik",
+              "email": "martin@ents.co",
+              "role": "",
+              "jira_user_id": "",
+              "github_usernames": {
+                "github": "martinhalik"
+              }
+            },
+            {
+              "name": "Vojtech Hajek",
+              "email": "",
+              "role": "Product Manager",
+              "github_usernames": {
+                "ghe": "",
+                "github": "hajekvojtech-groupon"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "QA Tribe",
+      "teams": [
+        {
+          "name": "B2B / BE QA Platform",
+          "members": [
+            {
+              "name": "Bogdan Spuze",
+              "email": "c_bspuze@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": "712020:aa484836-96a3-419a-b914-bd60330b755a",
+              "github_usernames": {
+                "ghe": "",
+                "github": "bspuze-groupon"
+              },
+              "seniority": null
+            },
+            {
+              "name": "Jacek Maciag",
+              "email": "c_jmaciag@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:c5b90163-510e-427b-89ab-34cd4a072cb6",
+              "github_usernames": {
+                "ghe": "c-jmaciag",
+                "github": "jacek-maciag-groupon"
+              },
+              "seniority": "senior"
+            },
+            {
+              "name": "Paulo Goncalves",
+              "email": "c_pgoncalves@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:802f3477-ad3d-4a48-afeb-57608ceb9041",
+              "github_usernames": {
+                "ghe": "c-pgoncalves",
+                "github": ""
+              },
+              "seniority": "staff"
+            },
+            {
+              "name": "Ramses Almeida",
+              "email": "c_ralmeida@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:0910c6dd-b9c5-4da4-a447-e9c4b579e14a",
+              "github_usernames": {
+                "ghe": "c-ralmeida",
+                "github": ""
+              },
+              "seniority": "senior"
+            },
+            {
+              "name": "Thialison Souza",
+              "email": "c_tsouza@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:4181570f-6234-4515-82f8-e0a271b773dc",
+              "github_usernames": {
+                "ghe": "c-tsouza",
+                "github": "thialison-groupon"
+              },
+              "seniority": "senior"
+            }
+          ],
+          "repositories": [
+            {
+              "name": "groupon-monorepo",
+              "fullName": "encore/groupon-monorepo",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/encore/groupon-monorepo"
+            },
+            {
+              "name": "merchant-center-web",
+              "fullName": "merchant-experience/merchant-center-web",
+              "language": "TypeScript",
+              "url": "https://github.groupondev.com/merchant-experience/merchant-center-web"
+            },
+            {
+              "name": "pact-broker",
+              "fullName": "QA/pact-broker",
+              "language": "Shell",
+              "url": "https://github.groupondev.com/QA/pact-broker"
+            },
+            {
+              "name": "voucher-inventory-service",
+              "fullName": "sox-inscope/voucher-inventory-service",
+              "language": "Ruby",
+              "url": "https://github.groupondev.com/sox-inscope/voucher-inventory-service"
+            }
+          ]
+        },
+        {
+          "name": "B2C QA Platform",
+          "members": [
+            {
+              "name": "Aliaksandr Nahai",
+              "email": "c_anahai@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:6f95d1c4-d9e7-46e2-8f7d-d97646998d68",
+              "github_usernames": {
+                "ghe": "c-anahai",
+                "github": ""
+              },
+              "seniority": "senior"
+            },
+            {
+              "name": "Ece Akcicek",
+              "email": "c_eakcicek@groupon.com",
+              "role": "engineering-manager",
+              "jira_user_id": "712020:7e76a25f-8748-449b-b9df-8476437bd295",
+              "github_usernames": {
+                "ghe": "c-eakcicek",
+                "github": ""
+              },
+              "seniority": null
+            },
+            {
+              "name": "Mariano Salerno",
+              "email": "c_msalerno@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:7de38d1e-2ed4-436d-af1b-3d231bb037e1",
+              "github_usernames": {
+                "ghe": "c-msalerno",
+                "github": ""
+              },
+              "seniority": "staff"
+            },
+            {
+              "name": "Mariusz Grochowski",
+              "email": "c_mgrochowski@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:2802795d-668d-4634-8927-c7875cbeb87b",
+              "github_usernames": {
+                "ghe": "c-mgrochowski",
+                "github": ""
+              },
+              "seniority": "staff"
+            },
+            {
+              "name": "Gustavo de Barros Rosa",
+              "email": "c_gdebarrosrosa@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:81cfdbd0-aa3c-485a-8049-dcba77b55402",
+              "github_usernames": {
+                "ghe": "c-gdebarrosrosa",
+                "github": ""
+              },
+              "seniority": "mid"
+            }
+          ]
+        },
+        {
+          "name": "B2C Embedded QAs",
+          "members": [
+            {
+              "name": "Gabi Csernai",
+              "email": "c_gcsernai@groupon.com",
+              "role": "manual-qa",
+              "jira_user_id": "557058:89d6779e-1ed1-40e3-be71-77caeb957abc",
+              "github_usernames": {
+                "ghe": "c-gcsernai",
+                "github": ""
+              },
+              "seniority": null
+            },
+            {
+              "name": "Henrieta Haller",
+              "email": "c_hhaller@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "630408b14c25135b9720cfba",
+              "github_usernames": {
+                "ghe": "c-hhaller",
+                "github": ""
+              },
+              "seniority": "junior"
+            },
+            {
+              "name": "Pawel Bilos",
+              "email": "c_pbilos@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:4244120b-6900-4e24-8c58-9a685308469a",
+              "github_usernames": {
+                "ghe": "c-pbilos",
+                "github": ""
+              },
+              "seniority": "junior"
+            },
+            {
+              "name": "James Heathcock",
+              "email": "c_jheathcock@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:1f5545b6-8fcb-4a6f-84f7-a994016cb576",
+              "github_usernames": {
+                "ghe": "c-jheathcock",
+                "github": ""
+              },
+              "seniority": "mid"
+            },
+            {
+              "name": "Tamara Ferreira",
+              "email": "c_tferreira@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:f6fdf6a4-840d-4ca9-a175-a7cc97c5e686",
+              "github_usernames": {
+                "ghe": "c-tferreira",
+                "github": ""
+              },
+              "seniority": "mid"
+            },
+            {
+              "name": "Alex Sebastian Petrisor",
+              "email": "c_apetrisor@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "70121:802efd2f-ddf0-470f-b747-1f676e9e0c31",
+              "github_usernames": {
+                "ghe": "c-apetrisor",
+                "github": ""
+              },
+              "seniority": "senior"
+            },
+            {
+              "name": "Igor Ferro Parreira",
+              "email": "c_iparreira@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:f1d46db4-b7c4-4300-8a6d-72eff9777889",
+              "github_usernames": {
+                "ghe": "c-iparreira",
+                "github": ""
+              },
+              "seniority": "senior"
+            },
+            {
+              "name": "Alex Radulescu",
+              "email": "c_aradulescu@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:76cbc398-126d-4967-86ef-62ddab63cce0",
+              "github_usernames": {
+                "ghe": "c-aradulescu",
+                "github": ""
+              },
+              "seniority": "senior"
+            }
+          ]
+        },
+        {
+          "name": "B2B / BE Embedded QAs",
+          "members": [
+            {
+              "name": "Rohit Jain",
+              "email": "rohjain@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:eb54f2ee-8df1-4ed5-b8ce-c5e1b3ceedea",
+              "github_usernames": {
+                "ghe": "rojain",
+                "github": "rohjain54"
+              },
+              "seniority": "senior"
+            },
+            {
+              "name": "Pavithra Hegde",
+              "email": "pahegde@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:f9b4e29e-a98b-40ae-bd47-4917f1188f30",
+              "github_usernames": {
+                "ghe": "pahegde",
+                "github": ""
+              },
+              "seniority": "senior"
+            },
+            {
+              "name": "Deniz G\u00fcnen\u00e7",
+              "email": "c_dgunenc@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:8b9e453a-2f34-41a5-8d6d-6f9c408ba20c",
+              "github_usernames": {
+                "ghe": "c-dgunenc",
+                "github": ""
+              },
+              "seniority": "mid"
+            },
+            {
+              "name": "Luan Silva",
+              "email": "c_lsilva@groupon.com",
+              "role": "automation-qe",
+              "jira_user_id": "712020:271baa73-526a-4cea-a1b5-0fca7ad34e00",
+              "github_usernames": {
+                "ghe": "c-lsilva",
+                "github": ""
+              },
+              "seniority": "senior"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Squad Quality Report — {% if tribe %}{{ tribe }} — {% endif %}{{ meta.scope_label }}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f5f5f5;
+      --surface: #ffffff;
+      --fg: #333;
+      --fg-muted: #666;
+      --fg-dim: #888;
+      --fg-faint: #999;
+      --accent: #2563eb;
+      --accent-soft: #e0e7ff;
+      --border: #e5e7eb;
+      --soft: #f8f9fa;
+      --table-header: #2d3748;
+      --table-header-text: #ffffff;
+      --orange: #d97706;
+      --orange-soft: #fff7ed;
+      --green-soft: #c6efce;
+      --green-text: #166534;
+      --yellow-soft: #fef3c7;
+      --yellow-text: #92400e;
+      --red-soft: #ffc7ce;
+      --red-text: #991b1b;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      padding: 40px 24px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1400px; margin: 0 auto; }
+
+    h1 { font-size: 28px; margin-bottom: 4px; font-weight: 700; }
+    .meta { color: var(--fg-muted); font-size: 13px; margin-bottom: 24px; }
+    .about-toggle { font-size: 12px; color: var(--accent); cursor: pointer; margin-left: 8px; user-select: none; }
+    .about-toggle:hover { text-decoration: underline; }
+    .about-panel {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 0 0 24px 0;
+      font-size: 13px;
+      line-height: 1.6;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      display: none;
+    }
+    .about-panel.open { display: block; }
+    .about-panel p { margin-bottom: 8px; }
+    .about-panel strong { color: var(--fg); }
+
+    .filters {
+      display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      font-size: 13px;
+    }
+    .filters label { display: inline-flex; align-items: center; gap: 6px; color: var(--fg-muted); }
+    .filters input[type="search"], .filters select {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      background: var(--surface);
+    }
+    .filters input[type="search"]:focus, .filters select:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    #visible-count { color: var(--fg-faint); font-size: 12px; margin-left: auto; }
+
+    .squad-card {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .squad-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+    .squad-header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+    .eng-count { color: var(--fg-faint); font-size: 12px; }
+    .squad-toggle {
+      margin-left: auto;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--fg-muted);
+      font-family: inherit;
+    }
+    .squad-toggle:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .squad-rollup-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      background: var(--soft);
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .rollup-metric { text-align: center; }
+    .rollup-metric .label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .rollup-metric .value {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+    }
+
+    .squad-engineers.hidden { display: none; }
+    .squad-engineers { margin-top: 18px; }
+    .engineer-tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .engineer-tile {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      transition: border-color 0.1s, background 0.1s;
+    }
+    .engineer-tile:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .tile-name { display: block; font-weight: 600; font-size: 13px; }
+    .tile-chip {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--surface);
+      background: var(--accent);
+      padding: 2px 8px;
+      border-radius: 10px;
+      letter-spacing: 0.3px;
+    }
+    .engineer-card-slot { margin-top: 18px; }
+
+    .engineer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .engineer-header {
+      display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .engineer-name { margin: 0; font-size: 17px; font-weight: 600; }
+    .profile-chip {
+      font-size: 10px; font-weight: 600; color: var(--surface);
+      background: var(--accent); padding: 3px 9px; border-radius: 10px;
+      letter-spacing: 0.3px;
+    }
+    .engineer-sub { width: 100%; color: var(--fg-faint); font-size: 12px; margin-top: 4px; }
+
+    .metric-section { margin-bottom: 16px; }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--fg-dim);
+      margin: 0 0 6px 0;
+      border-bottom: 1px solid var(--soft);
+      padding-bottom: 4px;
+      font-weight: 600;
+    }
+    .metric-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 0;
+      font-size: 13px;
+    }
+    .metric-row .name { color: var(--fg); }
+    .metric-row .value { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .metric-row .spark svg { display: inline-block; vertical-align: middle; }
+    .arrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+    .arrow-↑ { color: #1a7f37; } .arrow-↓ { color: #cf222e; } .arrow-→ { color: var(--fg-faint); }
+
+    .content-class-breakdown {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; font-size: 12px;
+    }
+    .content-class-row {
+      background: var(--soft); border-radius: 4px; padding: 8px; text-align: center;
+    }
+    .content-class-row .name { display: block; font-size: 10px; color: var(--fg-dim); text-transform: uppercase; letter-spacing: 0.4px; }
+    .content-class-row .value { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 18px; }
+
+    .info-icon { background: transparent; border: 0; color: var(--accent); cursor: pointer; font-size: 13px; padding: 0 4px; }
+    .info-icon:hover { color: var(--fg); }
+    .explainer-tooltip {
+      display: none; background: var(--soft); border: 1px solid var(--border); border-radius: 6px;
+      padding: 12px 14px; margin-top: 8px; font-size: 12px; line-height: 1.5;
+    }
+    .section-title .info-icon[aria-expanded="true"] + .explainer-tooltip { display: block; }
+    .content-explainer ul { padding-left: 18px; margin: 6px 0; }
+    .content-explainer li { margin-bottom: 3px; }
+    .content-explainer code { background: var(--surface); padding: 1px 4px; border-radius: 3px; font-size: 11px; }
+
+    .work-history { margin-top: 16px; }
+    .work-history details summary {
+      cursor: pointer; padding: 8px 12px; background: var(--soft); border-radius: 6px;
+      font-size: 13px; color: var(--fg-muted); user-select: none; font-weight: 500;
+    }
+    .work-history details summary:hover { color: var(--fg); }
+    .work-history details[open] summary { margin-bottom: 12px; }
+    .work-history-body { padding: 0 4px; }
+
+    .wh-table {
+      width: 100%; border-collapse: collapse; font-size: 12px;
+      background: var(--surface); border-radius: 6px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 14px;
+    }
+    .wh-table caption {
+      font-weight: 600; text-align: left; padding: 8px 12px;
+      background: var(--soft); color: var(--fg);
+      border-bottom: 1px solid var(--border);
+    }
+    .wh-table thead th {
+      background: var(--table-header); color: var(--table-header-text);
+      padding: 10px 12px; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.5px; text-align: left; font-weight: 600;
+    }
+    .wh-table td {
+      padding: 8px 12px; border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .wh-table tbody tr:last-child td { border-bottom: 0; }
+    .wh-table tbody tr:hover { background: var(--soft); }
+    .wh-table a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .wh-table a:hover { text-decoration: underline; }
+
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 10px;
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .pill-substantive { background: #dafbe1; color: #166534; }
+    .pill-moderate    { background: #fff8c5; color: #92400e; }
+    .pill-rollout     { background: #ddf4ff; color: #075985; }
+    .pill-tooling     { background: #f0e7ff; color: #6b21a8; }
+    .pill-trivial     { background: #f0f0f0; color: var(--fg-dim); }
+    .pill-unclassified{ background: #f0f0f0; color: var(--fg-dim); }
+
+    .pr-state {
+      display: inline-block; padding: 2px 8px; border-radius: 10px;
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .pr-state-open   { background: #fef3c7; color: #92400e; }
+    .pr-state-merged { background: #dcfce7; color: #166534; }
+
+    .allocation-notes {
+      background: var(--orange-soft);
+      border-left: 4px solid var(--orange);
+      padding: 12px 16px;
+      margin-top: 16px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .allocation-notes h4 {
+      margin: 0 0 6px 0; font-size: 11px; color: var(--orange);
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .allocation-notes ul { padding-left: 18px; }
+    .allocation-notes li { margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Squad Quality Report — {% if tribe %}{{ tribe }} — {% endif %}{{ meta.scope_label }}
+      <span class="about-toggle" onclick="this.parentNode.nextElementSibling.nextElementSibling.classList.toggle('open')">ⓘ about</span>
+    </h1>
+    <div class="meta">
+      {{ meta.since }} → {{ meta.until }} · {{ meta.engineer_count }} engineers · {{ meta.squad_count }} squads · generated {{ meta.generated }}
+    </div>
+    <div class="about-panel">
+      <strong>About this report.</strong> Shows raw metrics per engineer plus 4-quarter self-trend. No comparative scoring, no rankings. Each engineer's profile (based on role × seniority) determines which metrics are shown on their card. QAF quality signals (test inclusion %, CI compliance %, description quality avg) are aggregated per-engineer from GitHub PR data and classified via the content rubric below.
+      <p><strong>Sparklines and arrows:</strong> the trend arrow next to each metric compares the current quarter to the previous one (±5% tolerance). When there is no real prior-quarter data (all zeros), the sparkline and arrow are suppressed rather than showing artificial growth — a metric without a trend indicator means "insufficient history" for this metric.</p>
+      <p><strong>Stale ticket count:</strong> Echelon's native stale-ticket endpoint has a server-side query error, so we approximate locally — the count represents non-terminal tickets (status not in Done/Closed/Resolved/Released/Cancelled) found in the engineer's work history during the period. It is a floor, not a strict "stale for 7+ days" measure.</p>
+      <p><strong>Blocker resolution (h):</strong> 0 means no blocker-status transitions were recorded for this engineer in the period — not missing data. The endpoint is healthy and returned 0.</p>
+      {% include "_content_classification_explainer.html.j2" %}
+    </div>
+
+    <div class="filters">
+      <label>Search:
+        <input type="search" id="name-search" placeholder="Engineer name…">
+      </label>
+      <label>Squads:
+        <select id="squad-filter" multiple size="1">
+          {% for s in squads %}<option value="{{ s.name }}" selected>{{ s.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <span id="visible-count"></span>
+    </div>
+
+    {% for s in squads %}
+      {% include "_squad_card.html.j2" %}
+    {% endfor %}
+  </main>
+
+  <!-- All data embedded; available to JS extensions via document.getElementById('report-data'). -->
+  <script type="application/json" id="report-data">
+  {{ insights_json|safe }}
+  </script>
+
+  {# Pre-rendered engineer cards — kept hidden; moved into the DOM on tile click. #}
+  <div id="engineer-cards-hidden" hidden>
+    {% for e in engineers %}
+      {% set sections = sections_for(e) %}
+      {% set labels = metric_labels %}
+      {% include "_engineer_card.html.j2" %}
+    {% endfor %}
+  </div>
+
+  <script>
+    // Squad expand/collapse
+    document.querySelectorAll('.squad-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.squad-card');
+        const eng = card.querySelector('.squad-engineers');
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', (!expanded).toString());
+        btn.textContent = expanded ? 'Show engineers ▾' : 'Hide engineers ▴';
+        eng.classList.toggle('hidden', expanded);
+      });
+    });
+
+    // Engineer tile expand — moves the pre-rendered card into the slot
+    const hiddenRoot = document.getElementById('engineer-cards-hidden');
+    const cardBySlug = {};
+    hiddenRoot.querySelectorAll('.engineer-card').forEach(card => {
+      cardBySlug[card.dataset.slug] = card;
+    });
+    document.querySelectorAll('.engineer-tile').forEach(tile => {
+      tile.addEventListener('click', () => {
+        const slug = tile.dataset.slug;
+        const slot = tile.closest('.squad-card').querySelector('.engineer-card-slot');
+        slot.innerHTML = '';
+        const clone = cardBySlug[slug].cloneNode(true);
+        slot.appendChild(clone);
+        slot.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+      });
+    });
+
+    // Simple filters
+    const search = document.getElementById('name-search');
+    const squadFilter = document.getElementById('squad-filter');
+    const visibleCount = document.getElementById('visible-count');
+
+    function applyFilters() {
+      const q = (search.value || '').trim().toLowerCase();
+      const selected = new Set(Array.from(squadFilter.selectedOptions).map(o => o.value));
+      let visible = 0;
+      document.querySelectorAll('.squad-card').forEach(card => {
+        const squad = card.dataset.squad;
+        const tiles = card.querySelectorAll('.engineer-tile');
+        let tileVisible = 0;
+        tiles.forEach(t => {
+          const name = t.querySelector('.tile-name').textContent.toLowerCase();
+          const match = name.includes(q);
+          t.style.display = match ? '' : 'none';
+          if (match) tileVisible++;
+        });
+        const squadMatch = selected.has(squad);
+        card.style.display = squadMatch ? '' : 'none';
+        if (squadMatch) visible += tileVisible;
+      });
+      visibleCount.textContent = `${visible} engineer(s) visible`;
+    }
+    search.addEventListener('input', applyFilters);
+    squadFilter.addEventListener('change', applyFilters);
+    applyFilters();
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+[
+  {
+    "query": "create a plan to add pact between GAPI and TPIS",
+    "should_trigger": true
+  },
+  {
+    "query": "what Jira tickets do I need to integrate contract testing for my service",
+    "should_trigger": true
+  },
+  {
+    "query": "help me map out the pact nirvana milestones for our team",
+    "should_trigger": true
+  },
+  {
+    "query": "plan the contract testing rollout for two new services",
+    "should_trigger": true
+  },
+  {
+    "query": "what roles and responsibilities are involved in a pact integration",
+    "should_trigger": true
+  },
+  {
+    "query": "generate pact provider verification boilerplate in Java",
+    "should_trigger": false
+  },
+  {
+    "query": "is my service compatible with pact pending pacts feature",
+    "should_trigger": false
+  },
+  {
+    "query": "audit the existing pact setup for GAPI",
+    "should_trigger": false
+  },
+  {
+    "query": "can TPIS deploy to staging today",
+    "should_trigger": false
+  },
+  {
+    "query": "rotate the pact broker write token",
+    "should_trigger": false
+  },
+  {
+    "query": "plan pact for two services",
+    "should_trigger": true
+  }
+]

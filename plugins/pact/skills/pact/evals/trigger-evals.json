@@ -1,0 +1,12 @@
+[
+  {"query": "can GAPI deploy to staging today", "should_trigger": true},
+  {"query": "what are pending pacts and how do I enable them", "should_trigger": true},
+  {"query": "publish my pact to the pact broker from CI", "should_trigger": true},
+  {"query": "how does record-deployment work in pact nirvana", "should_trigger": true},
+  {"query": "explain the difference between pending and WIP pacts", "should_trigger": true},
+  {"query": "scaffold pact consumer tests for my node service", "should_trigger": false},
+  {"query": "audit my service's full pact nirvana configuration", "should_trigger": false},
+  {"query": "rotate the pact broker write auth token", "should_trigger": false},
+  {"query": "generate the company-wide pact health report", "should_trigger": false},
+  {"query": "plan the pact integration between two new services", "should_trigger": false}
+]

@@ -1,0 +1,94 @@
+# Provider Registry — Pact provider name → GHE org/repo + error enum locations
+#
+# Used by @pact-specialist to cross-reference provider error codes and response shapes
+# against the actual provider source code, preventing incorrect contract reviews.
+#
+# Update this file whenever a new provider is onboarded to Pact or when the error enum
+# file paths change due to a package restructure.
+#
+# Usage: resolve provider name from pact broker (e.g., "third-party-inventory-service")
+# to GHE org/repo, then use the error_enums paths to verify error codes in interactions.
+
+providers:
+
+  third-party-inventory-service:
+    pact_name: third-party-inventory-service
+    alias: TPIS
+    ghe_org: sox-inscope
+    ghe_repo: tpis
+    language: java
+    framework: dropwizard
+    error_enums:
+      - path: tpis/src/main/java/com/groupon/spaceman/tpis/models/ErrorCode.java
+        description: TPIS error code enum — canonical list of all error codes the API returns
+      - path: tpis/src/main/java/com/groupon/spaceman/tpis/exception/TpisException.java
+        description: Exception class wrapping ErrorCode; check for error code mappings
+    notes: >
+      TPIS uses Dropwizard JAX-RS. Error codes returned in JSON responses come from
+      ErrorCode enum. Any pact interaction expecting an error code must match an entry
+      in that enum exactly. Common mistake: using DEAL_UNAVAILABLE when the correct
+      code is SOLD_OUT_DEAL or PRODUCT_NOT_AVAILABLE (see QAT-621).
+
+  voucher-inventory-service:
+    pact_name: voucher-inventory-service
+    alias: VIS
+    ghe_org: sox-inscope
+    ghe_repo: voucher-inventory-service
+    language: ruby
+    framework: rails
+    error_enums:
+      - path: app/controllers/concerns/error_handling.rb
+        description: VIS error codes and HTTP status mapping in Rails
+      - path: app/models/error_response.rb
+        description: Error response model structure
+    notes: >
+      VIS is a Ruby/Rails provider. Error response shapes are defined in Rails concerns.
+      Check both the concern and the controller action for status codes — Rails may return
+      200 for actions that feel like they should return 201 (see pitfalls.md for the
+      status code mismatch pattern).
+
+  orders:
+    pact_name: orders
+    alias: orders
+    ghe_org: sox-inscope
+    ghe_repo: orders
+    language: ruby
+    framework: rails
+    error_enums:
+      - path: app/controllers/base_controller.rb
+        description: Base controller with default response helpers (default status 200)
+      - path: app/controllers/api/v2/orders_controller.rb
+        description: Orders API controller — verify actual status codes returned
+    notes: >
+      orders is a legacy Rails 3.2 service with Ruby 2.4.6. Default response status is
+      200 (base_controller.rb render_response defaults to options[:status] || 200).
+      The POST /v2/users/:id/orders endpoint returns 200, not 201 — a common mistake
+      in consumer pact tests (see pitfalls.md, QAT-520).
+
+  gapi-api-lazlo:
+    pact_name: gapi-api-lazlo
+    alias: GAPI
+    ghe_org: sox-inscope
+    ghe_repo: api-lazlo-sox
+    language: java
+    framework: vertx
+    role: consumer
+    notes: >
+      GAPI is a consumer only — it publishes pacts but does not verify them.
+      When reviewing GAPI contract interactions, the error codes and response shapes
+      must match the provider's actual implementation (TPIS, VIS, orders), not what
+      GAPI's client code expects. Cross-reference error codes against the provider
+      registry entries above.
+
+  breakage-reduction-service:
+    pact_name: breakage-reduction-service
+    alias: BRS
+    ghe_org: redemption
+    ghe_repo: breakage-reduction-service
+    language: nodejs
+    framework: express
+    role: consumer
+    notes: >
+      BRS is a Node.js consumer. It consumes both VIS and TPIS.
+      BRS uses @pact-foundation/pact (V2 spec; upgrade to V3 pending).
+      Consumer interactions must match the provider registry entries for VIS and TPIS.

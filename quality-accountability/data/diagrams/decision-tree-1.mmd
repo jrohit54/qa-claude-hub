@@ -1,0 +1,38 @@
+flowchart TD
+    Start(["What did you change?"]) --> Logic{"Business logic /<br>utility function?"}
+    Logic -->|Yes| Unit(["Unit test"])
+    Logic -->|No| Comp{"React component?"}
+    Comp -->|Yes| CompType{"What aspect?"}
+    CompType -->|Visual| Story(["Storybook story<br>+ Happo"])
+    CompType -->|Behavior/logic| UnitRTL(["Unit test (RTL)"])
+    CompType -->|User interaction| PlayFn(["Storybook play function"])
+    Comp -->|No| BE{"Backend service<br>change?"}
+    BE -->|Yes| BEUnit(["Unit + integration test<br>(stack-native)"])
+    BEUnit --> BEContract{"Cross-repo<br>dependency?"}
+    BEContract -->|Yes| Pact(["Add contract test (Pact)"])
+    BEContract -->|No| BEDone(["Done"])
+    BE -->|No| Integration{"Service<br>integration?"}
+    Integration -->|Same repo| Schema(["Schema validation /<br>integration test"])
+    Integration -->|Internal cross-repo| PactInt(["Contract test (Pact)"])
+    Integration -->|External 3rd party| APIOnly(["API test<br>(mock in CI)"])
+    Integration -->|No| Critical{"Critical user journey?"}
+    Critical -->|Yes| E2E(["E2E test (Playwright)"])
+    Critical -->|No| Mobile{"Mobile screen?"}
+    Mobile -->|Critical flow| WDIO(["Appium + WDIO<br>(Sauce Labs)"])
+    Mobile -->|Medium/low priority| Detox(["Detox"])
+    Mobile -->|No| QA(["Evaluate with<br>QA Platform"])
+
+    style Start fill:#90EE90,stroke:#333,color:#000
+    style Unit fill:#dbeafe,stroke:#1e40af,color:#000
+    style UnitRTL fill:#dbeafe,stroke:#1e40af,color:#000
+    style BEUnit fill:#dbeafe,stroke:#1e40af,color:#000
+    style Story fill:#fce7f3,stroke:#9d174d,color:#000
+    style PlayFn fill:#fce7f3,stroke:#9d174d,color:#000
+    style Pact fill:#fee2e2,stroke:#991b1b,color:#000
+    style PactInt fill:#fee2e2,stroke:#991b1b,color:#000
+    style Schema fill:#d1fae5,stroke:#065f46,color:#000
+    style APIOnly fill:#fef3c7,stroke:#92400e,color:#000
+    style E2E fill:#ede9fe,stroke:#5b21b6,color:#000
+    style WDIO fill:#ccfbf1,stroke:#134e4a,color:#000
+    style Detox fill:#ccfbf1,stroke:#134e4a,color:#000
+    style BEDone fill:#90EE90,stroke:#333,color:#000

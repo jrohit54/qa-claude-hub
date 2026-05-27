@@ -1,0 +1,42 @@
+{#
+  Squad card — top-level tile.
+
+  Expects:
+    s       — one squad dict from insights.json: { name, engineer_count,
+              engineer_slugs, squad_prs_merged, squad_tickets_completed,
+              squad_avg_cycle_time_hrs, squad_test_inclusion_pct,
+              squad_ci_compliance_pct, squad_description_quality_avg,
+              squad_stale_ticket_count }
+    engineers_by_slug  — dict of slug → engineer insight dict (for the tile row)
+#}
+
+<section class="squad-card" data-squad="{{ s.name }}">
+  <header class="squad-header">
+    <h2>{{ s.name }}</h2>
+    <span class="eng-count">{{ s.engineer_count }} engineer{{ '' if s.engineer_count == 1 else 's' }}</span>
+    <button class="squad-toggle" aria-expanded="false">Show engineers ▾</button>
+  </header>
+
+  <div class="squad-rollup-grid">
+    <div class="rollup-metric"><span class="label">PRs merged</span><span class="value">{{ s.squad_prs_merged }}</span></div>
+    <div class="rollup-metric"><span class="label">Tickets</span><span class="value">{{ s.squad_tickets_completed }}</span></div>
+    <div class="rollup-metric"><span class="label">Avg cycle (h)</span><span class="value">{{ s.squad_avg_cycle_time_hrs }}</span></div>
+    <div class="rollup-metric"><span class="label">Test incl %</span><span class="value">{{ s.squad_test_inclusion_pct }}</span></div>
+    <div class="rollup-metric"><span class="label">CI %</span><span class="value">{{ s.squad_ci_compliance_pct }}</span></div>
+    <div class="rollup-metric"><span class="label">Desc quality</span><span class="value">{{ s.squad_description_quality_avg }}</span></div>
+    <div class="rollup-metric"><span class="label">Stale tickets</span><span class="value">{{ s.squad_stale_ticket_count }}</span></div>
+  </div>
+
+  <div class="squad-engineers hidden">
+    <div class="engineer-tile-grid">
+      {% for slug in s.engineer_slugs %}
+        {% set e = engineers_by_slug[slug] %}
+        <button class="engineer-tile" data-slug="{{ e.slug }}">
+          <span class="tile-name">{{ e.name }}</span>
+          <span class="tile-chip">{{ e.chip }}</span>
+        </button>
+      {% endfor %}
+    </div>
+    <div class="engineer-card-slot"><!-- engineer cards injected here on click --></div>
+  </div>
+</section>

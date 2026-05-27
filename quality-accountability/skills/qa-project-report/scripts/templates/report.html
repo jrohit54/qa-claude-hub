@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Quality Report — {{ repo }}</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; color: #333; padding: 40px; }
+  .container { max-width: 1400px; margin: 0 auto; }
+  h1 { font-size: 28px; margin-bottom: 8px; }
+  .subtitle { color: #666; margin-bottom: 32px; font-size: 14px; }
+  .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .card .label { font-size: 12px; text-transform: uppercase; color: #888; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .card .value { font-size: 28px; font-weight: 700; }
+  .card .detail { font-size: 12px; color: #999; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 16px; }
+  th { background: #2d3748; color: white; padding: 12px 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; text-align: left; position: sticky; top: 0; z-index: 1; cursor: pointer; user-select: none; }
+  th:hover { background: #4a5568; }
+  th[data-sort="asc"]::after { content: " \25B2"; font-size: 10px; }
+  th[data-sort="desc"]::after { content: " \25BC"; font-size: 10px; }
+  td { padding: 10px; border-bottom: 1px solid #eee; font-size: 13px; }
+  tr:hover { background: #f8f9fa; }
+  .section { margin-top: 32px; }
+  .section h2 { font-size: 20px; margin-bottom: 16px; }
+  .legend { display: flex; gap: 16px; margin-bottom: 16px; font-size: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-color { width: 16px; height: 16px; border-radius: 3px; }
+  .takeaways { background: white; border-radius: 8px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .takeaways h3 { margin-bottom: 12px; }
+  .takeaways ul { padding-left: 20px; }
+  .takeaways li { margin-bottom: 8px; line-height: 1.5; }
+  .methodology { background: white; border-radius: 8px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); font-size: 13px; line-height: 1.6; }
+  .methodology h3 { margin-bottom: 16px; font-size: 20px; }
+  .methodology h4 { margin-top: 20px; margin-bottom: 8px; font-size: 15px; color: #2d3748; }
+  .methodology p { margin-bottom: 8px; }
+  .methodology ul { padding-left: 20px; margin-bottom: 8px; }
+  .methodology li { margin-bottom: 4px; }
+  .methodology code { background: #f0f0f0; padding: 2px 5px; border-radius: 3px; font-size: 12px; }
+  .methodology .score-table { width: auto; margin: 8px 0; }
+  .methodology .score-table td { padding: 6px 12px; }
+  .methodology .score-table th { padding: 6px 12px; font-size: 11px; }
+  .footer { margin-top: 40px; font-size: 11px; color: #999; text-align: center; }
+  .pr-data-wrapper { max-height: 600px; overflow-y: auto; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .pr-data-wrapper table { margin-bottom: 0; }
+  .title-cell { max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .desc-cell { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #666; }
+  .failed-checks { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: #c0392b; }
+  .reason-cell { max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: #555; }
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .badge { display: inline-block; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; margin-right: 2px; }
+  /* Test level badges */
+  .badge-unit { background: #dbeafe; color: #1e40af; }
+  .badge-component { background: #fce7f3; color: #9d174d; }
+  .badge-api { background: #fef3c7; color: #92400e; }
+  .badge-e2e-web { background: #ede9fe; color: #5b21b6; }
+  .badge-e2e-mobile-wdio { background: #d1fae5; color: #065f46; }
+  .badge-e2e-mobile-detox { background: #ccfbf1; color: #134e4a; }
+  .badge-feature { background: #fef9c3; color: #713f12; }
+  .badge-contract { background: #fee2e2; color: #991b1b; }
+  .badge-performance { background: #f3e8ff; color: #6b21a8; }
+  /* Legacy E2E badge (used in some contexts) */
+  .badge-e2e { background: #ede9fe; color: #5b21b6; }
+  /* Status badges */
+  .badge-none { background: #f3f4f6; color: #9ca3af; }
+  .badge-pass { background: #c6efce; color: #166534; }
+  .badge-fail { background: #ffc7ce; color: #991b1b; }
+  .badge-unknown { background: #e5e7eb; color: #6b7280; font-style: italic; }
+  /* PR type badges */
+  .badge-code { background: #e0f2fe; color: #075985; }
+  .badge-config { background: #fef9c3; color: #854d0e; }
+  .badge-docs { background: #f0fdf4; color: #166534; }
+  .badge-ci { background: #fae8ff; color: #86198f; }
+  .badge-mixed { background: #f3e8ff; color: #6b21a8; }
+  .badge-na { background: #f3f4f6; color: #6b7280; font-style: italic; }
+  .filter-bar { display: flex; gap: 12px; margin-bottom: 12px; align-items: center; flex-wrap: wrap; }
+  .filter-bar input { padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; width: 250px; }
+  .filter-bar select { padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; }
+  .filter-bar label { font-size: 12px; color: #666; }
+  .color-thresholds { margin: 8px 0; }
+  .color-thresholds td { padding: 4px 10px; font-size: 12px; }
+  /* Engineer detail modal */
+  .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; }
+  .modal-content { position: fixed; top: 5%; left: 5%; width: 90%; height: 90%; background: white; border-radius: 12px; overflow-y: auto; padding: 32px; z-index: 1001; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+  .modal-close { position: absolute; top: 16px; right: 24px; font-size: 28px; cursor: pointer; color: #666; background: none; border: none; }
+  .modal-close:hover { color: #333; }
+  .engineer-header { display: flex; gap: 32px; margin-bottom: 24px; flex-wrap: wrap; }
+  .engineer-header .info { flex: 1; }
+  .engineer-header h2 { margin-bottom: 4px; }
+  .engineer-header .meta { font-size: 13px; color: #666; }
+  .engineer-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .chart-card { background: #f8f9fa; border-radius: 8px; padding: 16px; text-align: center; }
+  .chart-card .chart-label { font-size: 11px; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+  .chart-card .chart-value { font-size: 32px; font-weight: 700; }
+  .chart-card .chart-bar { height: 8px; background: #e5e7eb; border-radius: 4px; margin-top: 8px; overflow: hidden; }
+  .chart-card .chart-fill { height: 100%; border-radius: 4px; }
+  .engineer-prs { margin-top: 16px; }
+  .engineer-prs table { font-size: 12px; }
+  .engineer-prs th { font-size: 11px; padding: 8px 6px; }
+  .engineer-prs td { padding: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Project Quality Report</h1>
+  <p class="subtitle">{{ repo }} &middot; {{ start_date }} to {{ end_date }} &middot; {{ total_classified }} PRs analyzed ({{ total_excluded }} excluded: {{ excluded_bots }} bots, {{ excluded_stg_prd }} env promotion){% if scoring_method == "llm" %} &middot; <strong>LLM-scored descriptions</strong>{% endif %}</p>
+
+  <div class="summary-cards">
+    <div class="card">
+      <div class="label">Engineers</div>
+      <div class="value">{{ num_engineers }}</div>
+    </div>
+    <div class="card">
+      <div class="label">Merged PRs</div>
+      <div class="value">{{ sum_prs }}</div>
+      <div class="detail">{{ sum_code_prs }} code, {{ sum_non_code_prs }} non-code</div>
+    </div>
+    <div class="card">
+      <div class="label">% of Code PRs Including Test File Changes</div>
+      <div class="value">{{ pct_tests_all }}%</div>
+      <div class="detail">{{ sum_tests }} of {{ sum_code_prs }} code PRs</div>
+    </div>
+    <div class="card">
+      <div class="label">Test Level Distribution</div>
+      <div class="value" style="font-size:14px;">
+        {% for level in all_test_levels %}{% if test_level_sums[level] > 0 %}<span class="badge {{ test_level_badge_class[level] }}" style="font-size:11px;">{{ test_level_display[level] }}: {{ test_level_sums[level] }}</span> {% endif %}{% endfor %}
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">% of PRs Merged with Failing CI</div>
+      <div class="value">{{ pct_failing_all }}%</div>
+      <div class="detail">{{ sum_failing }} of {{ sum_prs }} PRs{% if sum_unknown_ci > 0 %} ({{ sum_unknown_ci }} unknown){% endif %}</div>
+    </div>
+    <div class="card">
+      <div class="label">PR Description Quality Score (Avg)</div>
+      <div class="value">{{ avg_desc_all }}/5</div>
+      <div class="detail">{% if scoring_method == "llm" %}LLM-scored{% else %}Rules-based{% endif %}</div>
+    </div>
+    <div class="card">
+      <div class="label">CI/Workflow Changes</div>
+      <div class="value">{{ sum_ci_changes }}</div>
+      <div class="detail">PRs touching CI files (GHA + Jenkins)</div>
+    </div>
+  </div>
+
+{% if repo_stats and repo_stats|length > 1 %}
+  <div class="section">
+    <h2>Repository Comparison</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Repository</th>
+          <th>PRs</th>
+          <th>Code PRs</th>
+          <th>Engineers</th>
+          <th>Test Inclusion</th>
+          <th>CI Failing</th>
+          <th>PR Desc Score</th>
+          <th>Test Levels</th>
+        </tr>
+      </thead>
+      <tbody>
+{% for r in repo_stats %}
+        <tr>
+          <td><strong>{{ r.short_name }}</strong><br><span style="font-size:10px;color:#888">{{ r.repo }}</span></td>
+          <td>{{ r.total_prs }}</td>
+          <td>{{ r.code_prs }}</td>
+          <td>{{ r.unique_authors }}</td>
+          <td style="background:{{ color_test(r.pct_with_tests) }}">{{ r.pct_with_tests }}%</td>
+          <td style="background:{{ color_ci(r.pct_failing_ci) }}">{{ r.pct_failing_ci }}%{% if r.unknown_ci > 0 %} <span style="font-size:10px;color:#888">({{ r.unknown_ci }} unknown)</span>{% endif %}</td>
+          <td style="background:{{ color_desc(r.avg_desc_score) }}">{{ r.avg_desc_score }}/5</td>
+          <td>
+            {% for level in r.discovered_levels %}<span class="badge {{ test_level_badge_class[level] }}" style="font-size:9px">{{ test_level_display.get(level, level) }}</span> {% endfor %}
+          </td>
+        </tr>
+{% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+
+  <div class="section">
+    <h2>Per-Engineer Breakdown</h2>
+    <div class="filter-bar">
+      <label>Filter by:</label>
+      <select id="tribeFilter" onchange="filterEngineerTable()">
+        <option value="">All Tribes</option>
+        {% for tribe in all_tribes %}<option value="{{ tribe }}">{{ tribe }}</option>{% endfor %}
+      </select>
+      <select id="teamFilter" onchange="filterEngineerTable()">
+        <option value="">All Squads</option>
+        {% for team in all_teams %}<option value="{{ team }}">{{ team }}</option>{% endfor %}
+      </select>
+      <select id="repoFilter" onchange="filterEngineerTable()">
+        <option value="">All Repositories</option>
+        {% for r in all_repos %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+      </select>
+      <input type="text" id="engineerSearch" placeholder="Search engineer..." oninput="filterEngineerTable()">
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-color" style="background:#c6efce"></div> Good</div>
+      <div class="legend-item"><div class="legend-color" style="background:#ffeb9c"></div> Average</div>
+      <div class="legend-item"><div class="legend-color" style="background:#ffc7ce"></div> Needs Improvement</div>
+    </div>
+    <table id="engineerTable">
+      <thead>
+        <tr>
+          <th>Engineer</th>
+          <th>Name</th>
+          <th>Tribe</th>
+          <th>Squad</th>
+          <th>Total PRs</th>
+          <th>Code PRs</th>
+          <th>With Tests</th>
+{% for level in all_test_levels %}
+          <th>{{ test_level_display[level] }}</th>
+{% endfor %}
+          <th>CI Changes</th>
+          <th>Failing CI</th>
+          <th>PR Desc Score</th>
+        </tr>
+      </thead>
+      <tbody>
+{% for r in engineer_rows %}
+        <tr data-tribe="{{ r.tribe }}" data-team="{{ r.team }}" data-repos="{{ r.repos | join(',') if r.repos else '' }}">
+          <td><a href="#" onclick="showEngineerDetail('{{ r.engineer }}'); return false;"><strong>{{ r.engineer }}</strong></a></td>
+          <td>{{ r.display_name or '-' }}</td>
+          <td>{{ r.tribe or '-' }}</td>
+          <td>{{ r.team or '-' }}</td>
+          <td>{{ r.total_prs }}</td>
+          <td>{{ r.code_prs }}</td>
+          <td style="background:{{ color_test(r.pct_with_tests) }}">{{ r.prs_with_tests }} ({{ r.pct_with_tests }}%)</td>
+{% for level in all_test_levels %}
+          <td>{{ r['prs_with_' + level] or 0 }}</td>
+{% endfor %}
+          <td>{{ r.prs_with_ci_changes }}</td>
+          <td style="background:{{ color_ci(r.pct_failing_ci) }}">{{ r.prs_merged_failing_ci }} ({{ r.pct_failing_ci }}%)</td>
+          <td style="background:{{ color_desc(r.avg_description_score) }}">{{ r.avg_description_score }}</td>
+        </tr>
+{% endfor %}
+        <tr style="font-weight:bold; background:#f0f0f0;">
+          <td>TOTAL / AVG</td>
+          <td></td><td></td><td></td>
+          <td>{{ sum_prs }}</td>
+          <td>{{ sum_code_prs }}</td>
+          <td>{{ sum_tests }} ({{ pct_tests_all }}%)</td>
+{% for level in all_test_levels %}
+          <td>{{ test_level_sums[level] or 0 }}</td>
+{% endfor %}
+          <td>{{ sum_ci_changes }}</td>
+          <td>{{ sum_failing }} ({{ pct_failing_all }}%)</td>
+          <td>{{ avg_desc_all }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Most Frequent Failing CI Checks</h2>
+    <p style="font-size:13px;color:#666;margin-bottom:12px;">Based on check-runs on the PR's HEAD commit at merge time</p>
+    <table>
+      <thead><tr><th>Check Name</th><th>Failures</th><th>% of Failing PRs</th></tr></thead>
+      <tbody>
+{% for check_name, count, check_pct in top_failing_checks %}
+        <tr><td>{{ check_name }}</td><td>{{ count }}</td><td>{{ check_pct }}%</td></tr>
+{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="takeaways">
+      <h3>Key Takeaways</h3>
+      <ul>
+        <li><strong>% of Code PRs Including Test File Changes:</strong> {{ pct_tests_all }}% of code PRs include test file changes. Non-code PRs (config, docs, CI-only) are excluded from this metric since they don't require test changes.</li>
+        <li><strong>Test Level Distribution:</strong> {% for level in all_test_levels %}{% if test_level_sums[level] > 0 %}{{ test_level_display[level] }} ({{ test_level_sums[level] }} PRs){% if not loop.last %}, {% endif %}{% endif %}{% endfor %}.</li>
+        <li><strong>% of PRs Merged with Failing CI:</strong> {{ pct_failing_all }}% of PRs were merged with failing CI checks. The Accountability Model states that a red pipeline is a blocker and must not be ignored.{% if sum_unknown_ci > 0 %} {{ sum_unknown_ci }} PRs had unknown CI status (check-run data unavailable at fetch time).{% endif %}</li>
+        <li><strong>PR Description Quality Score:</strong> Average score of {{ avg_desc_all }}/5{% if scoring_method == "llm" %} (LLM-scored){% endif %}. The PR Standards require clear descriptions explaining changes and steps to validate Acceptance Criteria.</li>
+        <li><strong>Non-Code PRs:</strong> {{ sum_non_code_prs }} PRs ({{ pct_non_code }}%) were config/docs/CI-only changes, excluded from the "% of Code PRs Including Test File Changes" metric.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>PR-Level Data</h2>
+    <div class="filter-bar">
+      <input type="text" id="prSearch" placeholder="Filter by author, title, or PR #..." onkeyup="filterPRTable()">
+      <select id="prFilterCI" onchange="filterPRTable()">
+        <option value="">All CI Status</option>
+        <option value="fail">Failing CI only</option>
+        <option value="pass">Passing CI only</option>
+        <option value="unknown">Unknown CI only</option>
+      </select>
+      <select id="prFilterTests" onchange="filterPRTable()">
+        <option value="">All Test Status</option>
+        <option value="has">With tests</option>
+        <option value="none">Without tests</option>
+      </select>
+      <select id="prFilterType" onchange="filterPRTable()">
+        <option value="">All PR Types</option>
+        <option value="code">Code only</option>
+        <option value="non-code">Non-code only</option>
+      </select>
+{% if all_repos|length > 1 %}
+      <select id="prFilterRepo" onchange="filterPRTable()">
+        <option value="">All Repos</option>
+        {% for r in all_repos %}<option value="{{ r }}">{{ r.split('/')[-1] }}</option>{% endfor %}
+      </select>
+{% endif %}
+      <label><span id="prCount">{{ total_classified }}</span> PRs shown</label>
+    </div>
+    <div class="pr-data-wrapper">
+      <table id="prTable">
+        <thead>
+          <tr>
+            <th>PR</th>
+{% if all_repos|length > 1 %}
+            <th>Repo</th>
+{% endif %}
+            <th>Author</th>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Tests</th>
+            <th>CI</th>
+            <th>Failed Checks</th>
+            <th style="width:60px">Score</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+{% for pr in pr_details %}
+          <tr data-type="{{ pr.pr_type }}" data-repo="{{ pr.repo }}">
+            <td><a href="{{ pr.github_url }}/{{ pr.repo }}/pull/{{ pr.pr_num }}" target="_blank">#{{ pr.pr_num }}</a></td>
+{% if all_repos|length > 1 %}
+            <td style="font-size:11px">{{ pr.repo.split('/')[-1] }}</td>
+{% endif %}
+            <td>{{ pr.author }}</td>
+            <td class="title-cell" title="{{ pr.title | e }}">{{ pr.title | e }}</td>
+            <td>{{ pr.type_badge }}</td>
+            <td>{{ pr.test_badges }}</td>
+            <td>{{ pr.ci_badge }}</td>
+            <td class="failed-checks" title="{{ pr.failed_checks_str | e }}">{{ pr.failed_checks_str | e }}</td>
+            <td style="background:{{ color_desc(pr.score) }}">{{ pr.score }}</td>
+            <td class="reason-cell" title="{{ pr.score_reason | e }}">{{ pr.score_reason | e }}</td>
+          </tr>
+{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="methodology">
+      <h3>Methodology</h3>
+
+      <h4>1. Data Source &amp; Scope</h4>
+      <p>This report analyzes all merged Pull Requests in <code>{{ repo }}</code> between <strong>{{ start_date }}</strong> and <strong>{{ end_date }}</strong>, fetched via the GitHub API (read-only). The tool is repo-agnostic and works with any GitHub or GitHub Enterprise repository.</p>
+      <p><strong>Exclusions:</strong></p>
+      <ul>
+        <li><strong>Bot accounts:</strong> PRs authored by <code>dependabot</code>, <code>renovate</code>, <code>github-actions</code>, or accounts ending in <code>[bot]</code></li>
+        <li><strong>Environment promotions:</strong> PRs detected by title pattern (<code>STG -> PRD</code>), branch pattern (<code>staging &rarr; production</code>), or body content. These are automated deployment promotions, not engineer-authored work. ({{ excluded_stg_prd }} excluded)</li>
+      </ul>
+
+      <h4>2. PR Type Classification</h4>
+      <p>Each PR is classified based on its changed files:</p>
+      <table class="score-table">
+        <thead><tr><th>Type</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-code">Code</span></td><td>At least one source code file changed (.ts, .tsx, .py, .js, .java, .rb, .go, .groovy, etc.)</td></tr>
+          <tr><td><span class="badge badge-config">Config</span></td><td>Only configuration files (package.json, tsconfig, Dockerfile, etc.)</td></tr>
+          <tr><td><span class="badge badge-docs">Docs</span></td><td>Only documentation files (.md, .txt, .rst)</td></tr>
+          <tr><td><span class="badge badge-mixed">Mixed</span></td><td>Non-code files from multiple categories (e.g., config + docs, CI + docs)</td></tr>
+          <tr><td><span class="badge badge-ci">CI</span></td><td>Only CI workflow files (.github/workflows/, Jenkinsfile, *.groovy)</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Impact:</strong> The test inclusion metric (% with tests) is calculated <strong>only on code PRs</strong>. Non-code PRs are not penalized for missing tests.</p>
+
+      <h4>3. % of Code PRs Including Test File Changes</h4>
+      <p>For each code PR, the list of changed files is classified by test level using pattern-based detection:</p>
+      <table class="score-table">
+        <thead><tr><th>Test Level</th><th>Detection Pattern</th></tr></thead>
+        <tbody>
+{% for level in all_test_levels %}
+          <tr><td><span class="badge {{ test_level_badge_class[level] }}">{{ test_level_display[level] }}</span></td><td>{{ test_level_patterns_desc[level] }}</td></tr>
+{% endfor %}
+        </tbody>
+      </table>
+      <p>Only test levels discovered in this repository are shown. Classification is pattern-based. A single PR can match multiple test levels.</p>
+
+      <h4>4. CI File Detection</h4>
+      <p>CI/workflow file changes are detected for both GitHub Actions and Jenkins:</p>
+      <ul>
+        <li><strong>GitHub Actions:</strong> <code>.github/workflows/*</code></li>
+        <li><strong>Jenkins:</strong> <code>Jenkinsfile</code>, <code>.jenkins/*</code>, <code>*.groovy</code></li>
+      </ul>
+
+      <h4>5. % of PRs Merged with Failing CI</h4>
+      <p>CI status is determined by querying <strong>check-runs on the PR's HEAD commit</strong> via the GitHub API.</p>
+      <ul>
+        <li><strong>Failing:</strong> At least one completed check-run with conclusion <code>failure</code>, <code>timed_out</code>, or <code>action_required</code></li>
+        <li><strong>Passing:</strong> All completed check-runs have conclusion <code>success</code>, <code>skipped</code>, or <code>neutral</code></li>
+        <li><strong>Unknown:</strong> Check-run data was not available at fetch time (e.g., PENDING status on merged PRs). These are <em>not</em> counted as failures.</li>
+      </ul>
+
+      <h4>6. PR Description Quality Score (1-5)</h4>
+      {% if scoring_method == "llm" %}
+      <p><strong>Scoring method: LLM (Claude)</strong></p>
+      <p>Each PR description was evaluated by Claude using the rubric from the Engineering Quality Accountability Model. Claude reads the full PR description and applies nuanced judgment:</p>
+      {% else %}
+      <p><strong>Scoring method: Rules-based</strong></p>
+      <p>Each PR description is scored by detecting quality signals in the human-written content:</p>
+      {% endif %}
+      <table class="score-table">
+        <thead><tr><th>Score</th><th>Criteria</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td>Empty or meaningless (no useful context)</td></tr>
+          <tr><td><strong>2</strong></td><td>Minimal (auto-generated only, or brief with no quality signals)</td></tr>
+          <tr><td><strong>3</strong></td><td>Adequate (explains what changed, has structure)</td></tr>
+          <tr><td><strong>4</strong></td><td>Good (clear explanation + testing/validation evidence)</td></tr>
+          <tr><td><strong>5</strong></td><td>Excellent (thorough explanation + AC validation + testing + visual evidence)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="footer">Generated by qa-project-report (Quality Accountability Framework) &middot; QA Tribe &middot; Data source: GitHub API (read-only)</p>
+</div>
+
+<!-- Engineer Detail Modal -->
+<div class="modal-overlay" id="engineerModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="engineerDetailContent"></div>
+  </div>
+</div>
+
+<script>
+// Engineer and PR data for detail views
+const ENGINEER_DATA = {{ engineer_rows | tojson }};
+const PR_DATA = {{ pr_details | tojson }};
+
+function showEngineerDetail(username) {
+  const eng = ENGINEER_DATA.find(e => e.engineer === username);
+  if (!eng) return;
+  const prs = PR_DATA.filter(p => p.author === username);
+
+  const name = eng.display_name || username;
+  const tribe = eng.tribe || 'Unknown';
+  const team = eng.team || 'Unknown';
+  const testPct = eng.code_prs > 0 ? Math.round((eng.prs_with_tests / eng.code_prs) * 100) : 0;
+  const ciFailPct = eng.total_prs > 0 ? Math.round((eng.prs_merged_failing_ci / eng.total_prs) * 100) : 0;
+  const descScore = eng.avg_description_score;
+
+  const testColor = testPct >= 50 ? '#22c55e' : testPct >= 25 ? '#eab308' : '#ef4444';
+  const ciColor = ciFailPct <= 5 ? '#22c55e' : ciFailPct <= 15 ? '#eab308' : '#ef4444';
+  const descColor = descScore >= 3.0 ? '#22c55e' : descScore >= 2.0 ? '#eab308' : '#ef4444';
+
+  // Build test level breakdown string (dynamic from active test levels)
+  const TEST_LEVEL_MAP = { {% for level in all_test_levels %}'{{ level }}': '{{ test_level_display[level] }}'{% if not loop.last %}, {% endif %}{% endfor %} };
+  const levels = Object.entries(TEST_LEVEL_MAP)
+    .map(([key, label]) => [label, eng['prs_with_' + key] || 0])
+    .filter(([_, v]) => v > 0)
+    .map(([k, v]) => k + ': ' + v)
+    .join(' | ');
+
+  let prRows = prs.map(p => {
+    const repo = p.repo || '';
+    const link = (p.github_url || '{{ github_base_url }}') + '/' + (p.repo || '') + '/pull/' + p.pr_num;
+    return '<tr>' +
+      '<td><a href="' + link + '" target="_blank">#' + p.pr_num + '</a></td>' +
+      '<td class="title-cell" title="' + (p.title||'').replace(/"/g,'&quot;') + '">' + (p.title||'') + '</td>' +
+      '<td>' + p.type_badge + '</td>' +
+      '<td>' + (p.test_badges || '<span class="badge badge-none">-</span>') + '</td>' +
+      '<td>' + p.ci_badge + '</td>' +
+      '<td style="background:' + (p.score >= 3.0 ? '#c6efce' : p.score >= 2.0 ? '#ffeb9c' : '#ffc7ce') + '">' + (p.score || '-') + '</td>' +
+      '<td class="reason-cell" title="' + (p.score_reason||'').replace(/"/g,'&quot;') + '">' + (p.score_reason||'') + '</td>' +
+    '</tr>';
+  }).join('');
+
+  document.getElementById('engineerDetailContent').innerHTML = `
+    <div class="engineer-header">
+      <div class="info">
+        <h2>${name}</h2>
+        <div class="meta">${username} &middot; ${tribe} &middot; ${team}</div>
+      </div>
+    </div>
+    <div class="engineer-charts">
+      <div class="chart-card">
+        <div class="chart-label">Total PRs</div>
+        <div class="chart-value">${eng.total_prs}</div>
+        <div style="font-size:11px;color:#888">${eng.code_prs} code, ${eng.non_code_prs} non-code</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-label">Code PRs with Tests</div>
+        <div class="chart-value" style="color:${testColor}">${testPct}%</div>
+        <div class="chart-bar"><div class="chart-fill" style="width:${testPct}%;background:${testColor}"></div></div>
+        <div style="font-size:11px;color:#888;margin-top:4px">${levels || 'None'}</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-label">PRs Merged with Failing CI</div>
+        <div class="chart-value" style="color:${ciColor}">${ciFailPct}%</div>
+        <div class="chart-bar"><div class="chart-fill" style="width:${ciFailPct}%;background:${ciColor}"></div></div>
+        <div style="font-size:11px;color:#888;margin-top:4px">${eng.prs_merged_failing_ci} of ${eng.total_prs}${eng.prs_unknown_ci ? ' (' + eng.prs_unknown_ci + ' unknown)' : ''}</div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-label">Avg PR Description Score</div>
+        <div class="chart-value" style="color:${descColor}">${descScore}/5</div>
+        <div class="chart-bar"><div class="chart-fill" style="width:${descScore*20}%;background:${descColor}"></div></div>
+      </div>
+    </div>
+    <div class="engineer-prs">
+      <h3>Pull Requests (${prs.length})</h3>
+      <table>
+        <thead><tr><th>PR</th><th>Title</th><th>Type</th><th>Tests</th><th>CI</th><th style="width:60px">Score</th><th>Reason</th></tr></thead>
+        <tbody>${prRows}</tbody>
+      </table>
+    </div>
+  `;
+  document.getElementById('engineerModal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('engineerModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+function filterEngineerTable() {
+  const tribe = document.getElementById('tribeFilter').value;
+  const team = document.getElementById('teamFilter').value;
+  const repoEl = document.getElementById('repoFilter');
+  const repo = repoEl ? repoEl.value : '';
+  const search = document.getElementById('engineerSearch').value.toLowerCase();
+  const rows = document.querySelectorAll('#engineerTable tbody tr:not([style*="font-weight"])');
+  rows.forEach(row => {
+    const rTribe = row.getAttribute('data-tribe') || '';
+    const rTeam = row.getAttribute('data-team') || '';
+    const rRepos = row.getAttribute('data-repos') || '';
+    const text = row.textContent.toLowerCase();
+    let show = true;
+    if (tribe && rTribe !== tribe) show = false;
+    if (team && rTeam !== team) show = false;
+    if (repo && !rRepos.includes(repo)) show = false;
+    if (search && !text.includes(search)) show = false;
+    row.style.display = show ? '' : 'none';
+  });
+}
+function filterPRTable() {
+  const search = document.getElementById('prSearch').value.toLowerCase();
+  const ciFilter = document.getElementById('prFilterCI').value;
+  const testFilter = document.getElementById('prFilterTests').value;
+  const typeFilter = document.getElementById('prFilterType').value;
+  const repoFilterEl = document.getElementById('prFilterRepo');
+  const repoFilter = repoFilterEl ? repoFilterEl.value : '';
+  const rows = document.querySelectorAll('#prTable tbody tr');
+  let shown = 0;
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    const hasFail = row.querySelector('.badge-fail') !== null;
+    const hasUnknown = row.querySelector('.badge-unknown') !== null;
+    const hasTests = row.querySelector('.badge-unit, .badge-component, .badge-api, .badge-e2e-web, .badge-e2e-mobile-wdio, .badge-e2e-mobile-detox, .badge-feature, .badge-contract, .badge-performance') !== null || row.querySelector('[class*="badge-"]:not(.badge-none):not(.badge-na):not(.badge-pass):not(.badge-fail):not(.badge-unknown):not(.badge-code):not(.badge-config):not(.badge-docs):not(.badge-ci):not(.badge-mixed)') !== null;
+    const prType = row.getAttribute('data-type');
+    let show = true;
+    if (search && !text.includes(search)) show = false;
+    if (ciFilter === 'fail' && !hasFail) show = false;
+    if (ciFilter === 'pass' && (hasFail || hasUnknown)) show = false;
+    if (ciFilter === 'unknown' && !hasUnknown) show = false;
+    if (testFilter === 'has' && !hasTests) show = false;
+    if (testFilter === 'none' && hasTests) show = false;
+    if (typeFilter === 'code' && prType !== 'code') show = false;
+    if (typeFilter === 'non-code' && prType === 'code') show = false;
+    if (repoFilter && (row.getAttribute('data-repo') || '') !== repoFilter) show = false;
+    row.style.display = show ? '' : 'none';
+    if (show) shown++;
+  });
+  document.getElementById('prCount').textContent = shown;
+}
+
+// Column sorting
+function sortTable(tableId, colIndex, type) {
+  const table = document.getElementById(tableId);
+  const tbody = table.querySelector('tbody');
+  const rows = Array.from(tbody.querySelectorAll('tr:not([style*="font-weight"])'));
+  const th = table.querySelectorAll('th')[colIndex];
+  const asc = th.getAttribute('data-sort') !== 'asc';
+
+  // Reset all headers
+  table.querySelectorAll('th').forEach(h => { h.removeAttribute('data-sort'); h.style.cursor = 'pointer'; });
+  th.setAttribute('data-sort', asc ? 'asc' : 'desc');
+  th.style.cursor = 'pointer';
+
+  rows.sort((a, b) => {
+    let aVal = a.cells[colIndex]?.textContent?.trim() || '';
+    let bVal = b.cells[colIndex]?.textContent?.trim() || '';
+    if (type === 'num') {
+      aVal = parseFloat(aVal.replace(/[^0-9.\-]/g, '')) || 0;
+      bVal = parseFloat(bVal.replace(/[^0-9.\-]/g, '')) || 0;
+    } else {
+      aVal = aVal.toLowerCase(); bVal = bVal.toLowerCase();
+    }
+    if (aVal < bVal) return asc ? -1 : 1;
+    if (aVal > bVal) return asc ? 1 : -1;
+    return 0;
+  });
+
+  // Re-append total row at end if it exists
+  const totalRow = tbody.querySelector('tr[style*="font-weight"]');
+  rows.forEach(r => tbody.appendChild(r));
+  if (totalRow) tbody.appendChild(totalRow);
+}
+
+// Attach sorting to engineer table headers
+document.querySelectorAll('#engineerTable th').forEach((th, i) => {
+  const numCols = [4,5,6,7,8,9,10,11,12,13,14,15,16]; // Total PRs through PR Desc Score
+  th.style.cursor = 'pointer';
+  th.title = 'Click to sort';
+  th.onclick = () => sortTable('engineerTable', i, numCols.includes(i) ? 'num' : 'str');
+});
+
+// Attach sorting to PR table headers
+document.querySelectorAll('#prTable th').forEach((th, i) => {
+  const numCols = [0, 7]; // PR number, Score
+  th.style.cursor = 'pointer';
+  th.title = 'Click to sort';
+  th.onclick = () => sortTable('prTable', i, numCols.includes(i) ? 'num' : 'str');
+});
+</script>
+</body>
+</html>

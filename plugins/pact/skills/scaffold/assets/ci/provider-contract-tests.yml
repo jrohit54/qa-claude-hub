@@ -1,0 +1,213 @@
+# Contract tests — Provider side
+# ─────────────────────────────────────────────────────────────────────────────
+# Reusable workflow for provider contract verification.
+# Called from ci.yml on push and pull_request.
+# Also triggered by a Pact Broker webhook when a consumer publishes a new pact.
+#
+# WHAT THIS DOES (in order):
+#   1. Fetches consumer pacts from the Pact Broker (or verifies a specific PACT_URL)
+#   2. Starts the provider application and runs verification against each pact
+#   3. Publishes verification results back to the broker
+#      (consumers need these results to run can-i-deploy before their own deployment)
+#
+# USAGE — add to your ci.yml:
+# ─────────────────────────────────────────────────────────────────────────────
+# jobs:
+#   contract_tests:
+#     uses: ./.github/workflows/contract_tests.yml
+#     secrets: inherit
+#     with:
+#       PROVIDER_VERSION: ${{ github.sha }}
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# REQUIRED REPOSITORY SECRETS (Settings > Secrets > Actions)
+# ─────────────────────────────────────────────────────────────────────────────
+# PACT_BROKER_USERNAME   Write credential — get from 1Password (B2B/Backend QA Squad vault)
+# PACT_BROKER_PASSWORD   Write credential — same vault
+#
+# REQUIRED REPOSITORY SETTING (for fork PRs — same as consumer side)
+# Settings > Actions > General > Fork pull request workflows:
+#   Enable "Send secrets and variables to workflows from fork pull requests"
+# ─────────────────────────────────────────────────────────────────────────────
+# WEBHOOK INTEGRATION
+# ─────────────────────────────────────────────────────────────────────────────
+# The Pact Broker triggers this workflow automatically whenever a consumer
+# publishes a new or updated pact. This works via GitHub's workflow_dispatch API.
+#
+# How it works:
+#   1. Consumer publishes pact to broker
+#   2. Broker fires a webhook to: POST /repos/{owner}/{repo}/actions/workflows/contract_tests.yml/dispatches
+#   3. Webhook payload passes PACT_URL (targeted pact) and PROVIDER_VERSION (provider SHA)
+#   4. This workflow runs, verifies only that pact, publishes the result
+#   5. Consumer can-i-deploy now has a verification result
+#
+# To register the webhook after your first deployment, run:
+#   /pact:pact → then ask "register webhook for provider {SERVICE_NAME}"
+# The QA team or /pact:pact can configure this for you.
+#
+# When PACT_URL is set, only that specific pact is verified (targeted, fast feedback).
+# When not set (regular push/PR), all pacts matching consumerVersionSelectors are verified.
+# ─────────────────────────────────────────────────────────────────────────────
+# RUNNER AND IMAGE NOTES
+# ─────────────────────────────────────────────────────────────────────────────
+# Groupon self-hosted runners are required — 'ubuntu-latest' will NOT work.
+# Available labels: groupon-runner-sets-s, groupon-runner-sets-l, groupon-runner-sets-xl,
+#                   groupon-runner-sets-xl-dind (has Docker-in-Docker support)
+#
+# Do NOT use actions/setup-java, actions/setup-node, or ruby/setup-ruby.
+# Use a Groupon internal Docker image from docker.groupondev.com instead.
+# Use the SAME image your service already uses in its main CI pipeline —
+# this ensures the provider under test behaves identically to production.
+#
+# If you get unexpected runner or Docker image errors, run:
+#   /pact:pact → then ask "how do I find the correct runner and Docker image for my service?"
+# ─────────────────────────────────────────────────────────────────────────────
+
+name: Contract Tests (Provider)
+
+on:
+  workflow_call:
+    inputs:
+      PROVIDER_VERSION:
+        description: 'Provider commit SHA to verify. Defaults to the commit that triggered ci.yml.'
+        type: string
+        required: false
+        default: ${{ github.sha }}
+      PACT_URL:
+        description: 'Immutable pact URL from the Pact Broker webhook (format: http://pact-broker.groupondev.com/pacts/provider/{provider}/consumer/{consumer}/pact-version/{sha}). Leave empty to verify all pacts.'
+        type: string
+        required: false
+        default: ''
+  workflow_dispatch:
+    # workflow_dispatch enables the Pact Broker webhook to trigger this workflow
+    # by calling the GitHub API: POST /repos/{owner}/{repo}/actions/workflows/{id}/dispatches
+    # The broker passes PACT_URL (the changed pact) and PROVIDER_VERSION (current provider SHA).
+    inputs:
+      PROVIDER_VERSION:
+        description: 'Provider commit SHA to verify. Defaults to the HEAD of the ref used to dispatch this run (master/main when triggered by the Pact Broker webhook).'
+        type: string
+        required: false
+        default: ''
+      PACT_URL:
+        description: 'Immutable pact URL from the Pact Broker webhook (format: http://pact-broker.groupondev.com/pacts/provider/{provider}/consumer/{consumer}/pact-version/{sha}). Leave empty to verify all pacts.'
+        type: string
+        required: false
+        default: ''
+  push:
+    branches: [master, main]
+  pull_request:
+
+env:
+  PACT_BROKER_BASE_URL: http://pact-broker.groupondev.com
+  PACT_BROKER_USERNAME: ${{ secrets.PACT_BROKER_USERNAME }}
+  PACT_BROKER_PASSWORD: ${{ secrets.PACT_BROKER_PASSWORD }}
+  # Use provided PROVIDER_VERSION or fall back to the SHA triggering this run.
+  # Full SHA resolution: fetch-depth: 0 ensures checkout gives a full SHA even from short inputs.
+  PROVIDER_VERSION: ${{ inputs.PROVIDER_VERSION || github.sha }}
+  PACT_URL: ${{ inputs.PACT_URL || '' }}
+
+jobs:
+  contract_tests:
+    name: Verify consumer pacts
+    runs-on: groupon-runner-sets-s
+    # TODO: uncomment the 'container:' block for your stack.
+    # IMPORTANT: use the SAME image your service already uses in its main CI pipeline.
+    # Look for 'image:' or 'container:' in your existing .github/workflows/*.yml files.
+    #
+    # Java/Maven (Java 21 with Maven, Groupon Artifactory settings pre-configured):
+    # container:
+    #   image: docker.groupondev.com/jtier/dev-java21-maven:3
+    #
+    # Node.js (verify the exact image tag used by your team):
+    # container:
+    #   image: docker.groupondev.com/node:20
+    #
+    # Ruby (check with the QA team or your existing workflows for the right image):
+    # container:
+    #   image: docker.groupondev.com/ruby:3.3
+    #
+    # For services with sidecar dependencies (databases, caches), use Docker Compose:
+    #   runs-on: groupon-runner-sets-xl-dind
+    #   steps:
+    #     - run: docker compose run --rm contract-tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # required to resolve full SHAs from workflow_dispatch inputs
+
+      # TODO: add your language-specific verification run step here.
+      # The verification test reads PACT_BROKER_USERNAME, PACT_BROKER_PASSWORD,
+      # PROVIDER_VERSION (as GIT_COMMIT), GIT_BRANCH, and optionally PACT_URL.
+      #
+      # Java/Maven:
+      #   - name: Run provider verification
+      #     env:
+      #       GIT_COMMIT: ${{ env.PROVIDER_VERSION }}
+      #       GIT_BRANCH: ${{ github.ref_name }}
+      #       CI: "true"
+      #     run: mvn verify -Dtest='{PROVIDER_NAME}PactVerificationTest' -pl {MODULE}
+      #
+      # Ruby:
+      #   - name: Install dependencies
+      #     run: bundle install
+      #
+      #   - name: Run provider verification
+      #     env:
+      #       GIT_COMMIT: ${{ env.PROVIDER_VERSION }}
+      #       GIT_BRANCH: ${{ github.ref_name }}
+      #       CI: "true"
+      #     run: bundle exec rake pact:verify
+      #
+      # Node.js / TypeScript:
+      #   - name: Install dependencies
+      #     run: npm ci
+      #
+      #   - name: Run provider verification
+      #     env:
+      #       GIT_COMMIT: ${{ env.PROVIDER_VERSION }}
+      #       GIT_BRANCH: ${{ github.ref_name }}
+      #       PACT_URL: ${{ env.PACT_URL }}
+      #       CI: "true"
+      #     run: npm run test:pact:provider
+
+      # ── Soft gate (transition period only) ─────────────────────────────────
+      # During onboarding, most teams run provider verification as a non-blocking
+      # check while setting up the full Nirvana pipeline. Once can-i-deploy is
+      # enforced end-to-end (Pact Nirvana step 5), remove continue-on-error and
+      # the warning step below.
+      #
+      # To use: add 'id: contract_test_run' and 'continue-on-error: true' to
+      # your verification step above, then uncomment the warning step here.
+      #
+      # WHY always(): GitHub evaluates 'if:' with an implicit success() prerequisite.
+      # Without always(), the warning is silently skipped when the job is in a
+      # non-success state (cancelled run, earlier step failed). always() ensures
+      # the warning fires regardless of job state — exactly when it matters most.
+      #
+      # - name: Warn when contract test fails
+      #   if: always() && ${{ steps.contract_test_run.outcome == 'failure' }}
+      #   run: |
+      #     echo "::warning::Provider contract test failed. Non-blocking during onboarding."
+      #     {
+      #       echo "### Contract Test failed (non-blocking)"
+      #       echo ""
+      #       echo "The provider verification step failed. This job is **non-blocking** while"
+      #       echo "the contract testing pipeline is being set up. Remove \`continue-on-error\`"
+      #       echo "once the can-i-deploy gate is active end-to-end."
+      #       echo ""
+      #       echo "Results: http://pact-broker.groupondev.com"
+      #     } >> "\$GITHUB_STEP_SUMMARY"
+
+      # ── Record deployment ───────────────────────────────────────────────────
+      # IMPORTANT: record-deployment runs AFTER the actual deployment step — not here.
+      # This workflow only handles verification.
+      # Add record-deployment to your deploy workflow using the action below:
+      #
+      # - name: Record deployment
+      #   uses: QA/pact-broker-actions/record-deployment@v1
+      #   with:
+      #     pacticipant: "{SERVICE_NAME}"
+      #     environment: staging-us-central1  # use deploy.config_key from Deploybot payload
+      #     broker-url: http://pact-broker.groupondev.com
+      #     broker-username: ${{ secrets.PACT_BROKER_USERNAME }}
+      #     broker-password: ${{ secrets.PACT_BROKER_PASSWORD }}

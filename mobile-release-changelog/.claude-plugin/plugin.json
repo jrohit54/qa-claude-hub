@@ -1,0 +1,6 @@
+{
+  "name": "mobile-release-changelog",
+  "description": "Query Jira fixVersion and verify code impact via GitHub PRs to produce a structured changelog for QA regression scope",
+  "version": "2.0.0",
+  "author": { "name": "QA Tribe" }
+}

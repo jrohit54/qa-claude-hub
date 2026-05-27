@@ -1,0 +1,46 @@
+name: 'Record Service Deployment to Pact Broker'
+description: 'Records a deployment of a service version to an environment in the Pact Broker'
+
+inputs:
+  pacticipant:
+    description: 'The name of the application (pacticipant) in the Pact Broker'
+    required: true
+  version:
+    description: 'The version being deployed (e.g. git SHA)'
+    required: true
+  environment:
+    description: 'The target environment'
+    required: true
+  pact_broker_base_url:
+    description: 'The base URL of the Pact Broker'
+    required: false
+    default: 'http://pact-broker-staging.groupondev.com'
+  pact_broker_username:
+    description: 'Username for the Pact Broker'
+    required: true
+  pact_broker_password:
+    description: 'Password for the Pact Broker'
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Record deployment in Pact Broker
+      shell: bash
+      env:
+        PACTICIPANT: ${{ inputs.pacticipant }}
+        VERSION: ${{ inputs.version }}
+        ENVIRONMENT: ${{ inputs.environment }}
+        PACT_BROKER_BASE_URL: ${{ inputs.pact_broker_base_url }}
+        PACT_BROKER_USERNAME: ${{ inputs.pact_broker_username }}
+        PACT_BROKER_PASSWORD: ${{ inputs.pact_broker_password }}
+      run: |
+        docker run --rm \
+          -e PACT_BROKER_BASE_URL \
+          -e PACT_BROKER_USERNAME \
+          -e PACT_BROKER_PASSWORD \
+          docker.groupondev.com/pactfoundation/pact-cli:latest \
+          pact-broker record-deployment \
+          --pacticipant "$PACTICIPANT" \
+          --version "$VERSION" \
+          --environment "$ENVIRONMENT"

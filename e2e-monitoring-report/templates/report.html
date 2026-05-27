@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E2E Production Monitoring Report — __RANGE_DAYS__-Day Summary</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #232733;
+      --border: #2e3345;
+      --text: #e1e4ed;
+      --text-muted: #8b8fa3;
+      --accent: #6c8cff;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --orange: #fb923c;
+      --red: #f87171;
+      --purple: #a78bfa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem;
+    }
+
+    .container { max-width: 1440px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    header .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Summary stat bar */
+    .stat-bar {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 2rem;
+      text-align: center;
+      min-width: 180px;
+    }
+
+    .stat-card .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.2rem;
+    }
+
+    /* Section headings */
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.75rem;
+      color: var(--accent);
+    }
+
+    /* Suite health cards grid */
+    .suite-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .suite-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      transition: border-color 0.2s;
+    }
+
+    .suite-card:hover { border-color: var(--accent); }
+
+    .suite-card .suite-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .suite-card .suite-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3rem 1rem;
+      font-size: 0.82rem;
+    }
+
+    .suite-card .suite-stats .label { color: var(--text-muted); }
+    .suite-card .suite-stats .value { text-align: right; font-weight: 500; }
+
+    .success-bar {
+      height: 6px;
+      background: var(--surface2);
+      border-radius: 3px;
+      margin-top: 0.7rem;
+      overflow: hidden;
+    }
+
+    .success-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.4s;
+    }
+
+    /* Tables */
+    .data-table-container {
+      overflow-x: auto;
+      margin-bottom: 2rem;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.88rem;
+    }
+
+    table.data-table thead th {
+      background: var(--surface2);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.data-table tbody td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.data-table tbody tr:last-child td { border-bottom: none; }
+    table.data-table tbody tr:hover { background: var(--surface2); }
+
+    .rank-cell {
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 40px;
+    }
+
+    /* Repeat offender cards */
+    .offender-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .offender-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .offender-card-header {
+      padding: 0.8rem 1rem;
+      background: var(--surface2);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .offender-card-header .offender-count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+    }
+
+    .offender-card-body {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 0.5rem 0;
+    }
+
+    .offender-card-body::-webkit-scrollbar { width: 6px; }
+    .offender-card-body::-webkit-scrollbar-track { background: transparent; }
+    .offender-card-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    .offender-row {
+      display: flex;
+      align-items: center;
+      padding: 0.4rem 1rem;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+    }
+
+    .offender-row:hover { background: var(--surface2); }
+
+    .offender-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-platform {
+      background: rgba(108, 140, 255, 0.15);
+      color: var(--accent);
+    }
+
+    .badge-flake-green { background: rgba(52, 211, 153, 0.15); color: var(--green); }
+    .badge-flake-yellow { background: rgba(251, 191, 36, 0.15); color: var(--yellow); }
+    .badge-flake-orange { background: rgba(251, 146, 60, 0.15); color: var(--orange); }
+    .badge-flake-red { background: rgba(248, 113, 113, 0.15); color: var(--red); }
+
+    .color-green { color: var(--green); }
+    .color-yellow { color: var(--yellow); }
+    .color-orange { color: var(--orange); }
+    .color-red { color: var(--red); }
+
+    /* Takeaways */
+    .takeaway-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .takeaway-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .takeaway-severity {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    .severity-high { background: rgba(248, 113, 113, 0.2); color: var(--red); }
+    .severity-medium { background: rgba(251, 191, 36, 0.2); color: var(--yellow); }
+    .severity-low { background: rgba(52, 211, 153, 0.2); color: var(--green); }
+    .severity-info { background: rgba(108, 140, 255, 0.2); color: var(--accent); }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    /* Duration formatting */
+    .duration { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.82rem; }
+
+    @media (max-width: 900px) {
+      .offender-grid { grid-template-columns: 1fr; }
+      .stat-bar { gap: 0.75rem; }
+      .stat-card { min-width: 140px; padding: 0.8rem 1.2rem; }
+      .stat-card .stat-value { font-size: 1.5rem; }
+      body { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>E2E Production Monitoring Report</h1>
+    <div class="subtitle">QA Tribe &mdash; Groupon &nbsp;|&nbsp; __DATE_RANGE_LABEL__ &nbsp;|&nbsp; Generated __GENERATED_DATE__</div>
+  </header>
+
+  <div id="stat-bar" class="stat-bar"></div>
+
+  <h2 class="section-title">Suite Health Overview</h2>
+  <div id="suite-health"></div>
+
+  <h2 class="section-title">Top 10 Flakiest Tests</h2>
+  <div class="data-table-container" id="flaky-table"></div>
+
+  <h2 class="section-title">Top 10 Slowest Tests</h2>
+  <div class="data-table-container" id="slow-table"></div>
+
+  <h2 class="section-title">Repeat Offenders (3+ flakes in __RANGE_DAYS__ days)</h2>
+  <div id="offenders" class="offender-grid"></div>
+
+  <h2 class="section-title">Key Takeaways</h2>
+  <ul id="takeaways" class="takeaway-list"></ul>
+
+  <footer>
+    <div>E2E Production Monitoring &mdash; QA Tribe, Groupon</div>
+    <div class="footer-links">
+      <a href="https://prod-grafana.us-central1.logging.prod.gcp.groupondev.com/d/e2e-monitoring-v2/e2e-monitoring-dashboard-business?orgId=1" target="_blank">Business Dashboard</a>
+      <a href="https://prod-grafana.us-central1.logging.prod.gcp.groupondev.com/d/e2e-monitoring-v2-technical/e2e-monitoring-dashboard-technical?orgId=1" target="_blank">Technical Dashboard</a>
+    </div>
+    <div style="margin-top: 0.5rem;">Generated on __GENERATED_DATE__</div>
+  </footer>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────
+const suiteHealth = /*__SUITE_HEALTH__*/[];
+
+const repeatOffenders = /*__REPEAT_OFFENDERS__*/{};
+
+const topFlaky = /*__TOP_FLAKY__*/[];
+
+const topSlow = /*__TOP_SLOW__*/[];
+
+const takeaways = /*__TAKEAWAYS__*/[];
+
+// ── HELPERS ───────────────────────────────────────────────────────────
+function successColor(pct) {
+  if (pct >= 90) return 'green';
+  if (pct >= 75) return 'yellow';
+  if (pct >= 60) return 'orange';
+  return 'red';
+}
+
+function flakeBadgeClass(count) {
+  if (count >= 50) return 'badge-flake-red';
+  if (count >= 20) return 'badge-flake-orange';
+  if (count >= 10) return 'badge-flake-yellow';
+  return 'badge-flake-green';
+}
+
+function fmtDuration(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = Math.round(seconds % 60);
+  return m > 0 ? `${m}m ${s}s` : `${s}s`;
+}
+
+function platformLabel(p) {
+  if (p === 'chromium') return 'Desktop';
+  if (p === 'android-Chrome') return 'Mobile';
+  if (p === 'parallel-tests') return 'Merchant';
+  return p;
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+// ── RENDER STAT BAR ──────────────────────────────────────────────────
+(function renderStatBar() {
+  const totalSuites = suiteHealth.length;
+  const totalRuns = suiteHealth.reduce((s, d) => s + d.runs, 0);
+  const avgSuccess = (suiteHealth.reduce((s, d) => s + d.success, 0) / totalSuites).toFixed(1);
+  const totalRepeat = suiteHealth.reduce((s, d) => s + (d.repeatOffenders || 0), 0);
+  const el = document.getElementById('stat-bar');
+  el.innerHTML = [
+    {v: totalSuites, l: 'Suites'},
+    {v: totalRuns.toLocaleString(), l: 'Total Runs'},
+    {v: avgSuccess + '%', l: 'Avg Success Rate'},
+    {v: totalRepeat, l: 'Repeat Offender Tests'}
+  ].map(d => `<div class="stat-card"><div class="stat-value">${d.v}</div><div class="stat-label">${d.l}</div></div>`).join('');
+})();
+
+// ── RENDER SUITE HEALTH ──────────────────────────────────────────────
+(function renderSuiteHealth() {
+  const groups = {};
+  const groupOrder = ["MBNXT NA","MBNXT INTL","INTL Legacy","IMOC","3PIP","Merchant Center","Other"];
+  suiteHealth.forEach(s => {
+    if (!groups[s.group]) groups[s.group] = [];
+    groups[s.group].push(s);
+  });
+  const container = document.getElementById('suite-health');
+  groupOrder.forEach(g => {
+    if (!groups[g]) return;
+    const h = document.createElement('h3');
+    h.className = 'section-subtitle';
+    h.textContent = g;
+    container.appendChild(h);
+    const grid = document.createElement('div');
+    grid.className = 'suite-grid';
+    groups[g].forEach(s => {
+      const c = successColor(s.success);
+      grid.innerHTML += `
+        <div class="suite-card">
+          <div class="suite-name">${escapeHtml(s.suite)} <span class="color-${c}" style="float:right;font-size:1.1rem;font-weight:700">${s.success}%</span></div>
+          <div class="suite-stats">
+            <span class="label">Runs</span><span class="value">${s.runs}</span>
+            <span class="label">Skipped</span><span class="value">${s.skipped ?? '—'}</span>
+            <span class="label">Unique Flaky</span><span class="value">${s.uniqueFlaky}</span>
+            <span class="label">Repeat Offenders</span><span class="value">${s.repeatOffenders}</span>
+            <span class="label">Avg Duration</span><span class="value duration">${fmtDuration(s.avgDuration)}</span>
+          </div>
+          <div class="success-bar"><div class="success-bar-fill" style="width:${s.success}%;background:var(--${c})"></div></div>
+        </div>`;
+    });
+    container.appendChild(grid);
+  });
+})();
+
+// ── RENDER FLAKY TABLE ───────────────────────────────────────────────
+(function renderFlakyTable() {
+  const el = document.getElementById('flaky-table');
+  let html = `<table class="data-table"><thead><tr>
+    <th>#</th><th>Test Name</th><th>Platform</th><th>Suite</th><th>Flake Count</th>
+  </tr></thead><tbody>`;
+  topFlaky.forEach(r => {
+    const bc = flakeBadgeClass(r.count);
+    html += `<tr>
+      <td class="rank-cell">${r.rank}</td>
+      <td>${escapeHtml(r.name)}</td>
+      <td><span class="badge badge-platform">${platformLabel(r.platform)}</span></td>
+      <td>${escapeHtml(r.suite)}</td>
+      <td><span class="badge ${bc}">${r.count}</span></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+})();
+
+// ── RENDER SLOW TABLE ────────────────────────────────────────────────
+(function renderSlowTable() {
+  const el = document.getElementById('slow-table');
+  let html = `<table class="data-table"><thead><tr>
+    <th>#</th><th>Test Name</th><th>Platform</th><th>Suite</th><th>Avg Duration</th>
+  </tr></thead><tbody>`;
+  topSlow.forEach(r => {
+    html += `<tr>
+      <td class="rank-cell">${r.rank}</td>
+      <td>${escapeHtml(r.name)}</td>
+      <td><span class="badge badge-platform">${platformLabel(r.platform)}</span></td>
+      <td>${escapeHtml(r.suite)}</td>
+      <td class="duration">${r.duration.toFixed(1)}s</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+})();
+
+// ── RENDER REPEAT OFFENDERS ──────────────────────────────────────────
+(function renderOffenders() {
+  const container = document.getElementById('offenders');
+  const suiteOrder = [
+    "NA","MBNXT_AE","MBNXT_AU","MBNXT_BE","MBNXT_CA","MBNXT_DE","MBNXT_ES","MBNXT_FR",
+    "MBNXT_IE","MBNXT_IT","MBNXT_NL","MBNXT_PL","MBNXT_UK",
+    "INTL_LEGACY","IMOC","3PIP","3PIP-PROD","3PIP-STAGING","DESKTOP","TEST"
+  ];
+  suiteOrder.forEach(suite => {
+    const items = repeatOffenders[suite];
+    if (!items || items.length === 0) return;
+    let html = `<div class="offender-card">
+      <div class="offender-card-header">
+        <span>${escapeHtml(suite)}</span>
+        <span class="offender-count">${items.length} tests</span>
+      </div>
+      <div class="offender-card-body">`;
+    items.forEach(([name, platform, count]) => {
+      const bc = flakeBadgeClass(count);
+      html += `<div class="offender-row">
+        <span class="offender-name" title="${escapeHtml(name)}">${escapeHtml(name)}</span>
+        <span class="badge badge-platform">${platformLabel(platform)}</span>
+        <span class="badge ${bc}">${count}</span>
+      </div>`;
+    });
+    html += '</div></div>';
+    container.innerHTML += html;
+  });
+})();
+
+// ── RENDER TAKEAWAYS ─────────────────────────────────────────────────
+(function renderTakeaways() {
+  const el = document.getElementById('takeaways');
+  takeaways.forEach(t => {
+    el.innerHTML += `<li class="takeaway-item">
+      <span class="takeaway-severity severity-${t.severity}">${t.severity}</span>
+      <span>${escapeHtml(t.text)}</span>
+    </li>`;
+  });
+})();
+</script>
+</body>
+</html>

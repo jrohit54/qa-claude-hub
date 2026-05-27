@@ -1,0 +1,70 @@
+<!--
+  Pact JVM 4.x — Maven dependencies
+  ─────────────────────────────────────────────────────────────────────────────
+  Add the relevant block(s) to your pom.xml <dependencies> section.
+  Check for the latest 4.x version at:
+    https://central.sonatype.com/artifact/au.com.dius.pact.consumer/junit5
+
+  IMPORTANT: Use the same version for consumer and provider artifacts.
+  Mixing 4.x minor versions can cause runtime classpath conflicts.
+
+  These are TEST-scope only — they are never included in production builds.
+  ─────────────────────────────────────────────────────────────────────────────
+-->
+
+<!-- ─── CONSUMER TESTS (add if this service calls another service) ─────────── -->
+<dependency>
+  <groupId>au.com.dius.pact.consumer</groupId>
+  <artifactId>junit5</artifactId>
+  <version>4.6.17</version>
+  <scope>test</scope>
+</dependency>
+
+<!-- ─── PROVIDER VERIFICATION (add if this service receives calls) ──────────── -->
+<dependency>
+  <groupId>au.com.dius.pact.provider</groupId>
+  <artifactId>junit5</artifactId>
+  <version>4.6.17</version>
+  <scope>test</scope>
+</dependency>
+
+<!--
+  ─── JUnit 5 PLATFORM (only if your project currently uses JUnit 4 only) ─────
+  Pact JVM 4.x requires JUnit 5 to run. If your project uses JUnit 4 with
+  DataProviderRunner or similar, add the JUnit Vintage engine so Maven Surefire
+  can run BOTH JUnit 4 tests AND JUnit 5 Pact tests in the same build.
+
+  Check your maven-surefire-plugin version first:
+    - Surefire 2.22.x+  supports JUnit 5 out of the box via junit-platform-engine.
+    - Surefire < 2.22   requires the vintage engine bridge below.
+
+  If you see "No tests were executed" or "Provider: null" errors,
+  check your surefire configuration and ensure JUnit 5 is on the test classpath.
+-->
+<!-- ONLY if you need JUnit 4 + JUnit 5 side by side:
+<dependency>
+  <groupId>org.junit.vintage</groupId>
+  <artifactId>junit-vintage-engine</artifactId>
+  <scope>test</scope>
+</dependency>
+-->
+
+<!--
+  ─── SUREFIRE CONFIGURATION ──────────────────────────────────────────────────
+  Ensure your maven-surefire-plugin includes Pact tests in its scan.
+  If the test class is in a different module, adjust -pl accordingly.
+
+  Recommended surefire configuration (add to <build><plugins> in pom.xml):
+
+  <plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <version>3.2.5</version>
+    <configuration>
+      <includes>
+        <include>**/*Test.java</include>
+        <include>**/*Spec.java</include>
+      </includes>
+    </configuration>
+  </plugin>
+-->

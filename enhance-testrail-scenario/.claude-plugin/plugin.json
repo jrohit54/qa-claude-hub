@@ -1,0 +1,6 @@
+{
+  "name": "enhance-testrail-scenario",
+  "description": "Rewrite TestRail test cases so they are unambiguously executable by humans and the run-qa-agent AI tester — grounded in the codebase, optionally enriched by a video recording",
+  "version": "3.0.0",
+  "author": { "name": "QA Tribe" }
+}

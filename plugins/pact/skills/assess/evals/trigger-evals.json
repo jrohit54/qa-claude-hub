@@ -1,0 +1,46 @@
+[
+  {
+    "query": "is my ruby service ready to add pact tests",
+    "should_trigger": true
+  },
+  {
+    "query": "check pact gem version compatibility before I scaffold anything",
+    "should_trigger": true
+  },
+  {
+    "query": "which pact nirvana steps can I reach with pact-jvm 4.x",
+    "should_trigger": true
+  },
+  {
+    "query": "assess my service's pact readiness before starting the integration",
+    "should_trigger": true
+  },
+  {
+    "query": "what pact features does my current library version support",
+    "should_trigger": true
+  },
+  {
+    "query": "generate pact consumer test boilerplate for my node service",
+    "should_trigger": false
+  },
+  {
+    "query": "plan the contract testing tickets for my team",
+    "should_trigger": false
+  },
+  {
+    "query": "audit my existing pact configuration",
+    "should_trigger": false
+  },
+  {
+    "query": "how does can-i-deploy work",
+    "should_trigger": false
+  },
+  {
+    "query": "which services have contract tests in the company",
+    "should_trigger": false
+  },
+  {
+    "query": "is my service pact-ready",
+    "should_trigger": true
+  }
+]

@@ -1,0 +1,35 @@
+atlassian:
+  cloud_id: "d22269b5-12fa-4277-9276-734d96c6467d"
+  base_url: "https://groupondev.atlassian.net"
+
+jira:
+  project: "MBNXT"
+  team_field: "customfield_19118" # Jira "Team" field ID
+
+teams:
+  seo:
+    jira_component: "SEO"
+    jira_board_id: 8872
+    atlassian_team_id: "7a144be7-4b05-4197-9fb6-37674f9a262a"
+    jira_team_name: "SEO/AEO"
+    member_source: "sprint_assignees" # only current sprint assignees
+    github_team: null
+    allowed_orgs:
+      - "Mobile-Next"
+      - "lpapi"
+      - "data-engineering"
+    identity_overrides: []
+
+  platform:
+    jira_component: "Platform & Infrastructure"
+    jira_board_id: 6638
+    atlassian_team_id: "751581f6-62f0-450e-9776-49bcb5ae165e"
+    jira_team_name: "MBNXT Platform team"
+    member_source: "github_team" # source of truth = GHE team
+    github_team: "Mobile-Next/platform-codeowners"
+    allowed_orgs:
+      - "Mobile-Next"
+      - "QA"
+      - "Core-Operations-Services"
+      - "data-engineering"
+    identity_overrides: []

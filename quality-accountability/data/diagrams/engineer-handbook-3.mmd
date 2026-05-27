@@ -1,0 +1,17 @@
+flowchart TD
+    Start(["React component changed"]) --> Behavior{"Changed<br>behavior/logic?"}
+    Behavior -->|Yes| UnitRTL(["Add/update unit test<br>(React Testing Library)"])
+    Behavior -->|No| Visual{"Changed visual<br>appearance?"}
+    Visual -->|Yes| StoryExists{"Storybook story<br>exists?"}
+    StoryExists -->|Yes| Happo(["Happo visual regression<br>catches it automatically"])
+    StoryExists -->|No| AddStory(["Create Storybook story<br>→ Happo covers it"])
+    Visual -->|No| NewComp{"New component?"}
+    NewComp -->|Yes| NewAll(["Unit test + Storybook story<br>→ Happo covers visual"])
+    NewComp -->|No| Done(["No test needed"])
+
+    style Start fill:#dbeafe,stroke:#1e40af,color:#000
+    style UnitRTL fill:#dbeafe,stroke:#1e40af,color:#000
+    style Happo fill:#fce7f3,stroke:#9d174d,color:#000
+    style AddStory fill:#fce7f3,stroke:#9d174d,color:#000
+    style NewAll fill:#fce7f3,stroke:#9d174d,color:#000
+    style Done fill:#90EE90,stroke:#333,color:#000

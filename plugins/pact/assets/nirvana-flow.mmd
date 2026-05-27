@@ -1,0 +1,75 @@
+%% Pact Nirvana — Full flow at Groupon
+%% SOURCE OF TRUTH: edit this file, then run scripts/generate-diagram.sh and update nirvana-flow.md
+%% Renders on GitHub (embedded in README.md). View interactively at https://mermaid.live
+
+flowchart TD
+    subgraph CON["Consumer"]
+        direction TB
+        c1([PR opened]) --> c2
+        c2[Run consumer pact tests] --> c3
+        c3["Publish pacts\n--branch + --version SHA"] --> c4
+        c4{"can-i-deploy\nto staging?"}
+        c4 -- "verified" --> c5
+        c4 -. "retrying\n--retry-while-unknown=30" .-> c4
+        c5([Merge PR]) --> c6
+        c6[Deploy to staging] --> c7
+        c7[record-deployment staging]
+    end
+
+    subgraph BRK["Pact Broker (pact-broker.groupondev.com)"]
+        direction TB
+        b1[("pacts stored")]
+        b2[/"webhook fired\non contract change"/]
+        b3[("verification results")]
+        b4[("deployment records")]
+    end
+
+    subgraph PRO["Provider"]
+        direction TB
+        p1([PR opened]) --> p2
+        p2["Verify pacts\nconsumerVersionSelectors:\nmainBranch + deployedOrReleased"] --> p3
+        p3["Publish results\nsoft gate to hard gate"] --> p4
+        p4([Merge PR]) --> p5
+        p5[Deploy to staging] --> p6
+        p6[record-deployment staging]
+
+        pw1(["workflow_dispatch\nPact Broker webhook"]) --> pw2
+        pw2["Verify PACT_URL\ntargeted verification"] --> pw3
+        pw3[Publish result]
+    end
+
+    c3 -- "pact published" --> b1
+    b1 --> b2
+    b2 -- "POST /dispatches" --> pw1
+    pw3 -- "result stored" --> b3
+    p3 -- "result stored" --> b3
+    b3 -- "matrix check" --> c4
+    c7 -- "deploy tracked" --> b4
+    p6 -- "deploy tracked" --> b4
+    b4 -. "feeds deployedOrReleased" .-> p2
+
+    classDef testStep     fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
+    classDef publishStep  fill:#e0e7ff,stroke:#4f46e5,color:#312e81
+    classDef verifyStep   fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef deployStep   fill:#ffedd5,stroke:#c2410c,color:#7c2d12
+    classDef recordStep   fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef gateDecision fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef webhookNode  fill:#fae8ff,stroke:#9333ea,color:#581c87
+    classDef brokerData   fill:#fef9c3,stroke:#a16207,color:#78350f
+    classDef brokerAction fill:#fed7aa,stroke:#c2410c,color:#7c2d12
+    classDef terminalNode fill:#0f172a,stroke:#334155,color:#f1f5f9
+
+    class c1,c5,p1,p4 terminalNode
+    class c2 testStep
+    class c3,p3,pw3 publishStep
+    class c4 gateDecision
+    class c6,p5 deployStep
+    class c7,p6 recordStep
+    class p2,pw2 verifyStep
+    class pw1 webhookNode
+    class b1,b3,b4 brokerData
+    class b2 brokerAction
+
+    style CON fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a
+    style PRO fill:#f0fdf4,stroke:#16a34a,color:#14532d
+    style BRK fill:#fefce8,stroke:#ca8a04,color:#78350f

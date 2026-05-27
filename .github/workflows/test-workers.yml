@@ -1,0 +1,17 @@
+name: Runner Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-runner:
+    name: Test self-hosted runner access
+    runs-on: groupon-runner-sets-s
+    timeout-minutes: 5
+    steps:
+      - name: Check runner
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner name: $RUNNER_NAME"
+          echo "Hostname: $(hostname)"
+          echo "Self-hosted runner is accessible!"

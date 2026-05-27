@@ -1,0 +1,6 @@
+{
+  "name": "git-guidelines",
+  "description": "Git conventions for the QA Tribe — commit messages that explain WHY and hygiene rules for branches, staging, and push",
+  "version": "1.0.3",
+  "author": { "name": "QA Tribe" }
+}

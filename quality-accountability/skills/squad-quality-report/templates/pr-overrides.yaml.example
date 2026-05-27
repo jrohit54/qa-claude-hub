@@ -1,0 +1,10 @@
+# Per-PR classification corrections for the content classifier.
+# Copy to data/pr-overrides.yaml and add PRs that the heuristics misclassified.
+# Overrides ALWAYS win over the heuristic rules.
+
+overrides:
+  # "https://github.com/groupon/groupon-monorepo/pull/2845": "substantive"
+  # "https://github.groupondev.com/Mobile-Next/next-pwa-app/pull/14859": "tooling"
+  # "https://github.com/groupon/some-repo/pull/42": "rollout"
+
+# Valid classes: substantive, moderate, rollout, tooling, trivial

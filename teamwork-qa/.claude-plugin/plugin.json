@@ -1,0 +1,6 @@
+{
+  "name": "teamwork-qa",
+  "description": "Historical team-scope context for QA flows. Wraps the teamwork CLI (Postgres-backed observability collector) and exposes /teamwork for pulling prior incidents, recurring quality issues, and work-type distribution into Alfred-dispatched skills.",
+  "version": "0.1.0",
+  "author": { "name": "QA Tribe" }
+}

@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pact Health Report</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; color: #333; background: #f8f8f8; }
+a { color: #2563eb; text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: #1d4ed8; }
+.nav a { color: #fff; text-decoration: none; }
+.nav a:hover { opacity: 0.85; color: #fff; }
+a.badge { text-decoration: none; }
+a.btn { text-decoration: none; }
+a.ref-link { text-decoration: none; }
+.nav { position: sticky; top: 0; background: #1a1a2e; padding: 8px 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+.nav-brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-right: 4px; }
+.nav-brand-logo { display: flex; align-items: center; gap: 7px; }
+.nav-brand-logo svg { height: 26px; width: 26px; }
+.nav-brand-pill { display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.15); border-radius: 20px; padding: 3px 12px; }
+.nav-brand-title { color: #fff; font-size: 17px; font-weight: 700; }
+.nav-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.25); flex-shrink: 0; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nav a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 3px; font-size: 12px; font-weight: 600; }
+.nav a.urgent { background: #c0392b; }
+.nav a.warn { background: #e67e22; }
+.nav a.info { background: #444; }
+.nav a:hover { opacity: 0.85; }
+.container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+.header { padding: 16px 0 8px; }
+.header h1 { font-size: 20px; font-weight: 700; color: #1a1a2e; }
+.header p { color: #444; font-size: 12px; margin-top: 4px; }
+.cards { display: flex; gap: 12px; margin: 12px 0 20px; flex-wrap: wrap; }
+.card { flex: 1; min-width: 120px; padding: 12px; border-radius: 6px; border: 1px solid #ddd; text-align: center; background: #fff; }
+.card .num { font-size: 28px; font-weight: 800; }
+.card .label { font-size: 12px; color: #555; font-weight: 600; margin-top: 2px; }
+.card.red { background: #fce4ec; border-color: #f48fb1; } .card.red .num { color: #c62828; }
+.card.orange { background: #fff3e0; border-color: #ffcc80; } .card.orange .num { color: #e65100; }
+.card.green { background: #e8f5e9; border-color: #a5d6a7; } .card.green .num { color: #2e7d32; }
+.card.blue { background: #e3f2fd; border-color: #90caf9; } .card.blue .num { color: #1565c0; }
+.section { margin-bottom: 24px; }
+.section-header { padding: 8px 14px; border-radius: 4px 4px 0 0; font-size: 13px; font-weight: 700; color: #fff; }
+.section-header.red { background: #c0392b; }
+.section-header.orange { background: #e67e22; }
+.section-header.dark { background: #2c3e50; }
+.section-body { border: 2px solid #ddd; border-top: none; padding: 0; border-radius: 0 0 4px 4px; background: #fff; }
+.section-body.red-border { border-color: #c0392b; }
+.section-body.orange-border { border-color: #e67e22; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #2c3e50; color: #fff; padding: 8px 12px; text-align: left; font-weight: 700; }
+td { padding: 7px 12px; border-bottom: 1px solid #eee; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f9f9f9; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 12px; font-weight: 700; }
+.badge.green { background: #e8f5e9; color: #2e7d32; }
+.badge.yellow { background: #fef9c3; color: #854d0e; }
+.badge.red { background: #fce4ec; color: #c62828; }
+.badge.orange { background: #fff3e0; color: #e65100; }
+.badge.grey { background: #f0f0f0; color: #555; }
+.badge.blue { background: #e3f2fd; color: #1565c0; }
+.btn { display: inline-block; padding: 3px 9px; border-radius: 3px; font-size: 12px; font-weight: 600; text-decoration: none; color: #fff; }
+.btn.blue { background: #2980b9; }
+.btn.red { background: #c0392b; }
+.matrix-cell { text-align: center; }
+.empty { padding: 16px; color: #555; text-align: center; font-style: italic; }
+.legend { font-size: 12px; color: #555; padding: 8px 12px; border-top: 1px solid #eee; }
+tr[data-hidden="true"] { display: none; }
+tr[data-hidden="true"].show-hidden { display: table-row; }
+.example-tag { display: none; font-size: 10px; color: #7c3aed; background: #ede9fe; border-radius: 3px; padding: 1px 5px; margin-left: 5px; font-weight: 600; vertical-align: middle; letter-spacing: .02em; }
+tr[data-hidden="true"].show-hidden .example-tag { display: inline; }
+[data-hidden-col="true"] { display: none; }
+[data-hidden-col="true"].show-hidden { display: table-cell; }
+.toggle-hidden { font-size: 12px; color: #aaa; cursor: pointer; margin-left: 8px; user-select: none; }
+.toggle-hidden:hover { color: #fff; }
+
+/* ── EXECUTIVE SUMMARY BANNER ─────────────────────── */
+.exec-banner { padding: 14px 16px; }
+.exec-banner--red    { background: #1a1a2e; border-bottom: 3px solid #c0392b; }
+.exec-banner--yellow { background: #1a1a2e; border-bottom: 3px solid #e67e22; }
+.exec-banner--green  { background: #1a1a2e; border-bottom: 3px solid #27ae60; }
+.exec-rag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.exec-rag-pill { padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.exec-rag--red    { background: #c0392b; color: #fff; }
+.exec-rag--yellow { background: #e67e22; color: #fff; }
+.exec-rag--green  { background: #27ae60; color: #fff; }
+.exec-trend { font-size: 11px; color: #94a3b8; }
+.trend-bad  { color: #f87171; }
+.trend-good { color: #4ade80; }
+.trend-neutral { color: #94a3b8; }
+.exec-kpis { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.exec-kpi { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 8px 14px; min-width: 100px; }
+.exec-kpi--red    { border-color: #c0392b; }
+.exec-kpi--yellow { border-color: #e67e22; }
+.exec-kpi-num { font-size: 20px; font-weight: 700; color: #fff; display: flex; align-items: baseline; gap: 6px; }
+.exec-kpi-label { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+.exec-kpi-delta { font-size: 11px; }
+.delta-bad  { color: #f87171; }
+.delta-good { color: #4ade80; }
+.exec-top-actions { border-top: 1px solid #334155; padding-top: 10px; }
+.exec-top-actions-label { font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 6px; }
+.exec-action-item { font-size: 12px; color: #e2e8f0; margin-bottom: 3px; }
+/* ── CI & PACT BROKER STATUS PANEL ───────────────────────── */
+.ci-status-panel { border-top: 1px solid #eee; padding: 14px 16px 16px; }
+.ci-status-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 6px; }
+.ci-status-title { font-size: 12px; font-weight: 700; color: #2c3e50; text-transform: uppercase; letter-spacing: .07em; }
+.ci-status-ts { font-size: 10px; color: #555; }
+.ci-status-ts .ci-bolt { color: #e65100; margin-right: 2px; }
+.ci-status-cards { display: flex; gap: 10px; flex-wrap: wrap; }
+.ci-svc-card { border-radius: 6px; padding: 10px 12px; min-width: 180px; border: 1px solid #ddd; background: #fff; }
+.ci-svc-name { font-size: 11px; font-weight: 700; color: #333; text-align: center; background: #f5f5f5; margin: -10px -12px 8px; padding: 7px 12px; border-radius: 6px 6px 0 0; border-bottom: 1px solid #ddd; }
+.ci-sub-label { font-size: 9px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: .08em; margin: 5px 0 4px; }
+.ci-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+.ci-row-label { font-size: 10px; color: #333; font-weight: 500; white-space: nowrap; }
+.ci-pair-label { font-size: 10px; color: #333; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 115px; }
+.ci-svc-divider { border: none; border-top: 1px solid #eee; margin: 6px 0 4px; }
+.ci-pill { display: inline-flex; align-items: center; gap: 3px; border-radius: 3px; padding: 2px 7px; font-size: 10px; font-weight: 700; white-space: nowrap; text-decoration: none; }
+.ci-pill.green  { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+.ci-pill.red    { background: #fce4ec; color: #c62828; border: 1px solid #f48fb1; }
+.ci-pill.yellow { background: #fef9c3; color: #854d0e; border: 1px solid #fde68a; }
+.ci-pill.grey   { background: #f0f0f0; color: #555; border: 1px solid #ddd; }
+.ci-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+.ci-dot.green  { background: #2e7d32; }
+.ci-dot.red    { background: #c62828; }
+.ci-dot.yellow { background: #854d0e; }
+.ci-dot.grey   { background: #555; }
+.ci-no-pairs { font-size: 10px; color: #555; font-style: italic; padding: 2px 0; }
+
+/* ── ACTION PLAN LIST ─────────────────────────────── */
+.action-list-ol { list-style: decimal; padding-left: 20px; margin: 0; }
+.action-list-item { padding: 10px 0; border-bottom: 1px solid #eee; }
+.action-list-item:last-child { border-bottom: none; }
+.action-item-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
+.action-item-detail { font-size: 12px; color: #444; margin-left: 23px; }
+.action-item-services { font-size: 11px; color: #555; margin-left: 23px; margin-top: 2px; }
+
+/* ── LAYOUT ──────────────────────────────────── */
+.page-body { display: flex; justify-content: center; align-items: flex-start; gap: 0; }
+
+/* ── REFERENCE PANEL ─────────────────────────── */
+.reference-panel {
+  width: 480px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 46px;
+  max-height: calc(100vh - 46px);
+  overflow-y: auto;
+  padding: 18px 14px;
+  border-left: 2px solid #e2e8f0;
+  background: #f8fafc;
+  scrollbar-width: thin;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+  align-items: start;
+}
+.reference-panel > *:not(.ref-card) { grid-column: 1 / -1; }
+.ref-panel-title { font-size: 12px; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
+.ref-card { margin-bottom: 8px; border-radius: 7px; overflow: hidden; border: 1px solid #e2e8f0; background: #fff; }
+.ref-card summary { cursor: pointer; list-style: none; padding: 10px 12px; display: flex; align-items: flex-start; gap: 9px; font-size: 12px; line-height: 1.45; color: #1e293b; }
+.ref-card summary::-webkit-details-marker { display: none; }
+.ref-card summary::after { content: '+'; margin-left: auto; color: #94a3b8; font-size: 15px; font-weight: 400; flex-shrink: 0; line-height: 1.2; }
+.ref-card[open] summary::after { content: '−'; }
+.ref-badge { font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #e0e7ff; color: #3730a3; flex-shrink: 0; margin-top: 1px; }
+.ref-badge.review { background: #f1f5f9; color: #64748b; }
+.ref-name { font-weight: 600; font-size: 12px; }
+.ref-desc { font-size: 11px; color: #64748b; margin: 2px 0 0; }
+.ref-body { padding: 8px 12px 10px; font-size: 11px; line-height: 1.55; color: #475569; border-top: 1px solid #f1f5f9; }
+.ref-action { margin-top: 7px; padding: 6px 9px; background: #fef2f2; border-left: 3px solid #dc2626; border-radius: 4px; color: #7f1d1d; font-size: 11px; line-height: 1.45; }
+.ref-action.review { background: #f8fafc; border-left-color: #94a3b8; color: #475569; }
+.ref-divider { font-size: 12px; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: .06em; margin: 14px 0 8px; padding-bottom: 5px; border-bottom: 1px solid #e2e8f0; }
+.ref-section-body { margin-bottom: 8px; }
+.ref-intro { font-size: 11px; color: #475569; line-height: 1.6; margin: 0 0 9px; }
+.ref-links { display: flex; flex-wrap: wrap; gap: 5px; }
+.ref-link { font-size: 11px; color: #4f46e5; text-decoration: none; background: #eef2ff; border-radius: 5px; padding: 3px 9px; white-space: nowrap; }
+.ref-link:hover { background: #e0e7ff; }
+/* ── NIRVANA TH TOOLTIP ──────────────────────── */
+.th-tip { position: relative; cursor: help; }
+.th-tip::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; font-size: 10px; font-weight: 400; white-space: nowrap; padding: 4px 8px; border-radius: 5px; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 200; }
+.th-tip:hover::after { opacity: 1; }
+/* ── DATA SOURCE BADGES & TH TOOLTIPS ──────── */
+.section-header { display: flex; align-items: center; gap: 8px; }
+.src-badge { font-size: 11px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #e2e8f0; border-radius: 10px; padding: 1px 7px; cursor: help; font-weight: 400; position: relative; flex-shrink: 0; margin-left: auto; }
+.src-badge::after { content: attr(data-tooltip); position: absolute; top: calc(100% + 6px); right: 0; background: #1e293b; color: #f8fafc; padding: 6px 10px; border-radius: 6px; font-size: 11px; white-space: nowrap; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.src-badge:hover::after { opacity: 1; }
+.th-src { position: relative; cursor: help; }
+.th-src::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: #1e293b; color: #f8fafc; padding: 6px 10px; border-radius: 6px; font-size: 11px; white-space: nowrap; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.th-src:hover::after { opacity: 1; }
+.badge[data-tooltip] { position: relative; cursor: help; }
+.badge[data-tooltip]::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: #1e293b; color: #f8fafc; padding: 6px 10px; border-radius: 6px; font-size: 11px; white-space: nowrap; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.badge[data-tooltip]:hover::after { opacity: 1; }
+/* ── DATA SOURCES SECTION ───────────────────── */
+.ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; padding: 14px; }
+.ds-card { border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; overflow: hidden; }
+.ds-card-header { background: #f1f5f9; padding: 8px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #e2e8f0; }
+.ds-card-icon { font-size: 15px; }
+.ds-card-title { font-size: 13px; font-weight: 700; color: #1e293b; }
+.ds-card-url { font-size: 11px; color: #64748b; margin-left: auto; font-family: monospace; }
+.ds-card-body { padding: 10px 12px; font-size: 12px; color: #475569; line-height: 1.5; }
+.ds-card-desc { margin-bottom: 8px; }
+.ds-fields { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px; }
+.ds-fields th { background: #f8fafc; color: #64748b; padding: 4px 8px; font-weight: 600; text-align: left; border-bottom: 1px solid #e2e8f0; }
+.ds-fields td { padding: 3px 8px; border-bottom: 1px solid #f1f5f9; color: #334155; font-family: monospace; }
+.ds-fields tr:last-child td { border-bottom: none; }
+/* ── SERVICE FILTER ─────────────────────────────── */
+#svc-filter { background:#2d2d4e; color:#fff; border:1px solid rgba(255,255,255,0.4); border-radius:4px; padding:4px 8px; font-size:12px; outline:none; cursor:pointer; }
+#svc-filter.active { border-color:#4f46e5; }
+#svc-filter-pill { display:none; align-items:center; gap:5px; background:#008A22; outline:1px solid rgba(255,255,255,0.4); color:#fff; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; text-shadow:0 1px 2px rgba(0,0,0,0.4); }
+#svc-filter-pill-x { cursor:pointer; opacity:0.7; font-size:14px; line-height:1; margin-left:2px; }
+#svc-filter-pill-x:hover { opacity:1; }
+.svc-empty-row { display:none; }
+.svc-empty-row td { padding:14px 12px; color:#555; font-style:italic; text-align:center; }
+.ds-debug { background: #f0fdf4; border-left: 3px solid #16a34a; padding: 6px 10px; border-radius: 0 4px 4px 0; font-size: 11px; color: #166534; font-family: monospace; }
+@media (min-width: 1800px) {
+  .reference-panel {
+    width: 600px;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+@media (min-width: 2100px) {
+  .reference-panel {
+    width: 740px;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}
+@media (max-width: 1519px) {
+  .page-body { flex-direction: column; align-items: stretch; }
+  .reference-panel {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+    border-left: none;
+    border-top: 3px solid #e2e8f0;
+    padding: 24px 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0 20px;
+    align-items: start;
+  }
+  .reference-panel > *:not(.ref-card) { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sticky Navigation -->
+<div class="nav">
+  <div class="nav-brand">
+    <div class="nav-brand-logo">
+      <svg viewBox="-1 -1 26 26" fill="#75FF30" xmlns="http://www.w3.org/2000/svg"><path d="M3.316 20.334C5.618 22.736 8.554 24 12.012 24c3.988 0 7.739-1.95 9.978-5.163 1.353-1.95 2.01-4.158 2.01-6.755 0-.484-.032-1.006-.063-1.529H10.595v4.61h6.687c-1.155 2.012-3.094 3.12-5.27 3.12-3.229 0-6.125-2.824-6.125-6.497 0-3.315 2.699-6.069 6.125-6.069 1.844 0 3.355.749 4.811 2.239h6.52C21.468 3.019 17.084 0 12.083 0c-3.323 0-6.22 1.17-8.53 3.409C1.25 5.647 0 8.572 0 11.754c-.008 3.417 1.108 6.271 3.316 8.58z"/></svg>
+      <span style="color:#75FF30;font-size:13px;font-weight:700;letter-spacing:.02em;">Groupon</span>
+    </div>
+    <span class="nav-brand-title">Pact Health Report</span>
+  </div>
+  <span class="nav-sep"></span>
+  <a href="#blocked" class="urgent">🚨 Blocked</a>
+  <a href="#pending" class="warn">⚠️ Pending</a>
+  <a href="#summary" class="info">📊 Summary</a>
+  <a href="#environments" class="info">🌍 Environments</a>
+  <a href="#gaps" class="info">🔍 Gaps</a>
+  <a href="#inventory" class="info">📋 Inventory</a>
+  <a href="#nirvana" class="info">✅ Nirvana</a>
+  <a href="#history" class="info">📅 History</a>
+  <a href="#matrix" class="info">🔗 Matrix</a>
+  <a href="#action-plan" class="{% if action_plan and action_plan[0].priority == 'critical' %}urgent{% else %}warn{% endif %}">🎯 Action Plan ({{ action_plan | length }})</a>
+  <a href="#webhooks" class="info">🪝 Webhooks</a>
+  <a href="#sources" class="info">📡 Sources</a>
+  <a href="#guide" class="info">📖 Guide</a>
+  <span class="toggle-hidden" id="toggleHidden" title="Show/hide example and test services">👁 Show example services</span>
+  <select id="svc-filter" title="Filter all sections by service">
+    <option value="">🔍 Filter by service…</option>
+    {% for svc in services | sort(attribute='name') if svc.source == 'broker' and svc.name not in hidden_services %}
+    <option value="{{ svc.name }}">{{ svc.name }}</option>
+    {% endfor %}
+  </select>
+  <span id="svc-filter-pill">
+    🔍 <span id="svc-filter-label"></span>
+    <span id="svc-filter-pill-x" title="Clear filter">×</span>
+  </span>
+</div>
+
+<!-- ── EXECUTIVE SUMMARY BANNER ──────────────────────────── -->
+{% set rag = 'red' if summary.blocked_count > 0 else ('yellow' if summary.pending_count > 0 else 'green') %}
+{% set rag_label = '🔴 ATTENTION REQUIRED' if rag == 'red' else ('🟡 REVIEW NEEDED' if rag == 'yellow' else '🟢 ALL GOOD') %}
+<div class="exec-banner exec-banner--{{ rag }}">
+  <div class="exec-rag-row">
+    <span class="exec-rag-pill exec-rag--{{ rag }}">{{ rag_label }}</span>
+    {% if deltas %}
+      <span class="exec-trend" id="exec-trend">
+        vs last run:&nbsp;
+        {% if deltas.blocked_delta > 0 %}<span class="trend-bad">+{{ deltas.blocked_delta }} blocked</span>
+        {% elif deltas.blocked_delta < 0 %}<span class="trend-good">{{ deltas.blocked_delta }} blocked</span>
+        {% else %}<span class="trend-neutral">blocked unchanged</span>{% endif %}
+        &nbsp;·&nbsp;
+        {% if deltas.pending_delta > 0 %}<span class="trend-bad">+{{ deltas.pending_delta }} pending</span>
+        {% elif deltas.pending_delta < 0 %}<span class="trend-good">{{ deltas.pending_delta }} pending</span>
+        {% else %}<span class="trend-neutral">pending unchanged</span>{% endif %}
+        &nbsp;·&nbsp;
+        {% if deltas.nirvana_delta > 0 %}<span class="trend-good">Nirvana ↑{{ deltas.nirvana_delta }}</span>
+        {% elif deltas.nirvana_delta < 0 %}<span class="trend-bad">Nirvana ↓{{ deltas.nirvana_delta | abs }}</span>
+        {% else %}<span class="trend-neutral">Nirvana unchanged</span>{% endif %}
+      </span>
+    {% endif %}
+  </div>
+  <div class="exec-kpis">
+    <div class="exec-kpi" id="kpi-0">
+      <div class="exec-kpi-num">{{ summary.total_services }}</div>
+      <div class="exec-kpi-label">Total services</div>
+    </div>
+    <div class="exec-kpi exec-kpi--{{ 'red' if summary.blocked_count > 0 else '' }}" id="kpi-1">
+      <div class="exec-kpi-num">{{ summary.blocked_count }}
+        {% if deltas and deltas.blocked_delta != 0 %}
+          <span class="exec-kpi-delta {{ 'delta-bad' if deltas.blocked_delta > 0 else 'delta-good' }}">
+            {{ '+' if deltas.blocked_delta > 0 else '' }}{{ deltas.blocked_delta }}
+          </span>
+        {% endif %}
+      </div>
+      <div class="exec-kpi-label">Blocked pairs</div>
+    </div>
+    <div class="exec-kpi exec-kpi--{{ 'yellow' if summary.pending_count > 0 else '' }}" id="kpi-2">
+      <div class="exec-kpi-num">{{ summary.pending_count }}
+        {% if deltas and deltas.pending_delta != 0 %}
+          <span class="exec-kpi-delta {{ 'delta-bad' if deltas.pending_delta > 0 else 'delta-good' }}">
+            {{ '+' if deltas.pending_delta > 0 else '' }}{{ deltas.pending_delta }}
+          </span>
+        {% endif %}
+      </div>
+      <div class="exec-kpi-label">Pending pacts</div>
+    </div>
+    <div class="exec-kpi" id="kpi-3">
+      <div class="exec-kpi-num">{{ nirvana_avg }}</div>
+      <div class="exec-kpi-label">Nirvana avg / 6</div>
+    </div>
+  </div>
+  {% if action_plan %}
+  <div class="exec-top-actions" id="exec-top-actions">
+    <div class="exec-top-actions-label">Top actions</div>
+    {% for item in action_plan[:3] %}
+      <div class="exec-action-item">{{ item.emoji }} <strong>{{ item.title }}</strong>{% if item.days %} · {{ item.days }}d{% endif %}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+<div class="page-body">
+<div class="container">
+  <div class="header">
+    <h1>Pact Health Report</h1>
+    <p>Generated: {{ generated_at }} &nbsp;·&nbsp; Broker: <a href="{{ broker_url }}" target="_blank">{{ broker_url }}</a></p>
+    <p style="font-size:11px;color:#777;margin-top:2px;">Maintained by <a href="https://groupondev.atlassian.net/wiki/spaces/QAT/overview" target="_blank">QA Tribe</a></p>
+  </div>
+
+  {% if unknown_tribe_services %}
+  <div style="background:#fff3e0;border:1px solid #ffcc80;border-radius:4px;padding:10px 14px;margin-bottom:16px;font-size:12px;">
+    ⚠️ <strong>{{ unknown_tribe_services | length }} service(s) have no repository mapping</strong> — add them to <code>pact/skills/health-report/data/repo_mappings.json</code> under <code>"repos"</code> to see tribe/team data in this report:
+    {% for name in unknown_tribe_services %}<code style="background:#ffe0b2;padding:1px 5px;border-radius:2px;margin-left:4px">{{ name }}</code>{% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- 1. Can-I-Deploy Blocked -->
+  <div class="section" id="blocked">
+    <div class="section-header red">🚨 Can-I-Deploy Blocked ({{ visible_blocked | length }})<span class="src-badge" data-tooltip="Pact Broker · /matrix/provider/{name}/consumer/{name}">ⓘ Source</span></div>
+    <div class="section-body red-border">
+      {% if blocked %}
+      <table>
+        <thead><tr><th>Consumer</th><th>Version</th><th>Blocking provider</th><th>Blocked since</th></tr></thead>
+        <tbody>
+        {% for row in blocked %}
+          <tr{% if row.consumer in hidden_services %} data-hidden="true"{% endif %} data-svc="{{ row.consumer }} {{ row.provider }}">
+            <td><strong>{{ row.consumer }}</strong><span class="example-tag">example</span></td>
+            <td><a href="{{ broker_url }}/pacticipants/{{ row.consumer }}/versions/{{ row.consumer_version }}" target="_blank" style="font-family:monospace;font-size:11px">{{ row.consumer_version }}</a></td>
+            <td><a href="{{ broker_url }}/pacts/provider/{{ row.provider }}/consumer/{{ row.consumer }}/latest" target="_blank" class="badge red">❌ {{ row.provider }} did not verify</a></td>
+            <td>
+              {% if row.days_blocked is not none %}
+                <span class="badge {% if row.days_blocked > 7 %}red{% elif row.days_blocked > 2 %}orange{% else %}grey{% endif %}">
+                  {{ row.days_blocked }}d
+                </span>
+              {% else %}
+                <span style="color:#999">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        <tr class="svc-empty-row"><td colspan="4">✓ No blocked pairs for <span class="svc-name"></span></td></tr>
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">✅ No services blocked — all can deploy</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- 2. Pending Pacts -->
+  <div class="section" id="pending">
+    <div class="section-header orange">⚠️ Pacts Pending Verification ({{ visible_pending | length }})<span class="src-badge" data-tooltip="Pact Broker · /pacts/provider/{name}/for-verification">ⓘ Source</span></div>
+    <div class="section-body orange-border">
+      {% if pending %}
+      <table>
+        <thead><tr><th>Consumer</th><th>Version</th><th>Responsible provider</th></tr></thead>
+        <tbody>
+        {% for row in pending %}
+          <tr{% if row.consumer in hidden_services %} data-hidden="true"{% endif %} data-svc="{{ row.consumer }} {{ row.provider }}">
+            <td><strong>{{ row.consumer }}</strong><span class="example-tag">example</span></td>
+            <td><a href="{{ broker_url }}/pacticipants/{{ row.consumer }}/versions/{{ row.consumer_version }}" target="_blank" style="font-family:monospace;font-size:11px">{{ row.consumer_version }}</a></td>
+            <td><a href="{{ broker_url }}/pacts/provider/{{ row.provider }}/consumer/{{ row.consumer }}/latest" target="_blank">{{ row.provider }}</a></td>
+          </tr>
+        {% endfor %}
+        <tr class="svc-empty-row"><td colspan="3">✓ No pending pacts for <span class="svc-name"></span></td></tr>
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">✅ All pacts are verified</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- 3. Executive Summary -->
+  <div class="section" id="summary">
+    <div class="section-header dark">📊 Executive Summary<span class="src-badge" data-tooltip="Pact Broker · counts derived from matrix + verification results">ⓘ Source</span></div>
+    <div class="section-body" style="padding:16px">
+      <div class="cards">
+        <div class="card {% if summary.blocked_count > 0 %}red{% else %}green{% endif %}">
+          <div class="num">{{ summary.blocked_count }}</div>
+          <div class="label">Blocked (can-i-deploy)</div>
+        </div>
+        <div class="card {% if summary.pending_count > 0 %}orange{% else %}green{% endif %}">
+          <div class="num">{{ summary.pending_count }}</div>
+          <div class="label">Unverified pacts</div>
+        </div>
+        <div class="card green">
+          <div class="num">{{ summary.in_broker }}</div>
+          <div class="label">Services in broker</div>
+        </div>
+        <div class="card {% if summary.gaps > 0 %}orange{% else %}green{% endif %}">
+          <div class="num">{{ summary.gaps }}</div>
+          <div class="label">Gaps (not in broker)</div>
+        </div>
+      </div>
+      <!-- CI & Pact Broker Status panel -->
+      <div class="ci-status-panel">
+        <div class="ci-status-header">
+          <span class="ci-status-title">⚙️ CI &amp; Pact Broker Status</span>
+          <span class="ci-status-ts"><span class="ci-bolt">⚡</span>as of report generation · {{ generated_at }}</span>
+        </div>
+        <div class="ci-status-cards">
+          {% for svc in services if svc.source == 'broker' and svc.name not in hidden_services %}
+          <div class="ci-svc-card" data-svc="{{ svc.name }}">
+            <div class="ci-svc-name">{{ svc.name }}</div>
+            <div class="ci-sub-label">CI Pipelines</div>
+            {% for type_key in ci_badge_types %}
+              {% set badge = svc.ci_badges_by_type.get(type_key) %}
+              <div class="ci-row">
+                <span class="ci-row-label">{{ ci_type_labels[type_key] }}</span>
+                {% if badge %}
+                  <a href="{{ badge.link_url }}" target="_blank">
+                    <img src="{{ badge.data_uri or badge.image_url }}" alt="{{ badge.label }}" style="height:18px;vertical-align:middle">
+                  </a>
+                {% else %}
+                  <span class="ci-pill grey"><span class="ci-dot grey"></span>not configured</span>
+                {% endif %}
+              </div>
+            {% endfor %}
+            <hr class="ci-svc-divider">
+            <div class="ci-sub-label">Pact Pairs</div>
+            {% if svc.pact_pair_badges %}
+              {% for pair in svc.pact_pair_badges %}
+              <div class="ci-row">
+                <span class="ci-pair-label">{{ pair.label }}</span>
+                <a href="{{ pair.link_url }}" target="_blank">
+                  <img src="{{ pair.data_uri or pair.image_url }}" alt="{{ pair.label }}" style="height:18px;vertical-align:middle">
+                </a>
+              </div>
+              {% endfor %}
+            {% else %}
+              <div class="ci-no-pairs">no pairs in broker</div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Environments -->
+  <div class="section" id="environments">
+    <div class="section-header dark">🌍 Environments — Deployed Versions<span class="src-badge" data-tooltip="Pact Broker · /pacticipants/{name}/deployed-versions/environment/{env}">ⓘ Source</span></div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            {% for env in environments %}<th>{{ env.display_name }}</th>{% endfor %}
+            <th>Can-I-Deploy</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for svc in services %}
+          {% if svc.source == 'broker' %}
+          <tr{% if svc.name in hidden_services %} data-hidden="true"{% endif %} data-svc="{{ svc.name }}">
+            <td><strong>{{ svc.name }}</strong><span class="example-tag">example</span></td>
+            {% for env in environments %}
+              {% set ver = svc.environments.get(env.name, '') %}
+              <td class="matrix-cell">
+                {% if ver %}
+                  {% set sha_link = commit_url(svc.gh_org, svc.name, ver) %}
+                  {% if svc.has_verification_results %}
+                    <a href="{{ sha_link }}" class="badge green">{{ ver[:8] }} ✅</a>
+                  {% else %}
+                    <a href="{{ sha_link }}" class="badge red">{{ ver[:8] }} ❌</a>
+                  {% endif %}
+                {% else %}
+                  <span class="badge grey">—</span>
+                {% endif %}
+              </td>
+            {% endfor %}
+            <td class="matrix-cell">
+              {% if svc.name in blocked_consumers %}
+                <span class="badge red">🚨 Blocked</span>
+              {% else %}
+                <span class="badge green">✅ OK</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endif %}
+        {% endfor %}
+        <tr class="svc-empty-row"><td colspan="{{ environments | length + 2 }}">— Not deployed to any environment for <span class="svc-name"></span></td></tr>
+        </tbody>
+      </table>
+      <div class="legend">Version = link to commit SHA in GitHub &nbsp;·&nbsp; ✅ verified &nbsp;·&nbsp; ❌ not verified &nbsp;·&nbsp; — not deployed</div>
+    </div>
+  </div>
+
+  <!-- 5. Gap Analysis -->
+  <div class="section" id="gaps">
+    <div class="section-header dark">🔍 Gap Analysis — Not in Broker ({{ gaps | length }})<span class="src-badge" data-tooltip="GitHub · github.groupondev.com — scan for pact/ and spec/pacts/ directories">ⓘ Source</span></div>
+    <div class="section-body">
+      {% if gaps %}
+      <table>
+        <thead><tr><th>Repo</th><th>Pact files found</th></tr></thead>
+        <tbody>
+        {% for gap in gaps %}
+          <tr data-svc="{{ gap.repo }}">
+            <td><a href="{{ github_base }}/{{ gap.repo }}" style="color:#2980b9">{{ gap.repo }}</a></td>
+            <td style="color:#666;font-size:11px">{{ gap.pact_files | join(", ") }}</td>
+          </tr>
+        {% endfor %}
+        <tr class="svc-empty-row"><td colspan="2">✓ <span class="svc-name"></span> is tracked in the broker</td></tr>
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">✅ All repos with Pact files are registered in the broker</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- 6. Inventory -->
+  <div class="section" id="inventory">
+    <div class="section-header dark">📋 Service Inventory ({{ services | length }})<span class="src-badge" data-tooltip="Pact Broker · org_structure.json · computed Nirvana score">ⓘ Sources</span></div>
+    <div class="section-body">
+      <table>
+        <thead><tr>
+          <th>Service</th>
+          <th class="th-src" data-tooltip="pact/skills/health-report/data/repo_mappings.json · repos[key].gh_org + broker name">Repository</th>
+          <th class="th-src" data-tooltip="broker = registered in Pact Broker · github_gap = has Pact files but not in broker">Source</th>
+          <th class="th-src" data-tooltip="Pact Broker · /pacticipants/{name}/versions/latest">Latest pact</th>
+          <th class="th-src" data-tooltip="Pact Broker · /pacts/provider/{name}/consumer/{name}/latest verification">Verified by</th>
+          <th>Deploybot</th>
+        </tr></thead>
+        <tbody>
+        {% for svc in services %}
+          <tr{% if svc.name in hidden_services %} data-hidden="true"{% endif %} data-svc="{{ svc.name }}">
+            <td><strong>{% if svc.portal_slug %}<a href="https://services.groupondev.com/services/{{ svc.portal_slug }}" target="_blank">{{ svc.name }}</a>{% else %}{{ svc.name }}{% endif %}</strong><span class="example-tag">example</span></td>
+            <td style="font-size:12px">
+              {% if svc.gh_org %}
+                <a href="{{ github_base }}/{{ svc.gh_org }}/{{ svc.name }}" target="_blank">{{ svc.gh_org }}/{{ svc.name }}</a>
+              {% else %}
+                <span class="badge orange" data-tooltip="Add entry to claude-hub/pact/skills/health-report/data/repo_mappings.json">⚠ missing mapping</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if svc.source == 'broker' %}
+                <span class="badge green">Broker</span>
+              {% else %}
+                <span class="badge orange">GitHub (gap)</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if svc.latest_version %}
+                <a href="{{ broker_url }}/pacticipants/{{ svc.name }}/versions/{{ svc.latest_version }}" target="_blank" style="font-family:monospace;font-size:11px">{{ svc.latest_version[:8] }}</a>
+              {% else %}—{% endif %}
+            </td>
+            <td>
+              {% set providers = matrix | selectattr('consumer', 'equalto', svc.name) | selectattr('verified') | map(attribute='provider') | list %}
+              {% if providers %}
+                {% for provider in providers %}<a href="{{ broker_url }}/pacts/provider/{{ provider }}/consumer/{{ svc.name }}/latest" target="_blank">{{ provider }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+              {% else %}—{% endif %}
+            </td>
+            <td class="matrix-cell">
+              {% if svc.gh_org %}
+                {% set is_blocked = svc.name in blocked_consumers %}
+                <a href="{{ deploybot_url(svc.gh_org, svc.name) }}" class="btn {% if is_blocked %}red{% else %}blue{% endif %}">↗ Deploy</a>
+              {% else %}
+                <span style="color:#999" data-tooltip="Add entry to claude-hub/pact/skills/health-report/data/repo_mappings.json to enable">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 7. Nirvana Score -->
+  <div class="section" id="nirvana" style="margin-bottom:0">
+    <div class="section-header dark">✅ Pact Nirvana Score per Service<span class="src-badge" data-tooltip="Pact Broker · org_structure.json · computed from 8 checkpoints">ⓘ Sources</span></div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th style="color:#fbbf24" class="th-src" data-tooltip="Computed · count of passing Nirvana checkpoints (0–8)">Score</th>
+            <th class="th-src" data-tooltip="Max achievable Nirvana step sourced from .claude/pact-context.md via ~/.pact-context-cache/ — run /pact:assess to populate">Max achievable</th>
+            <th class="th-src" data-tooltip="Pact Broker · /pacticipants/{name}/pacts">D1: Pacts</th>
+            <th class="th-src" data-tooltip="Pact Broker · /pacticipants/{name}/versions — is version a git SHA?">D2: SHA version</th>
+            <th class="th-src" data-tooltip="Pact Broker · /pacts/provider/{name}/latest-untagged/verification-results">D4: Verification</th>
+            <th class="th-src" data-tooltip="Pact Broker · /pacts/provider/{name}/for-verification — pending count">D6: No pending</th>
+            <th class="th-src" data-tooltip="Pact Broker · /pacticipants/{name}/deployed-versions">D7: Record deploy</th>
+            <th class="th-src" data-tooltip="Pact Broker · /webhooks?pacticipant={name}">D8: Webhook</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for svc in services %}
+          {% if svc.source == 'broker' %}
+          <tr{% if svc.name in hidden_services %} data-hidden="true"{% endif %}
+              data-svc="{{ svc.name }}"
+              data-nirvana="{{ svc.nirvana_passing }}/{{ svc.nirvana_total }}"
+              data-nirvana-color="{{ svc.nirvana_color }}"
+              data-pairs="{{ svc.pact_pair_badges | length }}">
+            <td><strong>{{ svc.name }}</strong><span class="example-tag">example</span></td>
+            <td class="matrix-cell">
+              <span class="badge {{ svc.nirvana_color }}">{{ svc.nirvana_passing }}/{{ svc.nirvana_total }}</span>
+            </td>
+            <td class="matrix-cell" style="color:#6b7280;font-size:12px">
+              {%- if svc.compatibility_tier is not none -%}
+                {{ svc.compatibility_tier }}/8
+              {%- else -%}
+                <span style="color:#9ca3af;font-style:italic" title="Run /pact:assess to populate">Unknown</span>
+              {%- endif -%}
+            </td>
+            <td class="matrix-cell">{% if svc.has_published_pacts %}✅{% else %}❌{% endif %}</td>
+            <td class="matrix-cell">{% if svc.version_looks_like_sha %}✅{% else %}❌{% endif %}</td>
+            <td class="matrix-cell">{% if svc.has_verification_results %}✅{% else %}❌{% endif %}</td>
+            <td class="matrix-cell">{% if svc.pending_pacts_count == 0 %}✅{% else %}❌ ({{ svc.pending_pacts_count }}){% endif %}</td>
+            <td class="matrix-cell">{% if svc.has_deployed_versions %}✅{% else %}❌{% endif %}</td>
+            <td class="matrix-cell">{% if svc.has_webhook %}✅{% else %}❌{% endif %}</td>
+          </tr>
+          {% endif %}
+        {% endfor %}
+        </tbody>
+      </table>
+      <div class="legend">D3 (state mapping) and D5 (consumerVersionSelectors) require code review — not checkable from broker alone &nbsp;·&nbsp; 🟢 ≥5 &nbsp;·&nbsp; 🟡 3–4 &nbsp;·&nbsp; 🔴 &lt;3</div>
+    </div>
+  </div>
+
+  <!-- Nirvana ↔ History connector -->
+  <div style="display:flex;align-items:center;gap:10px;padding:5px 14px;background:#fffbeb;border:1px solid #fde68a;border-top:none;border-bottom:none;margin:0;font-size:11px;color:#92400e;font-weight:600;">
+    <span style="flex:1;border-top:2px dashed #fbbf24;display:inline-block"></span>
+    <span>Score above = Now below</span>
+    <span style="flex:1;border-top:2px dashed #fbbf24;display:inline-block"></span>
+  </div>
+
+  <!-- History Matrix -->
+  <div class="section" id="history" style="margin-top:0;margin-bottom:24px">
+    <div class="section-header dark">📅 Nirvana Score History<span class="src-badge" data-tooltip="Groupon IQ · pact-snapshot JSON embedded in each previous report">ⓘ Source</span></div>
+    <div class="section-body" style="overflow-x:auto">
+      {% if history_runs %}
+        <div style="font-size:11px;color:#666;padding:8px 12px;border-bottom:1px solid #eee">
+          Last {{ history_runs | length + 1 }} run(s) — each cell = Nirvana score — current run is rightmost
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              {% for run in history_runs %}
+                <th style="text-align:center;white-space:nowrap">
+                  {% if run.iq_url %}<a href="{{ run.iq_url }}" style="color:#fff;text-decoration:none" target="_blank">{{ run.label }}</a>{% else %}{{ run.label }}{% endif %}
+                </th>
+              {% endfor %}
+              <th style="text-align:center;white-space:nowrap;color:#fbbf24">Now</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% set broker_svcs = services | selectattr('source', 'equalto', 'broker') | list %}
+          {% for svc in broker_svcs %}
+            <tr{% if svc.name in hidden_services %} data-hidden="true"{% endif %} data-svc="{{ svc.name }}">
+              <td><strong>{{ svc.name }}</strong><span class="example-tag">example</span></td>
+              {% for run in history_runs %}
+                {% set hist_svc = run.services | selectattr('name', 'equalto', svc.name) | list | first | default(none) %}
+                <td class="matrix-cell">
+                  {% if hist_svc %}
+                    <span class="badge {{ hist_svc.nirvana_color }}">{{ hist_svc.nirvana_score }}/6</span>
+                    {% if loop.index0 > 0 %}
+                      {% set prev_hist_svc = history_runs[loop.index0 - 1].services | selectattr('name', 'equalto', svc.name) | list | first | default(none) %}
+                      {% if prev_hist_svc %}
+                        {% if hist_svc.nirvana_score > prev_hist_svc.nirvana_score %}
+                          <span style="font-size:16px;color:#16a34a;font-weight:700;margin-left:3px">↑</span>
+                        {% elif hist_svc.nirvana_score < prev_hist_svc.nirvana_score %}
+                          <span style="font-size:16px;color:#dc2626;font-weight:700;margin-left:3px">↓</span>
+                        {% else %}
+                          <span style="font-size:16px;margin-left:3px;visibility:hidden">↑</span>
+                        {% endif %}
+                      {% endif %}
+                    {% endif %}
+                  {% else %}
+                    <span style="color:#ccc">—</span>
+                  {% endif %}
+                </td>
+              {% endfor %}
+              {% set prev_svc = history_runs[-1].services | selectattr('name', 'equalto', svc.name) | list | first | default(none) if history_runs else none %}
+              <td class="matrix-cell">
+                <span class="badge {{ svc.nirvana_color }}">{{ svc.nirvana_passing }}/{{ svc.nirvana_total }}</span>
+                {% if prev_svc %}
+                  {% if svc.nirvana_passing > prev_svc.nirvana_score %}
+                    <span style="font-size:16px;color:#16a34a;font-weight:700;margin-left:3px">↑</span>
+                  {% elif svc.nirvana_passing < prev_svc.nirvana_score %}
+                    <span style="font-size:16px;color:#dc2626;font-weight:700;margin-left:3px">↓</span>
+                  {% else %}
+                    <span style="font-size:16px;margin-left:3px;visibility:hidden">↑</span>
+                  {% endif %}
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty">
+          📊 Run history will appear here as more reports are generated and uploaded to Groupon IQ.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- 8. Consumer-Provider Matrix -->
+  <div class="section" id="matrix">
+    <div class="section-header dark">🔗 Consumer-Provider Matrix<span class="src-badge" data-tooltip="Pact Broker · /pacts/provider/{name}/consumer/{name}/latest">ⓘ Source</span></div>
+    <div class="section-body">
+      {% set consumers = cp_matrix.keys() | list %}
+      {% set providers = cp_matrix.values() | map('keys') | sum(start=[]) | unique | list %}
+      {% if consumers %}
+      <table>
+        <thead>
+          <tr>
+            <th>Consumer ↓ / Provider →</th>
+            {% for p in providers %}<th style="text-align:center"{% if p in hidden_services %} data-hidden-col="true"{% endif %}>{{ p }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+        {% for consumer in consumers %}
+          <tr{% if consumer in hidden_services %} data-hidden="true"{% endif %}
+              data-svc="{{ consumer }}{% for p in cp_matrix[consumer].keys() %} {{ p }}{% endfor %}">
+            <td><strong>{{ consumer }}</strong><span class="example-tag">example</span></td>
+            {% for provider in providers %}
+              <td class="matrix-cell"{% if provider in hidden_services %} data-hidden-col="true"{% endif %}>
+                {% set status = cp_matrix.get(consumer, {}).get(provider, '') %}
+                {% if status == 'verified' %}
+                  <a href="{{ broker_url }}/matrix?q%5B%5D%5Bpacticipant%5D={{ consumer | urlenc }}&q%5B%5D%5Bpacticipant%5D={{ provider | urlenc }}&latestby=cvpv" target="_blank" class="badge green" style="text-decoration:none">✅ ↗</a>
+                {% elif status == 'unverified' %}
+                  <a href="{{ broker_url }}/matrix?q%5B%5D%5Bpacticipant%5D={{ consumer | urlenc }}&q%5B%5D%5Bpacticipant%5D={{ provider | urlenc }}&latestby=cvpv" target="_blank" class="badge red" style="text-decoration:none">❌ ↗</a>
+                {% else %}
+                  <span style="color:#ccc">—</span>
+                {% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+        <tr class="svc-empty-row"><td colspan="{{ providers | length + 1 }}">— No pact pairs for <span class="svc-name"></span></td></tr>
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">No consumer-provider relationships found in broker</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Action Plan -->
+  <div class="section" id="action-plan">
+    <div class="section-header {% if action_plan and action_plan[0].priority == 'critical' %}red{% else %}dark{% endif %}">
+      🎯 Action Plan ({{ action_plan | length }} item{{ 's' if action_plan | length != 1 else '' }})<span class="src-badge" data-tooltip="Derived from current broker state · org_structure.json">ⓘ Sources</span>
+    </div>
+    <div class="section-body">
+      {% if action_plan %}
+        <ol class="action-list-ol">
+          {% for item in action_plan %}
+            <li class="action-list-item" data-svc="{{ item.services | join(' ') }}">
+              <div class="action-item-header">
+                <span>{{ item.emoji }}</span>
+                <strong>{{ item.title }}</strong>
+                {% if item.days %}<span class="badge red">{{ item.days }}d blocked</span>{% endif %}
+              </div>
+              <div class="action-item-detail">{{ item.detail }}</div>
+              {% if item.services | length <= 5 %}
+                <div class="action-item-services">Affects: {{ item.services | join(", ") }}</div>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+        <div class="svc-empty-row" style="display:none"><div class="empty">✓ No action items for <span class="svc-name"></span></div></div>
+      {% else %}
+        <div class="empty">✅ No actions needed — all services are healthy</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- 9. Webhooks -->
+  <div class="section" id="webhooks">
+    <div class="section-header dark">🪝 Webhook Health ({{ visible_webhooks_count }})<span class="src-badge" data-tooltip="Pact Broker · /webhooks">ⓘ Source</span></div>
+    <div class="section-body">
+      {% if webhooks %}
+      <table>
+        <thead><tr><th>Description</th><th>Consumer</th><th>Provider</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for wh in webhooks %}
+          {% set wh_hidden = (wh.consumer in hidden_services) or (wh.provider in hidden_services) %}
+          <tr{% if wh_hidden %} data-hidden="true"{% endif %} data-svc="{{ wh.consumer or '' }} {{ wh.provider or '' }}">
+            <td>{{ wh.description }}</td>
+            <td>{{ wh.consumer or '—' }}</td>
+            <td>{{ wh.provider or '—' }}</td>
+            <td>
+              <a href="{{ broker_url }}/hal-browser/browser.html#{{ broker_url }}/webhooks/{{ wh.uuid }}" target="_blank">
+                {% if wh.enabled %}<span class="badge green">Active ↗</span>{% else %}<span class="badge red">Inactive ↗</span>{% endif %}
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+        <tr class="svc-empty-row"><td colspan="4">✓ No webhooks configured for <span class="svc-name"></span></td></tr>
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">No webhooks configured in broker</div>
+      {% endif %}
+    </div>
+  </div>
+
+
+  <!-- 📡 Data Sources -->
+  <div class="section" id="sources">
+    <div class="section-header dark">📡 Data Sources</div>
+    <div class="section-body">
+      <div class="ds-grid">
+
+        <div class="ds-card">
+          <div class="ds-card-header">
+            <span class="ds-card-icon">📡</span>
+            <span class="ds-card-title">Pact Broker</span>
+            <span class="ds-card-url">{{ broker_url | replace('http://', '') | replace('https://', '') }}</span>
+          </div>
+          <div class="ds-card-body">
+            <div class="ds-card-desc">Participants, environments, deployed versions, webhooks, verification matrix, blocked and pending pacts.</div>
+            <table class="ds-fields">
+              <tr><th>Field</th><th>Endpoint</th></tr>
+              <tr><td>Participants</td><td><a href="{{ broker_url }}/hal-browser/browser.html#{{ broker_url }}/pacticipants" target="_blank">/pacticipants</a></td></tr>
+              <tr><td>Versions / SHA</td><td><a href="{{ broker_url }}/hal-browser/browser.html#{{ broker_url }}/pacticipants" target="_blank">/pacticipants/{name}/versions</a></td></tr>
+              <tr><td>Deployed versions</td><td><a href="{{ broker_url }}/hal-browser/browser.html#{{ broker_url }}/pacticipants" target="_blank">/pacticipants/{name}/deployed-versions</a></td></tr>
+              <tr><td>Pending pacts</td><td><a href="{{ broker_url }}/hal-browser/browser.html#{{ broker_url }}/pacts" target="_blank">/pacts/provider/{name}/for-verification</a></td></tr>
+              <tr><td>Webhooks</td><td><a href="{{ broker_url }}/hal-browser/browser.html#{{ broker_url }}/webhooks" target="_blank">/webhooks?pacticipant={name}</a></td></tr>
+              <tr><td>Verification matrix</td><td><a href="{{ broker_url }}/hal-browser/browser.html#{{ broker_url }}/matrix" target="_blank">/matrix/provider/{p}/consumer/{c}</a></td></tr>
+            </table>
+            <div class="ds-debug">🔧 If wrong: re-run Stage 1 — python3 fetch_broker.py</div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-card-header">
+            <span class="ds-card-icon">📄</span>
+            <span class="ds-card-title">org_structure.json</span>
+            <span class="ds-card-url">quality-accountability/data/</span>
+          </div>
+          <div class="ds-card-body">
+            <div class="ds-card-desc">Tribe, team, GitHub org, and portal slug per service. Maps broker participant names to repository keys via <code>broker_name</code>.</div>
+            <table class="ds-fields">
+              <tr><th>Field</th><th>Path in file</th></tr>
+              <tr><td>Tribe</td><td>repos[key].tribe</td></tr>
+              <tr><td>Team</td><td>repos[key].team</td></tr>
+              <tr><td>GitHub org</td><td>repos[key].gh_org</td></tr>
+              <tr><td>Portal slug</td><td>portal_slugs[name]</td></tr>
+              <tr><td>Broker alias</td><td>repos[key].broker_name</td></tr>
+            </table>
+            <div class="ds-debug">🔧 If wrong: edit org_structure.json → re-run Stage 3 — python3 enrich_services.py</div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-card-header">
+            <span class="ds-card-icon">🐙</span>
+            <span class="ds-card-title">GitHub</span>
+            <span class="ds-card-url">{{ github_base | replace('https://', '') }}</span>
+          </div>
+          <div class="ds-card-body">
+            <div class="ds-card-desc">Gap analysis — scans repos for <code>pact/</code> and <code>spec/pacts/</code> directories. Repos found here but absent from the broker appear in the Gaps section.</div>
+            <div class="ds-debug">🔧 If wrong: re-run Stage 2 — python3 scan_github.py --repos org/repo,...</div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-card-header">
+            <span class="ds-card-icon">📊</span>
+            <span class="ds-card-title">Groupon IQ</span>
+            <span class="ds-card-url">iq.groupon.com</span>
+          </div>
+          <div class="ds-card-body">
+            <div class="ds-card-desc">Historical Nirvana scores from previous report runs. Each report embeds a <code>pact-snapshot</code> JSON block; Stage 0 reads it from IQ to populate the History Matrix.</div>
+            <div class="ds-debug">🔧 If history is missing: python3 fetch_history.py recover --seed-uuid &lt;uuid&gt;</div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-card-header">
+            <span class="ds-card-icon">⚙️</span>
+            <span class="ds-card-title">Derived (computed)</span>
+          </div>
+          <div class="ds-card-body">
+            <div class="ds-card-desc">Values computed from broker + org data during Stage 4. Not fetched from any external system.</div>
+            <table class="ds-fields">
+              <tr><th>Field</th><th>Calculation</th></tr>
+              <tr><td>Nirvana Score</td><td>Count of passing checkpoints (0–8)</td></tr>
+              <tr><td>Nirvana Color</td><td>green ≥5 · yellow 3–4 · red &lt;3</td></tr>
+              <tr><td>Action Plan</td><td>blocked → pending → no webhook → non-SHA → unknown tribe</td></tr>
+            </table>
+            <div class="ds-debug">🔧 If wrong: re-run Stage 4 — python3 aggregate.py</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.container -->
+
+<!-- ────── REFERENCE PANEL ────────────────────────────────────────── -->
+<div class="reference-panel" id="guide">
+  <div class="ref-panel-title">📖 Pact Reference Guide</div>
+
+  <!-- WHAT IS PACT -->
+  <div class="ref-divider">What is Pact?</div>
+  <div class="ref-section-body">
+    <p class="ref-intro">Pact is a consumer-driven contract testing framework. The consumer defines the interactions it expects from a provider; the provider verifies it still honours them. Contracts live in the <strong>Pact Broker</strong> and gate deploys via <strong>can-i-deploy</strong>.</p>
+    <div class="ref-links">
+      <a href="https://docs.pact.io" target="_blank" class="ref-link">📄 pact.io docs</a>
+      <a href="https://docs.pact.io/pact_nirvana" target="_blank" class="ref-link">🏆 Pact Nirvana</a>
+      <a href="{{ broker_url }}" target="_blank" class="ref-link">🔗 Broker UI</a>
+      <a href="{{ broker_url }}/hal-browser/browser.html" target="_blank" class="ref-link">🔧 HAL Browser</a>
+      <a href="https://groupondev.atlassian.net/wiki/spaces/QA/pages/4423991297" target="_blank" class="ref-link">📄 Confluence</a>
+    </div>
+  </div>
+
+  <!-- CAN-I-DEPLOY -->
+  <div class="ref-divider">Can-I-Deploy</div>
+  <details class="ref-card">
+    <summary><span class="ref-badge" style="background:#fee2e2;color:#991b1b">🚨</span><div><span class="ref-name">Blocked</span><p class="ref-desc">Consumer cannot deploy — verification failed or missing</p></div></summary>
+    <div class="ref-body">
+      A service is blocked when its pact has not been successfully verified by the provider for the target environment. No verification result = no green light. The deploy pipeline should call <code>can-i-deploy</code> and abort if blocked.
+      <div class="ref-action">⚡ Get the provider to run and publish verification results</div>
+    </div>
+  </details>
+  <details class="ref-card">
+    <summary><span class="ref-badge" style="background:#fef9c3;color:#854d0e">⚠️</span><div><span class="ref-name">Pending</span><p class="ref-desc">Pact published but provider never verified it</p></div></summary>
+    <div class="ref-body">
+      Pending pacts don't block today but become blockers the moment the provider publishes any verification result. They are a ticking time bomb — address them early.
+      <div class="ref-action">⚡ Trigger provider verification before pending pacts accumulate</div>
+    </div>
+  </details>
+  <div style="margin:6px 0 2px">
+    <a href="https://docs.pact.io/pact_broker/can_i_deploy" target="_blank" class="ref-link">📄 can-i-deploy docs →</a>
+  </div>
+
+  <!-- ENVIRONMENTS -->
+  <div class="ref-divider">Environments</div>
+  <details class="ref-card">
+    <summary><span class="ref-badge">D7</span><div><span class="ref-name">Record Deployments</span><p class="ref-desc">Tell the broker which version is live per environment</p></div></summary>
+    <div class="ref-body">
+      Without recorded deployments, can-i-deploy can only check if verification passed — not whether it's safe for <em>your specific environment</em>. Recording enables environment-aware safety gates (staging vs. production).
+      <div class="ref-action">⚡ Call <code>pact-broker record-deployment --environment &lt;env&gt;</code> in your deploy pipeline</div>
+    </div>
+  </details>
+  <div style="margin:6px 0 2px">
+    <a href="https://docs.pact.io/pact_broker/recording_deployments_and_releases" target="_blank" class="ref-link">📄 Recording deployments →</a>
+  </div>
+
+  <!-- WEBHOOKS -->
+  <div class="ref-divider">Webhooks</div>
+  <details class="ref-card">
+    <summary><span class="ref-badge">D8</span><div><span class="ref-name">Auto-trigger Verification</span><p class="ref-desc">Broker notifies provider when a pact changes</p></div></summary>
+    <div class="ref-body">
+      Without a webhook, the provider only re-verifies on its own CI schedule. A consumer breaking change may go undetected for hours. Webhooks reduce that to seconds — the broker calls the provider's CI endpoint the moment a new pact is published.
+      <div class="ref-action">⚡ Add a webhook in the broker → provider CI trigger endpoint</div>
+    </div>
+  </details>
+  <div style="margin:6px 0 2px">
+    <a href="https://docs.pact.io/pact_broker/webhooks" target="_blank" class="ref-link">📄 Webhooks docs →</a>
+  </div>
+
+  <!-- NIRVANA -->
+  <div class="ref-divider">Pact Nirvana</div>
+  <div style="font-size:10px;color:#64748b;margin-bottom:6px">8 progressive dimensions toward a fully automated contract testing pipeline. D3 and D5 require code review.</div>
+
+  <details class="ref-card">
+    <summary><span class="ref-badge">D1</span><div><span class="ref-name">Publish Pacts</span><p class="ref-desc">Consumer publishes at least one pact</p></div></summary>
+    <div class="ref-body">
+      The pact is the contract. Without publishing, there is nothing for the provider to verify — the loop is broken at the start.
+      <div class="ref-action">⚡ Run <code>pact publish</code> in consumer CI/CD on every build</div>
+    </div>
+  </details>
+  <details class="ref-card">
+    <summary><span class="ref-badge">D2</span><div><span class="ref-name">SHA Version</span><p class="ref-desc">Pact version = git commit SHA</p></div></summary>
+    <div class="ref-body">
+      A commit SHA makes every pact traceable to an exact code state. Semantic versions or branch names break can-i-deploy's ability to correlate pacts to deployed commits.
+      <div class="ref-action">⚡ <code>--consumer-app-version=$(git rev-parse HEAD)</code></div>
+    </div>
+  </details>
+  <details class="ref-card">
+    <summary><span class="ref-badge review">D3</span><div><span class="ref-name">Provider States</span><p class="ref-desc">State handlers set up data for each interaction</p></div></summary>
+    <div class="ref-body">
+      Handlers put the provider into the state the consumer assumed (e.g. "deal 123 exists"). Without them, verifications are unreliable or skip important scenarios.
+      <div class="ref-action review">🔍 Code review required — not checkable from broker</div>
+    </div>
+  </details>
+  <details class="ref-card">
+    <summary><span class="ref-badge">D4</span><div><span class="ref-name">Provider Verifies</span><p class="ref-desc">Provider ran verification and pacts passed</p></div></summary>
+    <div class="ref-body">
+      The provider replays every consumer interaction and confirms it still responds correctly. Without this, can-i-deploy has no signal.
+      <div class="ref-action">⚡ Add <code>pact verify</code> to provider CI/CD</div>
+    </div>
+  </details>
+  <details class="ref-card">
+    <summary><span class="ref-badge review">D5</span><div><span class="ref-name">Version Selectors</span><p class="ref-desc">Uses <code>consumerVersionSelectors</code>, not legacy tags</p></div></summary>
+    <div class="ref-body">
+      Selectors let the provider verify the right consumer versions (e.g. <code>{ mainBranch: true }</code>). Legacy tags miss deployed or in-progress versions.
+      <div class="ref-action review">🔍 Code review required — check provider config</div>
+    </div>
+  </details>
+  <details class="ref-card">
+    <summary><span class="ref-badge">D6</span><div><span class="ref-name">No Pending Pacts</span><p class="ref-desc">No pacts stuck waiting for first verification</p></div></summary>
+    <div class="ref-body">
+      Pending pacts become hard blockers the moment the provider publishes any result. Address them before they accumulate.
+      <div class="ref-action">⚡ Trigger provider verification for all pending pacts</div>
+    </div>
+  </details>
+  <details class="ref-card">
+    <summary><span class="ref-badge">D7</span><div><span class="ref-name">Record Deployments</span><p class="ref-desc">Deployments recorded per environment</p></div></summary>
+    <div class="ref-body">
+      Enables environment-aware can-i-deploy checks. Without recording, the broker can't distinguish staging from production.
+      <div class="ref-action">⚡ <code>pact-broker record-deployment --environment &lt;env&gt;</code></div>
+    </div>
+  </details>
+  <details class="ref-card">
+    <summary><span class="ref-badge">D8</span><div><span class="ref-name">Webhook</span><p class="ref-desc">Auto-triggers verification on pact change</p></div></summary>
+    <div class="ref-body">
+      Closes the feedback loop to seconds. Without it, the provider only re-verifies on its own schedule.
+      <div class="ref-action">⚡ Add webhook → provider CI trigger in broker UI</div>
+    </div>
+  </details>
+
+  <div class="ref-divider">Nirvana score</div>
+  <div style="font-size:10px;color:#475569;line-height:1.7">
+    <div>🟢 <strong>5–6 / 6</strong> — healthy</div>
+    <div>🟡 <strong>3–4 / 6</strong> — gaps to address</div>
+    <div>🔴 <strong>0–2 / 6</strong> — critical</div>
+    <div style="margin-top:4px;color:#94a3b8;font-size:9px">D3 + D5 need code review — excluded from score</div>
+  </div>
+
+  <!-- RESOURCES -->
+  <div class="ref-divider">Resources</div>
+  <ol style="padding-left:20px;margin:0;display:flex;flex-direction:column;gap:5px">
+    <li><a href="https://docs.pact.io" target="_blank" class="ref-link">📄 Pact documentation</a></li>
+    <li><a href="https://docs.pact.io/pact_nirvana" target="_blank" class="ref-link">🏆 Pact Nirvana guide</a></li>
+    <li><a href="https://docs.pact.io/pact_broker/can_i_deploy" target="_blank" class="ref-link">🚦 Can-I-Deploy reference</a></li>
+    <li><a href="https://docs.pact.io/pact_broker/webhooks" target="_blank" class="ref-link">🤖 Webhooks setup</a></li>
+    <li><a href="https://docs.pact.io/pact_broker/recording_deployments_and_releases" target="_blank" class="ref-link">🌍 Recording deployments</a></li>
+    <li><a href="{{ broker_url }}" target="_blank" class="ref-link">🔗 Pact Broker UI</a></li>
+    <li><a href="{{ broker_url }}/hal-browser/browser.html" target="_blank" class="ref-link">🔧 HAL Browser</a></li>
+    <li><a href="https://groupondev.atlassian.net/wiki/spaces/QA/pages/4423991297" target="_blank" class="ref-link">📄 Groupon Confluence</a></li>
+  </ol>
+
+</div><!-- /.reference-panel -->
+
+</div><!-- /.page-body -->
+
+<script>
+// Smooth scroll for anchor links
+document.querySelectorAll('.nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Toggle example/test services visibility
+let hiddenVisible = false;
+const toggleBtn = document.getElementById('toggleHidden');
+toggleBtn.addEventListener('click', () => {
+  hiddenVisible = !hiddenVisible;
+  document.querySelectorAll('tr[data-hidden="true"]').forEach(row => {
+    row.classList.toggle('show-hidden', hiddenVisible);
+  });
+  document.querySelectorAll('[data-hidden-col="true"]').forEach(cell => {
+    cell.classList.toggle('show-hidden', hiddenVisible);
+  });
+  toggleBtn.textContent = hiddenVisible ? '👁 Hide example services' : '👁 Show example services';
+  toggleBtn.style.color = hiddenVisible ? '#90caf9' : '';
+  if (typeof _syncExampleOptions === 'function') _syncExampleOptions(hiddenVisible);
+});
+</script>
+
+<!-- PACT_SNAPSHOT_PLACEHOLDER -->
+
+<script>
+// ── SERVICE FILTER ENGINE ────────────────────────────────────────────────
+(function () {
+  var snapshot = JSON.parse(document.getElementById('pact-snapshot').textContent);
+  var svcMap = {};
+  snapshot.services.forEach(function(s) { svcMap[s.name] = s; });
+
+  var select  = document.getElementById('svc-filter');
+  var pill    = document.getElementById('svc-filter-pill');
+  var pillLbl = document.getElementById('svc-filter-label');
+  var pillX   = document.getElementById('svc-filter-pill-x');
+
+  // Save original state of banner elements once (before any filter is applied)
+  var _origKpis = null;
+  var _origTopActions = null;
+  var _origBannerClass = null;
+  var _origRagPillHtml = null;
+
+  function _saveOriginals() {
+    if (_origKpis) return; // already saved
+    _origBannerClass = document.querySelector('.exec-banner').className;
+    var ragPill = document.querySelector('.exec-rag-pill');
+    _origRagPillHtml = ragPill ? ragPill.outerHTML : null;
+    _origKpis = [0,1,2,3].map(function(i) {
+      var el = document.getElementById('kpi-' + i);
+      return el ? { cls: el.className, html: el.innerHTML } : null;
+    });
+    var ta = document.getElementById('exec-top-actions');
+    _origTopActions = ta ? ta.innerHTML : null;
+  }
+
+  function applyServiceFilter(name) {
+    _saveOriginals();
+
+    // 1. Filter all [data-svc] elements (tr, li, div)
+    document.querySelectorAll('[data-svc]').forEach(function(el) {
+      var svcs = el.dataset.svc.trim().split(/\s+/).filter(Boolean);
+      el.style.display = svcs.indexOf(name) >= 0 ? '' : 'none';
+    });
+
+    // 2. Show/hide empty state rows per section
+    //    Each .svc-empty-row lives inside the same <tbody> or <section-body> as the data rows
+    document.querySelectorAll('.svc-empty-row').forEach(function(empty) {
+      var parent = empty.parentElement;
+      var hasVisible = false;
+      parent.querySelectorAll('[data-svc]').forEach(function(el) {
+        if (el.style.display !== 'none') hasVisible = true;
+      });
+      empty.style.display = hasVisible ? 'none' : '';
+      empty.querySelectorAll('.svc-name').forEach(function(s) { s.textContent = name; });
+    });
+
+    // 3. Filter CI status cards (inside Executive Summary panel)
+    document.querySelectorAll('.ci-svc-card').forEach(function(card) {
+      card.style.display = (card.dataset.svc === name) ? '' : 'none';
+    });
+
+    // 4. Compute service RAG from visible blocked/pending rows
+    var blockedCount = 0, pendingCount = 0;
+    document.querySelectorAll('#blocked [data-svc]').forEach(function(el) {
+      if (el.style.display !== 'none') blockedCount++;
+    });
+    document.querySelectorAll('#pending [data-svc]').forEach(function(el) {
+      if (el.style.display !== 'none') pendingCount++;
+    });
+    var rag = blockedCount > 0 ? 'red' : (pendingCount > 0 ? 'yellow' : 'green');
+    var ragLabel = rag === 'red' ? '🔴 ATTENTION REQUIRED' : (rag === 'yellow' ? '🟡 REVIEW NEEDED' : '🟢 ALL GOOD');
+
+    // 5. Update executive banner
+    var banner = document.querySelector('.exec-banner');
+    banner.className = 'exec-banner exec-banner--' + rag;
+    var ragPill = document.querySelector('.exec-rag-pill');
+    if (ragPill) { ragPill.className = 'exec-rag-pill exec-rag--' + rag; ragPill.textContent = ragLabel; }
+    var trend = document.getElementById('exec-trend');
+    if (trend) trend.style.display = 'none';
+
+    // Read Nirvana + pairs from data attrs on the Nirvana table row
+    var nirvanaRow = document.querySelector('#nirvana [data-svc="' + CSS.escape(name) + '"]');
+    var nirvanaVal   = nirvanaRow ? nirvanaRow.dataset.nirvana : (svcMap[name] ? svcMap[name].nirvana_score + '/6' : '—');
+    var nirvanaColor = nirvanaRow ? nirvanaRow.dataset.nirvanaColor : 'grey';
+    var pairsCount   = nirvanaRow ? (nirvanaRow.dataset.pairs || '—') : '—';
+
+    var colorMap = { red: 'exec-kpi--red', yellow: 'exec-kpi--yellow', green: '', grey: '' };
+    var kpi0 = document.getElementById('kpi-0');
+    if (kpi0) {
+      kpi0.className = 'exec-kpi ' + (colorMap[nirvanaColor] || '');
+      kpi0.querySelector('.exec-kpi-num').textContent = nirvanaVal;
+      kpi0.querySelector('.exec-kpi-label').textContent = 'Nirvana score';
+    }
+    var kpi1 = document.getElementById('kpi-1');
+    if (kpi1) {
+      kpi1.className = 'exec-kpi ' + (blockedCount > 0 ? 'exec-kpi--red' : '');
+      kpi1.querySelector('.exec-kpi-num').textContent = blockedCount;
+      kpi1.querySelector('.exec-kpi-label').textContent = 'Blocked pairs';
+    }
+    var kpi2 = document.getElementById('kpi-2');
+    if (kpi2) {
+      kpi2.className = 'exec-kpi ' + (pendingCount > 0 ? 'exec-kpi--yellow' : '');
+      kpi2.querySelector('.exec-kpi-num').textContent = pendingCount;
+      kpi2.querySelector('.exec-kpi-label').textContent = 'Pending pacts';
+    }
+    var kpi3 = document.getElementById('kpi-3');
+    if (kpi3) {
+      kpi3.querySelector('.exec-kpi-num').textContent = pairsCount;
+      kpi3.querySelector('.exec-kpi-label').textContent = 'Pact pairs';
+    }
+
+    // Top actions: show up to 3 action items for this service
+    var ta = document.getElementById('exec-top-actions');
+    if (ta) {
+      var visItems = [];
+      document.querySelectorAll('#action-plan [data-svc]').forEach(function(el) {
+        if (el.style.display !== 'none' && visItems.length < 3) visItems.push(el);
+      });
+      var label = '<div class="exec-top-actions-label">Top actions</div>';
+      if (visItems.length === 0) {
+        ta.innerHTML = label + '<div class="exec-action-item">✓ No action items for ' + _esc(name) + '</div>';
+      } else {
+        var items = visItems.map(function(li) {
+          var h = li.querySelector('.action-item-header');
+          return '<div class="exec-action-item">' + (h ? h.innerHTML : '') + '</div>';
+        }).join('');
+        ta.innerHTML = label + items;
+      }
+    }
+
+    // 6. Show nav pill + style select
+    pillLbl.textContent = name;
+    pill.style.display  = 'inline-flex';
+    select.classList.add('active');
+
+    // 8. Update URL hash (best-effort — may not work in IQ iframe)
+    try { history.replaceState(null, '', '#service=' + encodeURIComponent(name)); } catch(e) {}
+  }
+
+  function clearServiceFilter() {
+    // 1. Restore all [data-svc] elements
+    document.querySelectorAll('[data-svc]').forEach(function(el) { el.style.display = ''; });
+
+    // 2. Hide all empty states
+    document.querySelectorAll('.svc-empty-row').forEach(function(r) { r.style.display = 'none'; });
+
+    // 3. Restore CI cards
+    document.querySelectorAll('.ci-svc-card').forEach(function(c) { c.style.display = ''; });
+
+    // 4. Restore executive banner
+    if (_origBannerClass) document.querySelector('.exec-banner').className = _origBannerClass;
+    var ragPill = document.querySelector('.exec-rag-pill');
+    if (ragPill && _origRagPillHtml) {
+      var tmp = document.createElement('div');
+      tmp.innerHTML = _origRagPillHtml;
+      ragPill.replaceWith(tmp.firstChild);
+    }
+    var trend = document.getElementById('exec-trend');
+    if (trend) trend.style.display = '';
+    if (_origKpis) {
+      _origKpis.forEach(function(orig, i) {
+        var el = document.getElementById('kpi-' + i);
+        if (el && orig) { el.className = orig.cls; el.innerHTML = orig.html; }
+      });
+    }
+    var ta = document.getElementById('exec-top-actions');
+    if (ta && _origTopActions) ta.innerHTML = _origTopActions;
+
+    // 5. Reset nav pill + select
+    pill.style.display = 'none';
+    select.value = '';
+    select.classList.remove('active');
+
+    // 6. Clear URL hash
+    try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
+  }
+
+  // Expose for onclick attributes and cross-script calls
+  window.clearSvcFilter = clearServiceFilter;
+  window._syncExampleOptions = _syncExampleOptions;
+
+  function _esc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // Sync example services into/out of the filter select when toggled
+  function _syncExampleOptions(visible) {
+    var exampleNames = Array.from(
+      document.querySelectorAll('#inventory tr[data-hidden="true"][data-svc]')
+    ).map(function(tr) { return tr.dataset.svc.trim(); }).filter(Boolean);
+
+    if (visible) {
+      exampleNames.forEach(function(name) {
+        if (!select.querySelector('option[value="' + CSS.escape(name) + '"]')) {
+          var opt = document.createElement('option');
+          opt.value = name;
+          opt.textContent = name;
+          opt.dataset.example = 'true';
+          // Insert alphabetically
+          var inserted = false;
+          for (var i = 1; i < select.options.length; i++) {
+            if (select.options[i].value.localeCompare(name) > 0) {
+              select.insertBefore(opt, select.options[i]);
+              inserted = true;
+              break;
+            }
+          }
+          if (!inserted) select.appendChild(opt);
+        }
+      });
+    } else {
+      select.querySelectorAll('option[data-example="true"]').forEach(function(opt) {
+        if (opt.value === select.value) clearServiceFilter();
+        opt.remove();
+      });
+    }
+  }
+
+  // Event listeners
+  select.addEventListener('change', function() {
+    if (select.selectedIndex === 0) clearServiceFilter();
+    else applyServiceFilter(select.value);
+  });
+
+  pillX.addEventListener('click', clearServiceFilter);
+
+  // Read URL hash on load (script is at bottom of body — DOM is ready)
+  var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var initSvc = hash.get('service');
+  if (initSvc && select.querySelector('option[value="' + initSvc + '"]')) {
+    select.value = initSvc;
+    applyServiceFilter(initSvc);
+  }
+})();
+</script>
+</body>
+</html>

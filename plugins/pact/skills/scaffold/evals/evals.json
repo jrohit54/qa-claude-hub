@@ -1,0 +1,14 @@
+[
+  {
+    "query": "generate pact consumer test boilerplate for my ruby rails service",
+    "expected_behavior": "Skill detects Ruby/Rails stack, reads the compatibility matrix, and generates: (1) pact_helper.rb with correct Pact.setup block and broker URL, (2) spec/pacts/ directory structure, (3) a sample consumer interaction using pact gem 2.x syntax with request/response matchers. Does not use pact gem 1.x syntax."
+  },
+  {
+    "query": "scaffold provider verification for my java spring boot service",
+    "expected_behavior": "Skill detects Java/Spring stack, generates a PactVerificationTest using @Provider and @PactBroker annotations with the Groupon broker URL, includes the standard CI configuration block with pactbroker.auth.username and pactbroker.auth.password (not the deprecated pact.broker.* 3.x property names)."
+  },
+  {
+    "query": "add contract tests to my node.js consumer service that calls the deals API",
+    "expected_behavior": "Skill identifies Node.js consumer, generates pact configuration with PactV3 or Pact (based on detected version), creates a sample interaction for the deals API endpoint with realistic matchers, and includes the publish configuration with branch and version from git SHA."
+  }
+]

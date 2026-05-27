@@ -1,0 +1,14 @@
+[
+  {
+    "query": "how do I rotate the pact broker write auth token",
+    "expected_behavior": "Skill provides the exact 4-step sequence: (1) update secret in pact-broker-secrets repo, (2) submodule update in pact-broker repo, (3) commit, push, and Deploybot deploy, (4) update 1Password item. Explicitly states rotation is not complete until 1Password is updated. Does not skip or reorder any step."
+  },
+  {
+    "query": "the pact broker is returning 401 on publish",
+    "expected_behavior": "Skill identifies root cause as PACT_BROKER_BASIC_AUTH_USERNAME or PACT_BROKER_BASIC_AUTH_PASSWORD mismatch, directs to verify credentials in pact-broker-secrets match what CI pipelines use, and recommends redeploying after update. Does not suggest restarting as the first step."
+  },
+  {
+    "query": "the pact broker heartbeat is not returning 200",
+    "expected_behavior": "Skill follows the incident response hierarchy: smallest action first. Provides kubectl logs command to check pod logs, then DB connectivity check, then restart via Deploybot as escalation. Does not jump to secret rotation before checking logs."
+  }
+]

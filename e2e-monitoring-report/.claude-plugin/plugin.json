@@ -1,0 +1,6 @@
+{
+  "name": "e2e-monitoring-report",
+  "description": "Generate E2E production monitoring HTML reports from Grafana metrics — suite health, flaky tests, repeat offenders, and key takeaways",
+  "version": "1.0.0",
+  "author": { "name": "QA Tribe" }
+}

@@ -1,0 +1,11 @@
+# Narrative context per engineer. Shown as an orange callout in the detail panel.
+# DOES NOT alter axis scores — this is for reading context only.
+# If you want to adjust a score, edit pr-overrides.yaml or supplement.md instead.
+
+notes:
+  # mhayek:
+  #   - "On parental leave Feb 15 - Mar 30; partial quarter."
+  # tferreira:
+  #   - "Split 60/40 between Mobile App squad and MBNXT Checkout."
+  # new-engineer-slug:
+  #   - "Joined in week 8 of the quarter; partial data."

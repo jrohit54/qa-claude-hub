@@ -1,0 +1,46 @@
+[
+  {
+    "query": "audit GAPI's pact contract testing setup",
+    "should_trigger": true
+  },
+  {
+    "query": "review the pact nirvana configuration for TPIS",
+    "should_trigger": true
+  },
+  {
+    "query": "check all 9 dimensions of pact for my service",
+    "should_trigger": true
+  },
+  {
+    "query": "is my service's contract testing configuration correct",
+    "should_trigger": true
+  },
+  {
+    "query": "what's wrong with my pact setup, do a full review",
+    "should_trigger": true
+  },
+  {
+    "query": "can GAPI deploy to staging today",
+    "should_trigger": false
+  },
+  {
+    "query": "generate the company-wide pact health report",
+    "should_trigger": false
+  },
+  {
+    "query": "scaffold pact provider tests for my java service",
+    "should_trigger": false
+  },
+  {
+    "query": "the pact broker webhook is returning 401",
+    "should_trigger": false
+  },
+  {
+    "query": "plan the pact integration milestones for my team",
+    "should_trigger": false
+  },
+  {
+    "query": "audit GAPI pact config",
+    "should_trigger": true
+  }
+]

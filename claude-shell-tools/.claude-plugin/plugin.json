@@ -1,0 +1,9 @@
+{
+  "name": "claude-shell-tools",
+  "version": "1.2.0",
+  "description": "Shell tools for Claude Code: session browser (claude-sessions) and live tool call watcher (claude-watch)",
+  "author": {
+    "name": "QA Tribe",
+    "email": "qa@groupon.com"
+  }
+}

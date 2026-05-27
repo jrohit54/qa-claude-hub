@@ -1,0 +1,11 @@
+<div class="content-explainer">
+  <strong>How PRs are classified:</strong>
+  <ul>
+    <li><strong>Substantive</strong> — feature work or bug fixes with a Jira ticket link; at least 30 LOC or 3 files changed, and keywords like <code>feat:</code>, <code>fix:</code>, feature verbs.</li>
+    <li><strong>Moderate</strong> — smaller changes with a Jira link, OR larger changes without feature keywords.</li>
+    <li><strong>Rollout</strong> — fleet-wide or batch rollouts, identified by title patterns.</li>
+    <li><strong>Tooling</strong> — CI/tooling changes, CLAUDE.md updates, skill or config changes, boilerplate.</li>
+    <li><strong>Trivial</strong> — small fixes without a Jira link and under 30 LOC.</li>
+  </ul>
+  <p>Rules live in <code>config.py</code> and can be corrected per-PR via <code>data/pr-overrides.yaml</code>.</p>
+</div>

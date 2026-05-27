@@ -1,0 +1,12 @@
+[
+  {"query": "the pact broker is down, how do I fix it", "should_trigger": true},
+  {"query": "rotate the pact broker write auth token", "should_trigger": true},
+  {"query": "update the webhook host whitelist on the broker", "should_trigger": true},
+  {"query": "the pact broker returns 401 on publish", "should_trigger": true},
+  {"query": "restart the pact broker pod in kubernetes", "should_trigger": true},
+  {"query": "publish my pact to the broker from CI", "should_trigger": false},
+  {"query": "audit my service's pact nirvana setup", "should_trigger": false},
+  {"query": "generate the company-wide pact health report", "should_trigger": false},
+  {"query": "scaffold pact consumer tests for my node service", "should_trigger": false},
+  {"query": "how does can-i-deploy work", "should_trigger": false}
+]

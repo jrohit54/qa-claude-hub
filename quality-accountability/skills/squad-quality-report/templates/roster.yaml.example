@@ -1,0 +1,41 @@
+# Per-run configuration for the squad quality report.
+# Copy to data/roster.yaml and fill in your values.
+
+quarter:
+  label: "2026-Q2"           # used as the output directory name
+  start: "2026-04-01"        # inclusive
+  end: "2026-07-01"          # exclusive (overridden by auto_today, see below)
+  auto_today: true           # if today > end, use today's date as the until
+
+scope:
+  # Option 1: by tribe/squad (reads from data/org_structure.json)
+  tribes:
+    - "QA Tribe"
+  # squads:
+  #   - "B2C QA Platform"
+  # Option 2: explicit engineer slugs (overrides tribes/squads if set)
+  # engineers:
+  #   - "c-mhayek"
+
+ignore:
+  # Opt-out specific people from the report
+  # - "engineer-on-leave-slug"
+
+github:
+  hosts:
+    - "github.com"
+    - "github.groupondev.com"
+
+jira:
+  project_keys:
+    - "QAT"
+    - "ENC"
+    - "MBNXT"
+  # non_pr_types — ticket types treated as non-code delivery work (still
+  # counted in tickets_completed, but not expected to map to PRs).
+  non_pr_types:
+    - "Incident"
+    - "Investigation"
+    - "Ops Task"
+    - "Bug"
+    - "Task"

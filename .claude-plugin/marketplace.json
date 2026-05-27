@@ -1,0 +1,107 @@
+{
+  "name": "qa-tribe",
+  "description": "QA Tribe Claude Code plugin marketplace",
+  "owner": { "name": "QA Tribe" },
+  "plugins": [
+    {
+      "name": "enc-markerio-triage",
+      "source": "./enc-markerio-triage",
+      "description": "Automated ENC bug triage using Marker.io session replays and GrouponIQ validation"
+    },
+    {
+      "name": "share-skill",
+      "source": "./share-skill",
+      "description": "Interactive wizard to promote personal skills from ~/.claude/skills/ into the team plugin repo"
+    },
+    {
+      "name": "second-opinion",
+      "source": "./second-opinion",
+      "description": "Critique subagent to review approaches before committing to them"
+    },
+    {
+      "name": "lead-5-15",
+      "source": "./lead-5-15",
+      "description": "Draft weekly 5/15 reports from Tempo, Calendar, Drive, and Asana - built for engineering leads"
+    },
+    {
+      "name": "memory-setup",
+      "source": "./memory-setup",
+      "description": "Interactive guide to set up a Claude Code memory structure tailored to how you work"
+    },
+    {
+      "name": "enhance-testrail-scenario",
+      "source": "./enhance-testrail-scenario",
+      "description": "Rewrite TestRail cases to a quality bar so both humans and the run-qa-agent AI tester can execute them, optionally enriched by a video recording"
+    },
+    {
+      "name": "mobile-release-changelog",
+      "source": "./mobile-release-changelog",
+      "description": "Compare mobile release branches and produce a structured changelog for QA regression scope"
+    },
+    {
+      "name": "park-and-resume",
+      "source": "./park-and-resume",
+      "description": "Bookmark and resume Claude Code conversations across projects"
+    },
+    {
+      "name": "quality-accountability",
+      "source": "./quality-accountability",
+      "description": "AI-assisted engineering quality accountability across the full SDLC — role-aware for EM, QA, and Engineer"
+    },
+    {
+      "name": "git-guidelines",
+      "source": "./git-guidelines",
+      "description": "Git conventions for the QA Tribe — commit messages that explain WHY and hygiene rules for branches, staging, and push"
+    },
+    {
+      "name": "pact",
+      "source": "./plugins/pact",
+      "description": "Pact contract testing toolkit — broker workflows, service setup audit, and company-wide HTML health report"
+    },
+    {
+      "name": "asana-formatting",
+      "source": "./asana-formatting",
+      "description": "Enforces Asana HTML formatting rules when writing task descriptions, subtask descriptions, and comments via the Asana MCP connector"
+    },
+    {
+      "name": "testid-manager",
+      "source": "./testid-manager",
+      "description": "Add testID props to React Native components and migrate brittle WDIO selectors"
+    },
+    {
+      "name": "tempo",
+      "source": "./tempo",
+      "description": "Log time in Jira Tempo from git commits, GitHub PRs, Google Calendar meetings, and Confluence edits — with duplicate protection and interactive confirmation"
+    },
+    {
+      "name": "claude-shell-tools",
+      "source": "./claude-shell-tools",
+      "description": "Shell tools for Claude Code: session browser (claude-sessions) and live tool call watcher (claude-watch)"
+    },
+    {
+      "name": "qa-test-plan-b2b",
+      "source": "./qa-test-plan-b2b",
+      "description": "Generate comprehensive B2B test plans with risk assessment, test level mapping, and automation strategy — pulls context from Jira, Confluence, and Asana"
+    },
+    {
+      "name": "gbr-ticket-creator",
+      "source": "./gbr-ticket-creator",
+      "description": "Create GBR (B2B bug reporting) tickets in Jira Service Desk from issue context"
+    },
+    {
+      "name": "e2e-monitoring-report",
+      "source": "./e2e-monitoring-report",
+      "description": "Generate E2E production monitoring HTML reports from Grafana metrics — suite health, flaky tests, repeat offenders, and key takeaways"
+    },
+    {
+      "name": "e2e-skip-audit",
+      "source": "./e2e-skip-audit",
+      "description": "Audit test.skip and test.fail in E2E tests — checks linked Jira/Asana ticket statuses, flags resolved/untracked issues, and outputs a unified actionable table"
+    },
+    {
+      "name": "teamwork-qa",
+      "source": "./teamwork-qa",
+      "description": "Historical team-scope context for QA flows. Bundles the teamwork CLI as a pre-built binary and exposes /teamwork — mandatory pre-step for Alfred-dispatched skills"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "memory-setup",
+  "description": "Interactive guide to set up a Claude Code memory structure tailored to how you work",
+  "version": "1.0.0",
+  "author": { "name": "QA Tribe" }
+}

@@ -1,0 +1,34 @@
+quarter:
+  label: "2026-last-2-months"
+  start: "2026-02-22"
+  end: "2026-04-28"
+  auto_today: true
+
+scope:
+  tribes:
+    - "QA Tribe"
+
+github:
+  hosts:
+    - "github.com"
+    - "github.groupondev.com"
+
+jira:
+  project_keys:
+    - "QAT"
+    - "ENC"
+    - "MBNXT"
+    - "PS"
+    - "GAPI"
+  # All ticket types count toward delivery — filtering was penalizing engineers
+  # who lead testing strategy work (tickets without code PRs).
+  non_pr_types:
+    - "Story"
+    - "Task"
+    - "Sub-task"
+    - "Epic"
+    - "Bug"
+    - "Incident"
+    - "Investigation"
+    - "Spike"
+    - "Ops Task"

@@ -1,0 +1,6 @@
+{
+  "name": "e2e-skip-audit",
+  "description": "Audit test.skip and test.fail in E2E tests — checks linked Jira/Asana ticket statuses, flags resolved/untracked issues, and outputs a unified actionable table",
+  "version": "1.0.0",
+  "author": { "name": "QA Tribe" }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "park-and-resume",
+  "description": "Bookmark and resume Claude Code conversations across projects",
+  "version": "1.0.0",
+  "author": { "name": "QA Tribe" }
+}
