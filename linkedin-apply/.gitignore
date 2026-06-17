@@ -1,0 +1,27 @@
+node_modules/
+
+# Personal data — never commit
+data/gmail-token.json
+data/gmail-sent.json
+data/session.json
+data/applied-jobs.json
+data/flagged-jobs.csv
+data/hiring-contacts.csv
+data/seen-recruiters.json
+data/post-links.csv
+data/hiring-posts/
+data/recruiters/
+data/logs/
+
+# Resumes and CVs — personal documents
+data/*.pdf
+data/*.txt
+data/*.docx
+
+# Credentials and secrets
+.env
+config/profile.json
+config/*.json
+
+# Keep data/ folder tracked (without its contents)
+!data/.gitkeep
