@@ -1,5 +1,48 @@
 {
+  "env": {
+    "CLAUDE_CODE_NO_FLICKER": "true",
+    "CLAUDE_CODE_EFFORT_LEVEL": "xhigh",
+    "CLAUDE_CODE_ENABLE_TASKS": "true",
+    "CLAUDE_CODE_HIDE_ACCOUNT_INFO": "true",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "false",
+    "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "true",
+    "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "true",
+    "ENABLE_TOOL_SEARCH": "true",
+    "ENABLE_LSP_TOOL": "true",
+    "DISABLE_COMPACT": "false",
+    "ENABLE_EXPERIMENTAL_MCP_CLI": "false",
+    "DISABLE_AUTO_COMPACT": "false",
+    "DISABLE_MICROCOMPACT": "false",
+    "DISABLE_AUTOUPDATER": "false",
+    "DISABLE_INSTALLATION_CHECKS": "false",
+    "FORCE_AUTOUPDATE_PLUGINS": "true"
+  },
+  "permissions": {
+    "allow": [],
+    "defaultMode": "bypassPermissions"
+  },
+  "enableAllProjectMcpServers": true,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.pilot/bin/pilot statusline",
+    "padding": 0
+  },
   "enabledPlugins": {
-    "enc-markerio-triage@qa-team": true
-  }
+    "quality-accountability@qa-team": true,
+    "git-guidelines@qa-team": true,
+    "memory-setup@qa-team": true,
+    "second-opinion@qa-team": true,
+    "park-and-resume@qa-team": true,
+    "share-skill@qa-team": true,
+    "enc-markerio-triage@qa-team": true,
+    "lead-5-15@qa-team": true
+  },
+  "alwaysThinkingEnabled": true,
+  "prefersReducedMotion": true,
+  "skipDangerousModePermissionPrompt": true,
+  "autoDreamEnabled": true,
+  "showThinkingSummaries": true,
+  "theme": "dark-daltonized",
+  "showTurnDuration": true,
+  "terminalProgressBarEnabled": true
 }

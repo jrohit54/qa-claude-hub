@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "atlassian": {
+      "command": "uvx",
+      "args": ["mcp-atlassian"],
+      "env": {
+        "JIRA_URL": "https://groupondev.atlassian.net",
+        "JIRA_USERNAME": "rohjain@groupon.com",
+        "JIRA_API_TOKEN": "YOUR_JIRA_API_TOKEN",
+        "CONFLUENCE_URL": "https://groupondev.atlassian.net",
+        "CONFLUENCE_USERNAME": "rohjain@groupon.com",
+        "CONFLUENCE_API_TOKEN": "YOUR_JIRA_API_TOKEN"
+      }
+    },
+    "gmail": {
+      "command": "npx",
+      "args": ["-y", "@gongrzhe/server-gmail-autoauth-mcp"]
+    },
+    "google-calendar": {
+      "command": "npx",
+      "args": ["-y", "@cocal/google-calendar-mcp"],
+      "env": {
+        "GOOGLE_OAUTH_CREDENTIALS": "/home/YOUR_WSL_USERNAME/.gmail-mcp/gcp-oauth.keys.json"
+      }
+    },
+    "asana": {
+      "command": "npx",
+      "args": ["-y", "@roychri/mcp-server-asana"],
+      "env": {
+        "ASANA_ACCESS_TOKEN": "YOUR_ASANA_TOKEN"
+      }
+    }
+  }
+}

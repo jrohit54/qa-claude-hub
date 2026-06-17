@@ -1,0 +1,74 @@
+{
+  "env": {
+    "CLAUDE_CODE_NO_FLICKER": "true",
+    "CLAUDE_CODE_EFFORT_LEVEL": "xhigh",
+    "CLAUDE_CODE_ENABLE_TASKS": "true",
+    "CLAUDE_CODE_HIDE_ACCOUNT_INFO": "true",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "false",
+    "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "true",
+    "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "true",
+    "ENABLE_TOOL_SEARCH": "true",
+    "ENABLE_LSP_TOOL": "true",
+    "DISABLE_COMPACT": "false",
+    "ENABLE_EXPERIMENTAL_MCP_CLI": "false",
+    "DISABLE_AUTO_COMPACT": "false",
+    "DISABLE_MICROCOMPACT": "false",
+    "DISABLE_AUTOUPDATER": "false",
+    "DISABLE_INSTALLATION_CHECKS": "false",
+    "FORCE_AUTOUPDATE_PLUGINS": "true"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "allow": [],
+    "defaultMode": "bypassPermissions"
+  },
+  "enableAllProjectMcpServers": true,
+  "statusLine": {
+    "type": "command",
+    "command": "/home/YOUR_WSL_USERNAME/.pilot/bin/pilot statusline",
+    "padding": 0
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true,
+    "feature-dev@claude-plugins-official": true,
+    "pr-review-toolkit@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "lead-5-15@qa-tribe": true,
+    "enc-markerio-triage@qa-tribe": true,
+    "chrome-devtools-mcp@chrome-devtools-plugins": true,
+    "skill-foundry@skillstack": true,
+    "quality-accountability@qa-tribe": true
+  },
+  "extraKnownMarketplaces": {
+    "qa-tribe": {
+      "source": {
+        "source": "git",
+        "url": "git@github.groupondev.com:QA/claude-hub.git"
+      }
+    },
+    "chrome-devtools-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "ChromeDevTools/chrome-devtools-mcp"
+      }
+    },
+    "skillstack": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/viktorbezdek/skillstack.git"
+      }
+    }
+  },
+  "alwaysThinkingEnabled": true,
+  "prefersReducedMotion": true,
+  "skipDangerousModePermissionPrompt": true,
+  "autoDreamEnabled": true,
+  "showThinkingSummaries": true,
+  "theme": "dark-daltonized",
+  "showTurnDuration": true,
+  "terminalProgressBarEnabled": true
+}

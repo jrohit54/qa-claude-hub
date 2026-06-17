@@ -4,7 +4,21 @@ This guide gets you from zero to a fully working Claude Code QA automation envir
 
 ---
 
-## Quick Setup (TL;DR)
+## Windows Users (WSL2)
+
+If you're on Windows, use the dedicated setup in `windows-setup/` — it installs everything from scratch (WSL2, Node, Python, Claude Code, Pilot) and copies all config files automatically.
+
+```bash
+# Inside WSL2 Ubuntu terminal:
+git clone https://github.com/jrohit54/qa-claude-hub.git && cd qa-claude-hub/windows-setup
+bash setup.sh
+```
+
+See [`windows-setup/README.md`](windows-setup/README.md) for the full step-by-step guide including SSH key setup and API token configuration.
+
+---
+
+## Quick Setup (TL;DR) — macOS / Linux
 
 ```bash
 git clone <this-repo-url> qa-claude-hub && cd qa-claude-hub
